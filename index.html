@@ -370,13 +370,12 @@ footer {
     <h1>🌿 تعليم جي دنيا 🌿</h1>
     <p>اچو ته گڏجي سکون ۽ اڳتي وڌون</p>
 
-    
     <div class="language-switch">
         <a class="language-btn active" href="index.html">سنڌي</a>
         <a class="language-btn" href="english.html">English</a>
         <a class="language-btn" href="math.html">رياضي / Mathematics</a>
     </div>
-    
+</header>
 
 <button class="sidebar-toggle" onclick="toggleSidebar()">
     ☰ سبقن جي فهرست کوليو
@@ -1853,7 +1852,46 @@ const lesson52 = {
         }
     ]
 };
-    
+
+
+/* نوان سبق: الف باجي پٽي کان سبق 29 تائين */
+
+const extraLessons = [
+    { slug: "alfa-b-ji-pati", order: 53, title: "الف باجي پٽي", image: "media/images/Alfa B ji pati.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "kahli-taran-alaf-b-ja-akhr", order: 54, title: "خالي تاران الف ب جا اکر", image: "media/images/kahli taran Alaf B ja akhr.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "alaf-b-ji-awaz-ji-kak-pati", order: 55, title: "الف ب جي آواز جي ڪڪ پٽي", image: "media/images/Alaf B ji Awaz ji kak pati.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-1", order: 56, title: "اڳيون سبق 1", image: "media/images/lesson1.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-2", order: 57, title: "اڳيون سبق 2", image: "media/images/lesson2.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-3", order: 58, title: "اڳيون سبق 3", image: "media/images/lesson3.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-4", order: 59, title: "اڳيون سبق 4", image: "media/images/lesson4.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-5", order: 60, title: "اڳيون سبق 5", image: "media/images/lesson5.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-6", order: 61, title: "اڳيون سبق 6", image: "media/images/lesson6.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-7", order: 62, title: "اڳيون سبق 7", image: "media/images/esson7.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-8", order: 63, title: "اڳيون سبق 8", image: "media/images/lesson8.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-9", order: 64, title: "اڳيون سبق 9", image: "media/images/lesson9.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-10", order: 65, title: "اڳيون سبق 10", image: "media/images/lesson10.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-11", order: 66, title: "اڳيون سبق 11", image: "media/images/lesson11.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-12", order: 67, title: "اڳيون سبق 12", image: "media/images/lesson12.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-13", order: 68, title: "اڳيون سبق 13", image: "media/images/lesson13.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-14", order: 69, title: "اڳيون سبق 14", image: "media/images/lesson14.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-15", order: 70, title: "اڳيون سبق 15", image: "media/images/lesson15.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-16", order: 71, title: "اڳيون سبق 16", image: "media/images/lesson16.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-17", order: 72, title: "اڳيون سبق 17", image: "media/images/lesson17.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-18", order: 73, title: "اڳيون سبق 18", image: "media/images/lesson18.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-19", order: 74, title: "اڳيون سبق 19", image: "media/images/losses19.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-20", order: 75, title: "اڳيون سبق 20", image: "media/images/losses20.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-21", order: 76, title: "اڳيون سبق 21", image: "media/images/losses21.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-22", order: 77, title: "اڳيون سبق 22", image: "media/images/losses22.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-23", order: 78, title: "اڳيون سبق 23", image: "media/images/losses23.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-24", order: 79, title: "اڳيون سبق 24", image: "media/images/losses24.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-25", order: 80, title: "اڳيون سبق 25", image: "media/images/losses25.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-26", order: 81, title: "اڳيون سبق 26", image: "media/images/losses26.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-27", order: 82, title: "اڳيون سبق 27", image: "media/images/losses27.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-28", order: 83, title: "اڳيون سبق 28", image: "media/images/losses28.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
+    { slug: "nawan-sabaq-29", order: 84, title: "اڳيون سبق 29", image: "media/images/osses29.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] }
+];
+
+
 /* سڀ سبق */
 
 let lessons = [
@@ -1908,7 +1946,8 @@ let lessons = [
     lesson49,
     lesson50,
     lesson51,
-    lesson52
+    lesson52,
+    ...extraLessons
 ];
 
 let currentIndex = 0;
@@ -2071,8 +2110,8 @@ function showLesson(index) {
 
         button.type = "button";
         button.className = "hotspot";
-        button.title = item.label;
-        button.setAttribute("aria-label", item.label);
+        button.title = item.label || item.text || "";
+        button.setAttribute("aria-label", item.label || item.text || "");
 
         button.style.top = item.area.top + "%";
         button.style.left = item.area.left + "%";
