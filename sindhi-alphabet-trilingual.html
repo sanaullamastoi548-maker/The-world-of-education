@@ -1,1 +1,377 @@
+<!DOCTYPE html>
+<html lang="sd">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سنڌي الفابيٽ | سندھی اردو انگلش</title>
 
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Arabic:wght@500;700;800&family=Noto+Nastaliq+Urdu:wght@500;700&family=Nunito:wght@600;700;800;900&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 18px;
+    background: linear-gradient(135deg, #e3f2fd, #fff8e1, #fce4ec, #e8f5e9);
+    font-family: 'Noto Sans Arabic', sans-serif;
+}
+
+header {
+    text-align: center;
+    padding: 28px 16px;
+    background: linear-gradient(120deg, #0b7285, #2b8a3e, #e67700);
+    color: white;
+    border-radius: 34px;
+    border: 4px solid rgba(255, 255, 255, 0.8);
+    margin-bottom: 22px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 34px;
+}
+
+header p {
+    margin: 8px 0 0;
+    font-size: 18px;
+}
+
+.top-nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+
+.nav-btn {
+    background: #fff9db;
+    color: #184e2e;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 2px solid #f59f00;
+    font-weight: bold;
+    font-size: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.search {
+    width: 100%;
+    max-width: 540px;
+    display: block;
+    margin: 18px auto 24px;
+    padding: 15px 20px;
+    border: 3px solid #1971c2;
+    border-radius: 999px;
+    font-size: 18px;
+    background: #ffffff;
+    outline: none;
+    text-align: center;
+    box-shadow: 0 5px 14px rgba(25, 113, 194, 0.14);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 24px;
+    max-width: 1280px;
+    margin: auto;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 36px;
+    padding: 20px 18px;
+    text-align: center;
+    border: 4px solid var(--main-color);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.15);
+}
+
+.letter-circle {
+    width: 96px;
+    height: 96px;
+    line-height: 90px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    border: 4px dashed var(--main-color);
+    background: var(--soft-bg);
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--red-color);
+}
+
+.word {
+    display: inline-block;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--blue-color);
+    background: #e7f5ff;
+    border: 2px solid #74c0fc;
+    border-radius: 999px;
+    padding: 4px 20px;
+    margin: 6px auto 12px;
+}
+
+.cartoon {
+    width: 175px;
+    height: 175px;
+    margin: 10px auto 14px;
+    border-radius: 50%;
+    border: 5px solid var(--gold-color);
+    background: radial-gradient(circle, #fff9db 0%, #f1f3f5 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 98px;
+    box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.08), 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+.language {
+    padding: 12px 14px;
+    margin-top: 11px;
+    border-radius: 24px;
+    border: 2px solid transparent;
+}
+
+.sd {
+    direction: rtl;
+    font-family: 'Noto Sans Arabic', sans-serif;
+    background: #fff5f5;
+    border-color: #ffa8a8;
+    color: #c92a2a;
+}
+
+.ur {
+    direction: rtl;
+    font-family: 'Noto Nastaliq Urdu', serif;
+    background: #f3f0ff;
+    border-color: #b197fc;
+    color: #5f3dc4;
+}
+
+.en {
+    direction: ltr;
+    font-family: 'Fredoka', 'Nunito', sans-serif;
+    background: #ebfbee;
+    border-color: #69db7c;
+    color: #2b8a3e;
+}
+
+.language small {
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    background: #ffffff;
+    color: #343a40;
+}
+
+.language strong {
+    display: block;
+    font-size: 19px;
+    line-height: 1.65;
+}
+
+.case-badge {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    background: #fff3bf;
+    color: #b56500;
+    border: 1px solid #ffd43b;
+}
+
+footer {
+    text-align: center;
+    margin: 34px 0 14px;
+    padding: 16px;
+    border-radius: 28px;
+    background: #ffffff;
+    color: #2b8a3e;
+    font-weight: bold;
+    font-size: 17px;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 480px) {
+    body { padding: 10px; }
+    .grid { grid-template-columns: 1fr; gap: 18px; }
+    .card { border-radius: 28px; padding: 16px 12px; }
+    .cartoon { width: 155px; height: 155px; font-size: 86px; }
+    .language strong { font-size: 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 سنڌي الفابيٽ</h1>
+    <p>سندھی، اردو اور انگلش تصویروں کے ساتھ سیکھیں</p>
+    <p>🌸 تعليم جي دنيا 🌍</p>
+    <div class="top-nav">
+        <a class="nav-btn" href="index.html">← سنڌي الفابيٽ (مکيه صفحو)</a>
+        <a class="nav-btn" href="math.html">🔢 Mathematics</a>
+    </div>
+</header>
+
+<input
+    class="search"
+    type="search"
+    id="search"
+    placeholder="حرف یا لفظ تلاش کریں..."
+    oninput="searchWords()"
+>
+
+<div class="grid" id="alphabet"></div>
+
+<footer>
+    ❤️ تعليم هر ٻار جو حق آهي ❤️
+    <br>
+    تعليم جي دنيا
+</footer>
+
+<script>
+const lessons = [
+{l:"ا",w:"اک",u:"آنکھ",e:"Eye",us:"الف سے آنکھ",es:"This is an eye.",emoji:"👁️"},
+{l:"ب",w:"بدڪ",u:"بطخ",e:"Duck",us:"ب سے بطخ",es:"This is a duck.",emoji:"🦆"},
+{l:"ٻ",w:"ٻڪري",u:"بکری",e:"Goat",us:"ٻ سے بکری",es:"This is a goat.",emoji:"🐐"},
+{l:"ڀ",w:"ڀٿ",u:"دیوار",e:"Wall",us:"بھ سے دیوار",es:"This is a wall.",emoji:"🧱"},
+{l:"ت",w:"تارو",u:"ستارہ",e:"Star",us:"ت سے ستارہ",es:"This is a star.",emoji:"⭐"},
+{l:"ٿ",w:"ٿمڀو",u:"کھمبا",e:"Pole",us:"تھ سے کھمبا",es:"This is a pole.",emoji:"🗼"},
+{l:"ٽ",w:"ٽوپي",u:"ٹوپی",e:"Cap",us:"ٹ سے ٹوپی",es:"This is a cap.",emoji:"🧢"},
+{l:"ٺ",w:"ٺوٺ",u:"کہنی",e:"Elbow",us:"ٹھ سے کہنی",es:"This is an elbow.",emoji:"💪"},
+{l:"ث",w:"ثمر",u:"پھل",e:"Fruit",us:"ث سے ثمر",es:"This is a fruit.",emoji:"🍎"},
+{l:"پ",w:"پڳ",u:"پگڑی",e:"Turban",us:"پ سے پگڑی",es:"This is a turban.",emoji:"👳"},
+{l:"ج",w:"جتي",u:"جوتا",e:"Shoe",us:"ج سے جوتا",es:"This is a shoe.",emoji:"👞"},
+{l:"ڄ",w:"ڄڀ",u:"زبان",e:"Tongue",us:"ڄ سے زبان",es:"This is a tongue.",emoji:"👅"},
+{l:"جھ",w:"جھرڪي",u:"چڑیا",e:"Sparrow",us:"جھ سے چڑیا",es:"This is a sparrow.",emoji:"🐦"},
+{l:"ڃ",w:"مڃ",u:"بان / رسّی",e:"Twine",us:"ڃ سے بان",es:"Rope twine for cot.",emoji:"🪢"},
+{l:"چ",w:"چنڊ",u:"چاند",e:"Moon",us:"چ سے چاند",es:"This is the moon.",emoji:"🌙"},
+{l:"ڇ",w:"ڇٽي",u:"چھتری",e:"Umbrella",us:"چھ سے چھتری",es:"This is an umbrella.",emoji:"☂️"},
+{l:"ح",w:"حجم",u:"حجام",e:"Barber",us:"ح سے حجام",es:"This is a barber.",emoji:"✂️"},
+{l:"خ",w:"خچر",u:"خچر",e:"Mule",us:"خ سے خچر",es:"This is a mule.",emoji:"🐴"},
+{l:"د",w:"در",u:"دروازہ",e:"Door",us:"د سے دروازہ",es:"This is a door.",emoji:"🚪"},
+{l:"ڌ",w:"ڌوٻي",u:"دھوبی (نہر کے کنارے کپڑے دھونے والا)",e:"Washerman by the water",us:"دھ سے دھوبی کنارے کپڑے دھوتا ہے",es:"Washerman washing clothes by the water.",emoji:"🌊"},
+{l:"ڏ",w:"ڏيڏر",u:"مینڈک",e:"Frog",us:"ڏ سے مینڈک",es:"This is a frog.",emoji:"🐸"},
+{l:"ڊ",w:"ڊيل",u:"مور پنکھ",e:"Peacock feather",us:"ڊ سے مور پنکھ",es:"This is a peacock feather.",emoji:"🦚"},
+{l:"ڍ",w:"ڍڳو",u:"بیل",e:"Bull",us:"ڈھ سے بیل",es:"This is a bull.",emoji:"🐂"},
+{l:"ذ",w:"ذرو",u:"ذرہ",e:"Speck",us:"ذ سے ذرہ",es:"This is a tiny speck.",emoji:"🌾"},
+{l:"ر",w:"ريل",u:"ریل گاڑی",e:"Train",us:"ر سے ریل گاڑی",es:"This is a train.",emoji:"🚂"},
+{l:"ڙ",w:"ماڙي",u:"ماڑی",e:"Upper floor",us:"ڙ سے ماڑی",es:"This is an upper floor.",emoji:"🏠"},
+{l:"ز",w:"زنجير",u:"زنجیر",e:"Chain",us:"ز سے زنجیر",es:"This is a chain.",emoji:"⛓️"},
+{l:"س",w:"سيٽي",u:"سیٹی",e:"Whistle",us:"س سے سیٹی",es:"This is a whistle.",emoji:"📣"},
+{l:"ش",w:"شينھن",u:"شیر",e:"Lion",us:"ش سے شیر",es:"This is a lion.",emoji:"🦁"},
+{l:"ص",w:"صوف",u:"سیب",e:"Apple",us:"ص سے سیب",es:"This is an apple.",emoji:"🍎"},
+{l:"ض",w:"ضعيف",u:"ضعیف",e:"Weak",us:"ض سے ضعیف",es:"Weak.",emoji:"🧓"},
+{l:"ط",w:"طوطو",u:"طوطا",e:"Parrot",us:"ط سے طوطا",es:"This is a parrot.",emoji:"🦜"},
+{l:"ظ",w:"ظالم",u:"ظالم",e:"Cruel person",us:"ظ سے ظالم",es:"A cruel person.",emoji:"😠"},
+{l:"ع",w:"عينک",u:"عینک",e:"Glasses",us:"ع سے عینک",es:"These are glasses.",emoji:"👓"},
+{l:"غ",w:"غاليچو",u:"قالین",e:"Carpet",us:"غ سے قالین",es:"This is a carpet.",emoji:"🧶"},
+{l:"ف",w:"فانوس",u:"فانوس",e:"Lantern",us:"ف سے فانوس",es:"This is a lantern.",emoji:"🏮"},
+{l:"ڦ",w:"ڦيٿو",u:"پہیہ",e:"Wheel",us:"ڦ سے پہیہ",es:"This is a wheel.",emoji:"🛞"},
+{l:"ق",w:"قلم",u:"قلم",e:"Pen",us:"ق سے قلم",es:"This is a pen.",emoji:"🖊️"},
+{l:"ڪ",w:"ڪتو",u:"کتا",e:"Dog",us:"ڪ سے کتا",es:"This is a dog.",emoji:"🐕"},
+{l:"ک",w:"کٽ",u:"چارپائی",e:"Cot",us:"ک سے چارپائی",es:"This is a cot.",emoji:"🛏️"},
+{l:"گ",w:"گڏھ",u:"گدھا",e:"Donkey",us:"گ سے گدھا",es:"This is a donkey.",emoji:"🫏"},
+{l:"ڳ",w:"ڳئون",u:"گائے",e:"Cow",us:"ڳ سے گائے",es:"This is a cow.",emoji:"🐄"},
+{l:"گھہ",w:"گھوڙو",u:"گھوڑا",e:"Horse",us:"گھ سے گھوڑا",es:"This is a horse.",emoji:"🐎"},
+{l:"ڱ",w:"سڱ",u:"سینگ",e:"Horn",us:"ڱ سے سینگ",es:"This is a horn.",emoji:"🦌"},
+{l:"ل",w:"لڪڻ",u:"لاٹھی",e:"Stick",us:"ل سے لاٹھی",es:"This is a stick.",emoji:"🦯"},
+{l:"م",w:"مس",u:"سیاہی",e:"Ink",us:"م سے سیاہی",es:"This is ink.",emoji:"🖋️"},
+{l:"ن",w:"نٿ",u:"نتھ",e:"Nose ring",us:"ن سے نتھ",es:"This is a nose ring.",emoji:"💍"},
+{l:"ڻ",w:"وڻ",u:"درخت",e:"Tree",us:"ڻ سے درخت",es:"This is a tree.",emoji:"🌳"},
+{l:"و",w:"واڍو",u:"بڑھئی / چارپائی ساز",e:"Carpenter",us:"و سے واڍو",es:"This is a carpenter.",emoji:"🪚"},
+{l:"ھ",w:"ھاٿي",u:"ہاتھی",e:"Elephant",us:"ھ سے ہاتھی",es:"This is an elephant.",emoji:"🐘"},
+{l:"ء",w:"ائٽ",u:"سوت / دھاگہ",e:"Yarn",us:"ء سے سوت",es:"This is spun yarn.",emoji:"🧵"},
+{l:"ي",w:"يڪتارو",u:"یک تارا",e:"One-string instrument",us:"ي سے یک تارا",es:"This is a musical instrument.",emoji:"🎸"}
+];
+
+const colorThemes = [
+    { main: "#e03131", soft: "#ffe3e3", red: "#c92a2a", blue: "#1864ab", gold: "#f59f00" },
+    { main: "#1971c2", soft: "#d0ebff", red: "#d9480f", blue: "#1864ab", gold: "#f08c00" },
+    { main: "#2f9e44", soft: "#d3f9d8", red: "#c92a2a", blue: "#1971c2", gold: "#e67700" },
+    { main: "#7048e8", soft: "#e5dbff", red: "#b5179e", blue: "#1864ab", gold: "#f59f00" },
+    { main: "#e8590c", soft: "#ffe8cc", red: "#c92a2a", blue: "#1c7ed6", gold: "#fab005" },
+    { main: "#0c8599", soft: "#c5f6fa", red: "#d9480f", blue: "#1864ab", gold: "#f59f00" }
+];
+
+function showWords(data) {
+    const container = document.getElementById("alphabet");
+    container.innerHTML = "";
+
+    data.forEach((item, index) => {
+        const theme = colorThemes[index % colorThemes.length];
+        const firstLetter = item.e.trim().charAt(0);
+        const upperChar = firstLetter.toUpperCase();
+        const lowerChar = firstLetter.toLowerCase();
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.style.setProperty("--main-color", theme.main);
+        card.style.setProperty("--soft-bg", theme.soft);
+        card.style.setProperty("--red-color", theme.red);
+        card.style.setProperty("--blue-color", theme.blue);
+        card.style.setProperty("--gold-color", theme.gold);
+
+        card.innerHTML = `
+            <div class="letter-circle">${item.l}</div>
+            <div class="word">${item.w}</div>
+
+            <div class="cartoon">${item.emoji}</div>
+
+            <div class="language sd">
+                <small>سنڌي</small>
+                <strong>${item.l} سان ${item.w}۔ هي ${item.w} آهي۔</strong>
+            </div>
+
+            <div class="language ur">
+                <small>اردو</small>
+                <strong>${item.us}۔ یہ ${item.u} ہے۔</strong>
+            </div>
+
+            <div class="language en">
+                <small>ENGLISH</small>
+                <strong>${item.e}. ${item.es}</strong>
+                <span class="case-badge">Big / Small: ${upperChar} / ${lowerChar}</span>
+            </div>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+function searchWords() {
+    const value = document.getElementById("search").value.trim().toLowerCase();
+
+    const filtered = lessons.filter(item =>
+        item.l.toLowerCase().includes(value) ||
+        item.w.toLowerCase().includes(value) ||
+        item.u.toLowerCase().includes(value) ||
+        item.e.toLowerCase().includes(value)
+    );
+
+    showWords(filtered);
+}
+
+showWords(lessons);
+</script>
+
+</body>
+</html>
