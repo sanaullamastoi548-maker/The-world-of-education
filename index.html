@@ -284,6 +284,67 @@ header p {
     background: black;
 }
 
+/* =================================== */
+/* نئين سبق وارو بٽن ۽ باڪس (بند حالت ۾) */
+/* =================================== */
+.trilingual-launcher {
+    max-width: 900px;
+    margin: 24px auto;
+    padding: 18px;
+    background: #fffdf5;
+    border: 2px solid #d9b95f;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+}
+
+.trilingual-open-btn {
+    background: #145d35;
+    color: #f3c85b;
+    border: 2px solid #d9b95f;
+    padding: 13px 26px;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+}
+
+.trilingual-open-btn:hover {
+    background: #1e7a48;
+}
+
+.trilingual-panel {
+    display: none;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 2px dashed #d9b95f;
+}
+
+.trilingual-panel.open {
+    display: block;
+}
+
+.trilingual-fullpage-link {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 9px 18px;
+    background: #f3c85b;
+    color: #185b37;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.trilingual-frame {
+    width: 100%;
+    height: 700px;
+    border: 2px solid #b8d4b0;
+    border-radius: 14px;
+    background: #ffffff;
+    display: block;
+}
+
 /* FOOTER */
 
 footer {
@@ -397,6 +458,22 @@ footer {
     </main>
 
 </div>
+
+<!-- =================================== -->
+<!-- بٹن دبانے پر کھلنے والا سبق سیکشن -->
+<!-- =================================== -->
+<section class="trilingual-launcher">
+    <button type="button" class="trilingual-open-btn" id="toggleTrilingualBtn" onclick="toggleTrilingualLesson()">
+        📚 سنڌي، اردو ۽ انگلش الفابيٽ سبق کوليو
+    </button>
+
+    <div class="trilingual-panel" id="trilingualPanel">
+        <a href="sindhi-alphabet-trilingual.html" class="trilingual-fullpage-link">
+            ↗ نئين الڳ صفحي ۾ پورو کوليو
+        </a>
+        <iframe data-src="sindhi-alphabet-trilingual.html" id="trilingualFrame" class="trilingual-frame" title="سنڌي، اردو ۽ انگلش الفابيٽ"></iframe>
+    </div>
+</section>
 
 <footer>
     <div>🌸 تعليم هر ٻار جو حق آهي 🌸</div>
@@ -1951,6 +2028,25 @@ let lessons = [
 ];
 
 let currentIndex = 0;
+
+/* بٹن دبانے پر نیا سبق کھولنے/بند کرنے کا فنکشن */
+
+function toggleTrilingualLesson() {
+    const panel = document.getElementById("trilingualPanel");
+    const btn = document.getElementById("toggleTrilingualBtn");
+    const frame = document.getElementById("trilingualFrame");
+
+    const isOpen = panel.classList.toggle("open");
+
+    if (isOpen) {
+        if (!frame.src && frame.dataset.src) {
+            frame.src = frame.dataset.src;
+        }
+        btn.textContent = "✖ سنڌي، اردو ۽ انگلش الفابيٽ سبق بند ڪريو";
+    } else {
+        btn.textContent = "📚 سنڌي، اردو ۽ انگلش الفابيٽ سبق کوليو";
+    }
+}
 
 /* آواز جو نظام */
 
