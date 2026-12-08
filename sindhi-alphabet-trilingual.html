@@ -64,7 +64,7 @@ header p {
     width: 100%;
     max-width: 540px;
     display: block;
-    margin: 18px auto 24px;
+    margin: 18px auto 14px;
     padding: 15px 20px;
     border: 3px solid #1971c2;
     border-radius: 999px;
@@ -73,6 +73,15 @@ header p {
     outline: none;
     text-align: center;
     box-shadow: 0 5px 14px rgba(25, 113, 194, 0.14);
+}
+
+.audio-note {
+    text-align: center;
+    color: #184e2e;
+    font-size: 15px;
+    font-weight: bold;
+    min-height: 24px;
+    margin-bottom: 18px;
 }
 
 .grid {
@@ -91,11 +100,16 @@ header p {
     border: 4px solid var(--main-color);
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
 }
 
 .card:hover {
     transform: translateY(-6px);
     box-shadow: 0 14px 28px rgba(0, 0, 0, 0.15);
+}
+
+.card.playing {
+    box-shadow: 0 0 0 5px #ffd43b, 0 14px 28px rgba(0, 0, 0, 0.18);
 }
 
 .letter-circle {
@@ -111,6 +125,13 @@ header p {
     color: var(--red-color);
 }
 
+.letter-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #495057;
+    margin-bottom: 6px;
+}
+
 .word {
     display: inline-block;
     font-size: 28px;
@@ -120,7 +141,7 @@ header p {
     border: 2px solid #74c0fc;
     border-radius: 999px;
     padding: 4px 20px;
-    margin: 6px auto 12px;
+    margin: 4px auto 12px;
 }
 
 .cartoon {
@@ -239,6 +260,8 @@ footer {
     oninput="searchWords()"
 >
 
+<div class="audio-note" id="audioStatus">آواز ٻڌڻ لاءِ ڪنهن به ڪارڊ تي ٽچ ڪريو</div>
+
 <div class="grid" id="alphabet"></div>
 
 <footer>
@@ -247,60 +270,67 @@ footer {
     تعليم جي دنيا
 </footer>
 
+<audio id="cardPlayer"></audio>
+
 <script>
+const USERNAME = "sanaullamastoi548-maker";
+const REPOSITORY = "The-world-of-education";
+const BRANCH = "main";
+const RAW_ROOT = `https://raw.githubusercontent.com/${USERNAME}/${REPOSITORY}/${BRANCH}/`;
+
 const lessons = [
-{l:"ا",w:"اک",u:"آنکھ",e:"Eye",us:"الف سے آنکھ",es:"This is an eye.",emoji:"👁️"},
-{l:"ب",w:"بدڪ",u:"بطخ",e:"Duck",us:"ب سے بطخ",es:"This is a duck.",emoji:"🦆"},
-{l:"ٻ",w:"ٻڪري",u:"بکری",e:"Goat",us:"ٻ سے بکری",es:"This is a goat.",emoji:"🐐"},
-{l:"ڀ",w:"ڀٿ",u:"دیوار",e:"Wall",us:"بھ سے دیوار",es:"This is a wall.",emoji:"🧱"},
-{l:"ت",w:"تارو",u:"ستارہ",e:"Star",us:"ت سے ستارہ",es:"This is a star.",emoji:"⭐"},
-{l:"ٿ",w:"ٿمڀو",u:"کھمبا",e:"Pole",us:"تھ سے کھمبا",es:"This is a pole.",emoji:"🗼"},
-{l:"ٽ",w:"ٽوپي",u:"ٹوپی",e:"Cap",us:"ٹ سے ٹوپی",es:"This is a cap.",emoji:"🧢"},
-{l:"ٺ",w:"ٺوٺ",u:"کہنی",e:"Elbow",us:"ٹھ سے کہنی",es:"This is an elbow.",emoji:"💪"},
-{l:"ث",w:"ثمر",u:"پھل",e:"Fruit",us:"ث سے ثمر",es:"This is a fruit.",emoji:"🍎"},
-{l:"پ",w:"پڳ",u:"پگڑی",e:"Turban",us:"پ سے پگڑی",es:"This is a turban.",emoji:"👳"},
-{l:"ج",w:"جتي",u:"جوتا",e:"Shoe",us:"ج سے جوتا",es:"This is a shoe.",emoji:"👞"},
-{l:"ڄ",w:"ڄڀ",u:"زبان",e:"Tongue",us:"ڄ سے زبان",es:"This is a tongue.",emoji:"👅"},
-{l:"جھ",w:"جھرڪي",u:"چڑیا",e:"Sparrow",us:"جھ سے چڑیا",es:"This is a sparrow.",emoji:"🐦"},
-{l:"ڃ",w:"مڃ",u:"بان / رسّی",e:"Twine",us:"ڃ سے بان",es:"Rope twine for cot.",emoji:"🪢"},
-{l:"چ",w:"چنڊ",u:"چاند",e:"Moon",us:"چ سے چاند",es:"This is the moon.",emoji:"🌙"},
-{l:"ڇ",w:"ڇٽي",u:"چھتری",e:"Umbrella",us:"چھ سے چھتری",es:"This is an umbrella.",emoji:"☂️"},
-{l:"ح",w:"حجم",u:"حجام",e:"Barber",us:"ح سے حجام",es:"This is a barber.",emoji:"✂️"},
-{l:"خ",w:"خچر",u:"خچر",e:"Mule",us:"خ سے خچر",es:"This is a mule.",emoji:"🐴"},
-{l:"د",w:"در",u:"دروازہ",e:"Door",us:"د سے دروازہ",es:"This is a door.",emoji:"🚪"},
-{l:"ڌ",w:"ڌوٻي",u:"دھوبی (نہر کے کنارے کپڑے دھونے والا)",e:"Washerman by the water",us:"دھ سے دھوبی کنارے کپڑے دھوتا ہے",es:"Washerman washing clothes by the water.",emoji:"🌊"},
-{l:"ڏ",w:"ڏيڏر",u:"مینڈک",e:"Frog",us:"ڏ سے مینڈک",es:"This is a frog.",emoji:"🐸"},
-{l:"ڊ",w:"ڊيل",u:"مور پنکھ",e:"Peacock feather",us:"ڊ سے مور پنکھ",es:"This is a peacock feather.",emoji:"🦚"},
-{l:"ڍ",w:"ڍڳو",u:"بیل",e:"Bull",us:"ڈھ سے بیل",es:"This is a bull.",emoji:"🐂"},
-{l:"ذ",w:"ذرو",u:"ذرہ",e:"Speck",us:"ذ سے ذرہ",es:"This is a tiny speck.",emoji:"🌾"},
-{l:"ر",w:"ريل",u:"ریل گاڑی",e:"Train",us:"ر سے ریل گاڑی",es:"This is a train.",emoji:"🚂"},
-{l:"ڙ",w:"ماڙي",u:"ماڑی",e:"Upper floor",us:"ڙ سے ماڑی",es:"This is an upper floor.",emoji:"🏠"},
-{l:"ز",w:"زنجير",u:"زنجیر",e:"Chain",us:"ز سے زنجیر",es:"This is a chain.",emoji:"⛓️"},
-{l:"س",w:"سيٽي",u:"سیٹی",e:"Whistle",us:"س سے سیٹی",es:"This is a whistle.",emoji:"📣"},
-{l:"ش",w:"شينھن",u:"شیر",e:"Lion",us:"ش سے شیر",es:"This is a lion.",emoji:"🦁"},
-{l:"ص",w:"صوف",u:"سیب",e:"Apple",us:"ص سے سیب",es:"This is an apple.",emoji:"🍎"},
-{l:"ض",w:"ضعيف",u:"ضعیف",e:"Weak",us:"ض سے ضعیف",es:"Weak.",emoji:"🧓"},
-{l:"ط",w:"طوطو",u:"طوطا",e:"Parrot",us:"ط سے طوطا",es:"This is a parrot.",emoji:"🦜"},
-{l:"ظ",w:"ظالم",u:"ظالم",e:"Cruel person",us:"ظ سے ظالم",es:"A cruel person.",emoji:"😠"},
-{l:"ع",w:"عينک",u:"عینک",e:"Glasses",us:"ع سے عینک",es:"These are glasses.",emoji:"👓"},
-{l:"غ",w:"غاليچو",u:"قالین",e:"Carpet",us:"غ سے قالین",es:"This is a carpet.",emoji:"🧶"},
-{l:"ف",w:"فانوس",u:"فانوس",e:"Lantern",us:"ف سے فانوس",es:"This is a lantern.",emoji:"🏮"},
-{l:"ڦ",w:"ڦيٿو",u:"پہیہ",e:"Wheel",us:"ڦ سے پہیہ",es:"This is a wheel.",emoji:"🛞"},
-{l:"ق",w:"قلم",u:"قلم",e:"Pen",us:"ق سے قلم",es:"This is a pen.",emoji:"🖊️"},
-{l:"ڪ",w:"ڪتو",u:"کتا",e:"Dog",us:"ڪ سے کتا",es:"This is a dog.",emoji:"🐕"},
-{l:"ک",w:"کٽ",u:"چارپائی",e:"Cot",us:"ک سے چارپائی",es:"This is a cot.",emoji:"🛏️"},
-{l:"گ",w:"گڏھ",u:"گدھا",e:"Donkey",us:"گ سے گدھا",es:"This is a donkey.",emoji:"🫏"},
-{l:"ڳ",w:"ڳئون",u:"گائے",e:"Cow",us:"ڳ سے گائے",es:"This is a cow.",emoji:"🐄"},
-{l:"گھہ",w:"گھوڙو",u:"گھوڑا",e:"Horse",us:"گھ سے گھوڑا",es:"This is a horse.",emoji:"🐎"},
-{l:"ڱ",w:"سڱ",u:"سینگ",e:"Horn",us:"ڱ سے سینگ",es:"This is a horn.",emoji:"🦌"},
-{l:"ل",w:"لڪڻ",u:"لاٹھی",e:"Stick",us:"ل سے لاٹھی",es:"This is a stick.",emoji:"🦯"},
-{l:"م",w:"مس",u:"سیاہی",e:"Ink",us:"م سے سیاہی",es:"This is ink.",emoji:"🖋️"},
-{l:"ن",w:"نٿ",u:"نتھ",e:"Nose ring",us:"ن سے نتھ",es:"This is a nose ring.",emoji:"💍"},
-{l:"ڻ",w:"وڻ",u:"درخت",e:"Tree",us:"ڻ سے درخت",es:"This is a tree.",emoji:"🌳"},
-{l:"و",w:"واڍو",u:"بڑھئی / چارپائی ساز",e:"Carpenter",us:"و سے واڍو",es:"This is a carpenter.",emoji:"🪚"},
-{l:"ھ",w:"ھاٿي",u:"ہاتھی",e:"Elephant",us:"ھ سے ہاتھی",es:"This is an elephant.",emoji:"🐘"},
-{l:"ء",w:"ائٽ",u:"سوت / دھاگہ",e:"Yarn",us:"ء سے سوت",es:"This is spun yarn.",emoji:"🧵"},
-{l:"ي",w:"يڪتارو",u:"یک تارا",e:"One-string instrument",us:"ي سے یک تارا",es:"This is a musical instrument.",emoji:"🎸"}
+{letter:"ا", name:"الف", word:"اک", audio:"media/media/audio/alif-ak.mp3", u:"آنکھ", e:"Eye", us:"الف سے آنکھ", es:"This is an eye.", emoji:"👁️"},
+{letter:"ب", name:"بي", word:"بدڪ", audio:"media/media/audio/be-badaq.mp3", u:"بطخ", e:"Duck", us:"ب سے بطخ", es:"This is a duck.", emoji:"🦆"},
+{letter:"ٻ", name:"ٻ", word:"ٻڪري", audio:"media/media/audio/ba-bakri.mp3", u:"بکری", e:"Goat", us:"ٻ سے بکری", es:"This is a goat.", emoji:"🐐"},
+{letter:"ڀ", name:"ڀ", word:"ڀٿ", audio:"media/media/audio/bh-bhat.mp3", u:"دیوار", e:"Wall", us:"بھ سے دیوار", es:"This is a wall.", emoji:"🧱"},
+{letter:"ت", name:"تي", word:"تارو", audio:"media/media/audio/te-taro.mp3", u:"ستارہ", e:"Star", us:"ت سے ستارہ", es:"This is a star.", emoji:"⭐"},
+{letter:"ٿ", name:"ٿ", word:"ٿمڀو", audio:"media/media/audio/th-thambho.mp3", u:"کھمبا", e:"Pole", us:"تھ سے کھمبا", es:"This is a pole.", emoji:"🗼"},
+{letter:"ٽ", name:"ٽ", word:"ٽوپي", audio:"media/media/audio/te-topi.mp3", u:"ٹوپی", e:"Cap", us:"ٹ سے ٹوپی", es:"This is a cap.", emoji:"🧢"},
+{letter:"ٺ", name:"ٺ", word:"ٺوٺ", audio:"media/media/audio/th-thoth.mp3", u:"کہنی", e:"Elbow", us:"ٹھ سے کہنی", es:"This is an elbow.", emoji:"💪"},
+{letter:"ث", name:"ثي", word:"ثمر", audio:"", u:"پھل", e:"Fruit", us:"ث سے ثمر", es:"This is a fruit.", emoji:"🍎"},
+{letter:"پ", name:"پي", word:"پڳ", audio:"", u:"پگڑی", e:"Turban", us:"پ سے پگڑی", es:"This is a turban.", emoji:"👳"},
+{letter:"ج", name:"جيم", word:"جتي", audio:"", u:"جوتا", e:"Shoe", us:"ج سے جوتا", es:"This is a shoe.", emoji:"👞"},
+{letter:"ڄ", name:"ڄ", word:"ڄڀ", audio:"", u:"زبان", e:"Tongue", us:"ڄ سے زبان", es:"This is a tongue.", emoji:"👅"},
+{letter:"جھ", name:"جھ", word:"جھرڪي", audio:"", u:"چڑیا", e:"Sparrow", us:"جھ سے چڑیا", es:"This is a sparrow.", emoji:"🐦"},
+{letter:"ڃ", name:"ڃ", word:"مڃ", audio:"", u:"بان / رسّی", e:"Twine", us:"ڃ سے بان", es:"Rope twine for cot.", emoji:"🪢"},
+{letter:"چ", name:"چي", word:"چنڊ", audio:"", u:"چاند", e:"Moon", us:"چ سے چاند", es:"This is the moon.", emoji:"🌙"},
+{letter:"ڇ", name:"ڇي", word:"ڇٽي", audio:"", u:"چھتری", e:"Umbrella", us:"چھ سے چھتری", es:"This is an umbrella.", emoji:"☂️"},
+{letter:"ح", name:"حي", word:"حجم", audio:"", u:"حجام", e:"Barber", us:"ح سے حجام", es:"This is a barber.", emoji:"✂️"},
+{letter:"خ", name:"خي", word:"خچر", audio:"", u:"خچر", e:"Mule", us:"خ سے خچر", es:"This is a mule.", emoji:"🐴"},
+{letter:"د", name:"دال", word:"در", audio:"", u:"دروازہ", e:"Door", us:"د سے دروازہ", es:"This is a door.", emoji:"🚪"},
+{letter:"ڌ", name:"ڌ", word:"ڌوٻي", audio:"", u:"دھوبی (نہر کے کنارے کپڑے دھونے والا)", e:"Washerman by the water", us:"دھ سے دھوبی کنارے کپڑے دھوتا ہے", es:"Washerman washing clothes by the water.", emoji:"🌊"},
+{letter:"ڏ", name:"ڏ", word:"ڏيڏر", audio:"", u:"مینڈک", e:"Frog", us:"ڏ سے مینڈک", es:"This is a frog.", emoji:"🐸"},
+{letter:"ڊ", name:"ڊ", word:"ڊريل", audio:"", u:"مور پنکھ", e:"Peacock feather", us:"ڊ سے مور پنکھ", es:"This is a peacock feather.", emoji:"🦚"},
+{letter:"ڍ", name:"ڍ", word:"ڍڳو", audio:"", u:"بیل", e:"Bull", us:"ڈھ سے بیل", es:"This is a bull.", emoji:"🐂"},
+{letter:"ذ", name:"ذال", word:"ذرو", audio:"", u:"ذرہ", e:"Speck", us:"ذ سے ذرہ", es:"This is a tiny speck.", emoji:"🌾"},
+{letter:"ر", name:"ري", word:"ريل", audio:"", u:"ریل گاڑی", e:"Train", us:"ر سے ریل گاڑی", es:"This is a train.", emoji:"🚂"},
+{letter:"ڙ", name:"ڙ", word:"ماڙي", audio:"", u:"ماڑی", e:"Upper floor", us:"ڙ سے ماڑی", es:"This is an upper floor.", emoji:"🏠"},
+{letter:"ز", name:"زي", word:"زنجير", audio:"", u:"زنجیر", e:"Chain", us:"ز سے زنجیر", es:"This is a chain.", emoji:"⛓️"},
+{letter:"س", name:"سين", word:"سيٽي", audio:"", u:"سیٹی", e:"Whistle", us:"س سے سیٹی", es:"This is a whistle.", emoji:"📣"},
+{letter:"ش", name:"شين", word:"شينھن", audio:"", u:"شیر", e:"Lion", us:"ش سے شیر", es:"This is a lion.", emoji:"🦁"},
+{letter:"ص", name:"صاد", word:"صوف", audio:"", u:"سیب", e:"Apple", us:"ص سے سیب", es:"This is an apple.", emoji:"🍎"},
+{letter:"ض", name:"ضاد", word:"ضعيف", audio:"", u:"ضعیف", e:"Weak", us:"ض سے ضعیف", es:"Weak.",emoji:"🧓"},
+{letter:"ط", name:"طا", word:"طوطو", audio:"", u:"طوطا", e:"Parrot", us:"ط سے طوطا", es:"This is a parrot.", emoji:"🦜"},
+{letter:"ظ", name:"ظا", word:"ظالم", audio:"", u:"ظالم", e:"Cruel person", us:"ظ سے ظالم", es:"A cruel person.", emoji:"😠"},
+{letter:"ع", name:"عين", word:"عينک", audio:"", u:"عینک", e:"Glasses", us:"ع سے عینک", es:"These are glasses.", emoji:"👓"},
+{letter:"غ", name:"غين", word:"غاليچو", audio:"", u:"قالین", e:"Carpet", us:"غ سے قالین", es:"This is a carpet.", emoji:"🧶"},
+{letter:"ف", name:"في", word:"فانوس", audio:"", u:"فانوس", e:"Lantern", us:"ف سے فانوس", es:"This is a lantern.", emoji:"🏮"},
+{letter:"ڦ", name:"ڦ", word:"ڦيٿو", audio:"", u:"پہیہ", e:"Wheel", us:"ڦ سے پہیہ", es:"This is a wheel.", emoji:"🛞"},
+{letter:"ق", name:"قاف", word:"قلم", audio:"", u:"قلم", e:"Pen", us:"ق سے قلم", es:"This is a pen.", emoji:"🖊️"},
+{letter:"ڪ", name:"ڪاف", word:"ڪتو", audio:"", u:"کتا", e:"Dog", us:"ڪ سے کتا", es:"This is a dog.", emoji:"🐕"},
+{letter:"ک", name:"ک", word:"کٽ", audio:"", u:"چارپائی", e:"Cot", us:"ک سے چارپائی", es:"This is a cot.", emoji:"🛏️"},
+{letter:"گ", name:"گ", word:"گڏھ", audio:"", u:"گدھا", e:"Donkey", us:"گ سے گدھا", es:"This is a donkey.", emoji:"🫏"},
+{letter:"ڳ", name:"ڳ", word:"ڳئون", audio:"", u:"گائے", e:"Cow", us:"ڳ سے گائے", es:"This is a cow.", emoji:"🐄"},
+{letter:"گھہ", name:"گھہ", word:"گھوڙو", audio:"", u:"گھوڑا", e:"Horse", us:"گھ سے گھوڑا", es:"This is a horse.", emoji:"🐎"},
+{letter:"ڱ", name:"ڱ", word:"سڱ", audio:"", u:"سینگ", e:"Horn", us:"ڱ سے سینگ", es:"This is a horn.", emoji:"🦌"},
+{letter:"ل", name:"لام", word:"لڪڻ", audio:"", u:"لاٹھی", e:"Stick", us:"ل سے لاٹھی", es:"This is a stick.", emoji:"🦯"},
+{letter:"م", name:"ميم", word:"مس", audio:"", u:"سیاہی", e:"Ink", us:"م سے سیاہی", es:"This is ink.", emoji:"🖋️"},
+{letter:"ن", name:"نون", word:"نٿ", audio:"", u:"نتھ", e:"Nose ring", us:"ن سے نتھ", es:"This is a nose ring.", emoji:"💍"},
+{letter:"ڻ", name:"ڻ", word:"وڻ", audio:"", u:"درخت", e:"Tree", us:"ڻ سے درخت", es:"This is a tree.", emoji:"🌳"},
+{letter:"و", name:"واو", word:"وا", audio:"", u:"بڑھئی / چارپائی ساز", e:"Carpenter", us:"و سے وا", es:"This is a carpenter.", emoji:"🪚"},
+{letter:"ھ", name:"ھي", word:"ھاٿي", audio:"", u:"ہاتھی", e:"Elephant", us:"ھ سے ہاتھی", es:"This is an elephant.", emoji:"🐘"},
+{letter:"ء", name:"همزو", word:"ائٽ", audio:"", u:"سوت / دھاگہ", e:"Yarn", us:"ء سے سوت", es:"This is spun yarn.", emoji:"🧵"},
+{letter:"ي", name:"يي", word:"يڪتارو", audio:"", u:"یک تارا", e:"One-string instrument", us:"ي سے یک تارا", es:"This is a musical instrument.", emoji:"🎸"}
 ];
 
 const colorThemes = [
@@ -311,6 +341,49 @@ const colorThemes = [
     { main: "#e8590c", soft: "#ffe8cc", red: "#c92a2a", blue: "#1c7ed6", gold: "#fab005" },
     { main: "#0c8599", soft: "#c5f6fa", red: "#d9480f", blue: "#1864ab", gold: "#f59f00" }
 ];
+
+const player = document.getElementById("cardPlayer");
+let playingCard = null;
+
+function playLessonAudio(audioPath, cardEl, wordText) {
+    const statusEl = document.getElementById("audioStatus");
+
+    player.pause();
+    player.currentTime = 0;
+
+    if (playingCard) {
+        playingCard.classList.remove("playing");
+        playingCard = null;
+    }
+
+    if (!audioPath) {
+        statusEl.textContent = `لفظ: ${wordText} (هن لفظ جي آڊيو اڃا شامل ناهي)`;
+        return;
+    }
+
+    const fullUrl = RAW_ROOT + audioPath
+        .split("/")
+        .map(part => encodeURIComponent(part))
+        .join("/");
+
+    player.src = fullUrl;
+    cardEl.classList.add("playing");
+    playingCard = cardEl;
+    statusEl.textContent = `🔊 هلي رهيو آهي: ${wordText}`;
+
+    player.play().catch(() => {
+        statusEl.textContent = `آواز هلائڻ ۾ مسئلو ٿيو: ${wordText}`;
+        cardEl.classList.remove("playing");
+    });
+}
+
+player.addEventListener("ended", () => {
+    if (playingCard) {
+        playingCard.classList.remove("playing");
+        playingCard = null;
+    }
+    document.getElementById("audioStatus").textContent = "آواز ٻڌڻ لاءِ ڪنهن به ڪارڊ تي ٽچ ڪريو";
+});
 
 function showWords(data) {
     const container = document.getElementById("alphabet");
@@ -330,15 +403,18 @@ function showWords(data) {
         card.style.setProperty("--blue-color", theme.blue);
         card.style.setProperty("--gold-color", theme.gold);
 
+        card.onclick = () => playLessonAudio(item.audio, card, item.word);
+
         card.innerHTML = `
-            <div class="letter-circle">${item.l}</div>
-            <div class="word">${item.w}</div>
+            <div class="letter-circle">${item.letter}</div>
+            <div class="letter-name">${item.name}</div>
+            <div class="word">${item.word}</div>
 
             <div class="cartoon">${item.emoji}</div>
 
             <div class="language sd">
                 <small>سنڌي</small>
-                <strong>${item.l} سان ${item.w}۔ هي ${item.w} آهي۔</strong>
+                <strong>${item.letter} سان ${item.word}۔ هي ${item.word} آهي۔</strong>
             </div>
 
             <div class="language ur">
@@ -361,8 +437,9 @@ function searchWords() {
     const value = document.getElementById("search").value.trim().toLowerCase();
 
     const filtered = lessons.filter(item =>
-        item.l.toLowerCase().includes(value) ||
-        item.w.toLowerCase().includes(value) ||
+        item.letter.toLowerCase().includes(value) ||
+        item.name.toLowerCase().includes(value) ||
+        item.word.toLowerCase().includes(value) ||
         item.u.toLowerCase().includes(value) ||
         item.e.toLowerCase().includes(value)
     );
