@@ -1969,6 +1969,265 @@ const extraLessons = [
 ];
 
 
+/* زبر، زیر، پیش سبق (order 85 سے شروع، ترتیب: زبر، پھر زیر، پھر پیش) */
+
+const zabarZerPeshLessons = [
+    // 1. ا (Alif)
+    { slug: "alif-zabar", order: 85, title: "ا زبر", image: "folderAlf zabr zer pesh/folder image/alif_zabar_a.jpg", instruction: "ا زبر جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ا زبر", audio: "folderAlf zabr zer pesh/folder mp3/alif_zabar_a.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "alif-zer", order: 86, title: "ا زير", image: "folderAlf zabr zer pesh/Folder image zeer/alif_zer_e.jpg", instruction: "ا زير جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ا زير", audio: "folderAlf zabr zer pesh/folder mp3/alif_zer_e.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "alif-pesh", order: 87, title: "ا پيش", image: "folderAlf zabr zer pesh/Folder image pesh/alif_pesh_o.jpg", instruction: "ا پيش جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ا پيش", audio: "folderAlf zabr zer pesh/folder mp3/alif_pesh_o.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 2. ب (Be)
+    { slug: "be-zabar", order: 88, title: "ب زبر", image: "folderAlf zabr zer pesh/folder image/be_zabar_ba.jpg", instruction: "ب زبر جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ب زبر", audio: "folderAlf zabr zer pesh/folder mp3/be_zabar_ba.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "be-zer", order: 89, title: "ب زير", image: "folderAlf zabr zer pesh/Folder image zeer/be_zer_be.jpg", instruction: "ب زير جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ب زير", audio: "folderAlf zabr zer pesh/folder mp3/be_zer_be.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "be-pesh", order: 90, title: "ب پيش", image: "folderAlf zabr zer pesh/Folder image pesh/be_pesh_bo.jpg", instruction: "ب پيش جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ب پيش", audio: "folderAlf zabr zer pesh/folder mp3/be_pesh_bo.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 3. ٻ (Bbe)
+    { slug: "bbe-zabar", order: 91, title: "ٻ زبر", image: "folderAlf zabr zer pesh/folder image/bbe_zabar_bba.jpg", instruction: "ٻ زبر جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ٻ زبر", audio: "folderAlf zabr zer pesh/folder mp3/bbe_zabar_bba.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "bbe-zer", order: 92, title: "ٻ زير", image: "folderAlf zabr zer pesh/Folder image zeer/bbe_zer_bbe.jpg", instruction: "ٻ زير جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ٻ زير", audio: "folderAlf zabr zer pesh/folder mp3/bbe_zer_bbe.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "bbe-pesh", order: 93, title: "ٻ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/bbe_pesh_bbo.jpg", instruction: "ٻ پيش جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ٻ پيش", audio: "folderAlf zabr zer pesh/folder mp3/bbe_pesh_bbo.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 4. ڀ (Bhe)
+    { slug: "bhe-zabar", order: 94, title: "ڀ زبر", image: "folderAlf zabr zer pesh/folder image/bhe_zabar_bha.jpg", instruction: "ڀ زبر جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ڀ زبر", audio: "folderAlf zabr zer pesh/folder mp3/bhe_zabar_bha.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "bhe-zer", order: 95, title: "ڀ زير", image: "folderAlf zabr zer pesh/Folder image zeer/bhe_zer_bhe.jpg", instruction: "ڀ زير جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ڀ زير", audio: "folderAlf zabr zer pesh/folder mp3/bhe_zer_bhe.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "bhe-pesh", order: 96, title: "ڀ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/bhe_pesh_bho.jpg", instruction: "ڀ پيش جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ڀ پيش", audio: "folderAlf zabr zer pesh/folder mp3/bhe_pesh_bho.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 5. ت (Te)
+    { slug: "te-zabar", order: 97, title: "ت زبر", image: "folderAlf zabr zer pesh/folder image/te_zabar_ta.jpg", instruction: "ت زبر جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ت زبر", audio: "folderAlf zabr zer pesh/folder mp3/te_zabar_ta.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "te-zer", order: 98, title: "ت زير", image: "folderAlf zabr zer pesh/Folder image zeer/te_zer_te.jpg", instruction: "ت زير جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ت زير", audio: "folderAlf zabr zer pesh/folder mp3/te_zer_te.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "te-pesh", order: 99, title: "ت پيش", image: "folderAlf zabr zer pesh/Folder image pesh/te_pesh_to.jpg", instruction: "ت پيش جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ت پيش", audio: "folderAlf zabr zer pesh/folder mp3/te_pesh_to.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 6. ٽ (Tte)
+    { slug: "tte-zabar", order: 100, title: "ٽ زبر", image: "folderAlf zabr zer pesh/folder image/tte_zabar_tta.jpg", instruction: "ٽ زبر جي مشق ڏسو.", items: [{ label: "ٽ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "tte-zer", order: 101, title: "ٽ زير", image: "folderAlf zabr zer pesh/Folder image zeer/tte_zer_tte.jpg", instruction: "ٽ زير جي مشق ڏسو.", items: [{ label: "ٽ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "tte-pesh", order: 102, title: "ٽ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/tte_pesh_tto.jpg", instruction: "ٽ پيش جي مشق ڏسو.", items: [{ label: "ٽ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 7. ٿ (The)
+    { slug: "the-zabar", order: 103, title: "ٿ زبر", image: "folderAlf zabr zer pesh/folder image/the_zabar_tha.jpg", instruction: "ٿ زبر جي مشق ڏسو.", items: [{ label: "ٿ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "the-zer", order: 104, title: "ٿ زير", image: "folderAlf zabr zer pesh/Folder image zeer/the_zer_the.jpg", instruction: "ٿ زير جي مشق ڏسو.", items: [{ label: "ٿ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "the-pesh", order: 105, title: "ٿ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/the_pesh_tho.jpg", instruction: "ٿ پيش جي مشق ڏسو.", items: [{ label: "ٿ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 8. ث (Se)
+    { slug: "se-zabar", order: 106, title: "ث زبر", image: "folderAlf zabr zer pesh/folder image/se_zabar_sa.jpg", instruction: "ث زبر جي مشق ڏسو.", items: [{ label: "ث زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "se-zer", order: 107, title: "ث زير", image: "folderAlf zabr zer pesh/Folder image zeer/se_zer_se.jpg", instruction: "ث زير جي مشق ڏسو.", items: [{ label: "ث زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "se-pesh", order: 108, title: "ث پيش", image: "folderAlf zabr zer pesh/Folder image pesh/se_pesh_so.jpg", instruction: "ث پيش جي مشق ڏسو.", items: [{ label: "ث پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 9. پ (Pe)
+    { slug: "pe-zabar", order: 109, title: "پ زبر", image: "folderAlf zabr zer pesh/folder image/pe_zabar_pa.jpg", instruction: "پ زبر جي مشق ڏسو.", items: [{ label: "پ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "pe-zer", order: 110, title: "پ زير", image: "folderAlf zabr zer pesh/Folder image zeer/pe_zer_pe.jpg", instruction: "پ زير جي مشق ڏسو.", items: [{ label: "پ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "pe-pesh", order: 111, title: "پ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/pe_pesh_po.jpg", instruction: "پ پيش جي مشق ڏسو.", items: [{ label: "پ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 10. ج (Je)
+    { slug: "je-zabar", order: 112, title: "ج زبر", image: "folderAlf zabr zer pesh/folder image/je_zabar_ja.jpg", instruction: "ج زبر جي مشق ڏسو.", items: [{ label: "ج زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "je-zer", order: 113, title: "ج زير", image: "folderAlf zabr zer pesh/Folder image zeer/je_zer_je.jpg", instruction: "ج زير جي مشق ڏسو.", items: [{ label: "ج زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "je-pesh", order: 114, title: "ج پيش", image: "folderAlf zabr zer pesh/Folder image pesh/je_pesh_jo.jpg", instruction: "ج پيش جي مشق ڏسو.", items: [{ label: "ج پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 11. ڄ (Jje)
+    { slug: "jje-zabar", order: 115, title: "ڄ زبر", image: "folderAlf zabr zer pesh/folder image/jje_zabar_jja.jpg", instruction: "ڄ زبر جي مشق ڏسو.", items: [{ label: "ڄ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "jje-zer", order: 116, title: "ڄ زير", image: "folderAlf zabr zer pesh/Folder image zeer/jje_zer_jje.jpg", instruction: "ڄ زير جي مشق ڏسو.", items: [{ label: "ڄ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "jje-pesh", order: 117, title: "ڄ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/jje_pesh_jjo.jpg", instruction: "ڄ پيش جي مشق ڏسو.", items: [{ label: "ڄ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 12. جھہ (Jhe)
+    { slug: "jhe-zabar", order: 118, title: "جھہ زبر", image: "folderAlf zabr zer pesh/folder image/jhe_zabar_jha.jpg", instruction: "جھہ زبر جي مشق ڏسو.", items: [{ label: "جھہ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "jhe-zer", order: 119, title: "جھہ زير", image: "folderAlf zabr zer pesh/Folder image zeer/jhe_zer_jhe.jpg", instruction: "جھہ زير جي مشق ڏسو.", items: [{ label: "جھہ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "jhe-pesh", order: 120, title: "جھہ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/jhe_pesh_jho.jpg", instruction: "جھہ پيش جي مشق ڏسو.", items: [{ label: "جھہ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 13. ڃ (Nye)
+    { slug: "nye-zabar", order: 121, title: "ڃ زبر", image: "folderAlf zabr zer pesh/folder image/nye_zabar_nya.jpg", instruction: "ڃ زبر جي مشق ڏسو.", items: [{ label: "ڃ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "nye-zer", order: 122, title: "ڃ زير", image: "folderAlf zabr zer pesh/Folder image zeer/nye_zer_nye.jpg", instruction: "ڃ زير جي مشق ڏسو.", items: [{ label: "ڃ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "nye-pesh", order: 123, title: "ڃ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/nye_pesh_nyo.jpg", instruction: "ڃ پيش جي مشق ڏسو.", items: [{ label: "ڃ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 14. ٺ (Tthe)
+    { slug: "tthe-zabar", order: 124, title: "ٺ زبر", image: "folderAlf zabr zer pesh/folder image/tthe_zabar_ttha.jpg", instruction: "ٺ زبر جي مشق ڏسو.", items: [{ label: "ٺ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "tthe-zer", order: 125, title: "ٺ زير", image: "folderAlf zabr zer pesh/Folder image zeer/tthe_zer_tthe.jpg", instruction: "ٺ زير جي مشق ڏسو.", items: [{ label: "ٺ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "tthe-pesh", order: 126, title: "ٺ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/tthe_pesh_ttho.jpg", instruction: "ٺ پيش جي مشق ڏسو.", items: [{ label: "ٺ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 15. ڇ (Chhe)
+    { slug: "chhe-zabar", order: 127, title: "ڇ زبر", image: "folderAlf zabr zer pesh/folder image/chhe_zabar_chha.jpg", instruction: "ڇ زبر جي مشق ڏسو.", items: [{ label: "ڇ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "chhe-zer", order: 128, title: "ڇ زير", image: "folderAlf zabr zer pesh/Folder image zeer/chhe_zer_chhe.jpg", instruction: "ڇ زير جي مشق ڏسو.", items: [{ label: "ڇ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "chhe-pesh", order: 129, title: "ڇ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/chhe_pesh_chho.jpg", instruction: "ڇ پيش جي مشق ڏسو.", items: [{ label: "ڇ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 16. چ (Che)
+    { slug: "che-zabar", order: 130, title: "چ زبر", image: "folderAlf zabr zer pesh/folder image/che_zabar_cha.jpg", instruction: "چ زبر جي مشق ڏسو.", items: [{ label: "چ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "che-zer", order: 131, title: "چ زير", image: "folderAlf zabr zer pesh/Folder image zeer/che_zer_che.jpg", instruction: "چ زير جي مشق ڏسو.", items: [{ label: "چ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "che-pesh", order: 132, title: "چ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/che_pesh_cho.jpg", instruction: "چ پيش جي مشق ڏسو.", items: [{ label: "چ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 17. ح (He)
+    { slug: "he-zabar", order: 133, title: "ح زبر", image: "folderAlf zabr zer pesh/folder image/he_zabar_ha.jpg", instruction: "ح زبر جي مشق ڏسو.", items: [{ label: "ح زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "he-zer", order: 134, title: "ح زير", image: "folderAlf zabr zer pesh/Folder image zeer/he_zer_he.jpg", instruction: "ح زير جي مشق ڏسو.", items: [{ label: "ح زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "he-pesh", order: 135, title: "ح پيش", image: "folderAlf zabr zer pesh/Folder image pesh/he_pesh_ho.jpg", instruction: "ح پيش جي مشق ڏسو.", items: [{ label: "ح پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 18. خ (Khe)
+    { slug: "khe-zabar", order: 136, title: "خ زبر", image: "folderAlf zabr zer pesh/folder image/khe_zabar_kha.jpg", instruction: "خ زبر جي مشق ڏسو.", items: [{ label: "خ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "khe-zer", order: 137, title: "خ زير", image: "folderAlf zabr zer pesh/Folder image zeer/khe_zer_khe.jpg", instruction: "خ زير جي مشق ڏسو.", items: [{ label: "خ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "khe-pesh", order: 138, title: "خ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/khe_pesh_kho.jpg", instruction: "خ پيش جي مشق ڏسو.", items: [{ label: "خ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 19. د (Dal)
+    { slug: "dal-zabar", order: 139, title: "د زبر", image: "folderAlf zabr zer pesh/folder image/dal_zabar_da.jpg", instruction: "د زبر جي مشق ڏسو.", items: [{ label: "د زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "dal-zer", order: 140, title: "د زير", image: "folderAlf zabr zer pesh/Folder image zeer/dal_zer_de.jpg", instruction: "د زير جي مشق ڏسو.", items: [{ label: "د زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "dal-pesh", order: 141, title: "د پيش", image: "folderAlf zabr zer pesh/Folder image pesh/dal_pesh_do.jpg", instruction: "د پيش جي مشق ڏسو.", items: [{ label: "د پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 20. ڌ (Dhe)
+    { slug: "dhe-zabar", order: 142, title: "ڌ زبر", image: "folderAlf zabr zer pesh/folder image/dhe_zabar_dha.jpg", instruction: "ڌ زبر جي مشق ڏسو.", items: [{ label: "ڌ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "dhe-zer", order: 143, title: "ڌ زير", image: "folderAlf zabr zer pesh/Folder image zeer/dhe_zer_dhe.jpg", instruction: "ڌ زير جي مشق ڏسو.", items: [{ label: "ڌ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "dhe-pesh", order: 144, title: "ڌ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/dhe_pesh_dho.jpg", instruction: "ڌ پيش جي مشق ڏسو.", items: [{ label: "ڌ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 21. ڊ (Ddal)
+    { slug: "ddal-zabar", order: 145, title: "ڊ زبر", image: "folderAlf zabr zer pesh/folder image/ddal_zabar_dda.jpg", instruction: "ڊ زبر جي مشق ڏسو.", items: [{ label: "ڊ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "ddal-zer", order: 146, title: "ڊ زير", image: "folderAlf zabr zer pesh/Folder image zeer/ddal_zer_dde.jpg", instruction: "ڊ زير جي مشق ڏسو.", items: [{ label: "ڊ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "ddal-pesh", order: 147, title: "ڊ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/ddal_pesh_ddo.jpg", instruction: "ڊ پيش جي مشق ڏسو.", items: [{ label: "ڊ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 22. ڍ (Implosive Dhal)
+    { slug: "implosive-dhal-zabar", order: 148, title: "ڍ زبر", image: "folderAlf zabr zer pesh/folder image/dhal_zabar_ddha.jpg", instruction: "ڍ زبر جي مشق ڏسو.", items: [{ label: "ڍ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "implosive-dhal-zer", order: 149, title: "ڍ زير", image: "folderAlf zabr zer pesh/Folder image zeer/dhal_zer_ddhe.jpg", instruction: "ڍ زير جي مشق ڏسو.", items: [{ label: "ڍ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "implosive-dhal-pesh", order: 150, title: "ڍ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/dhal_pesh_ddho.jpg", instruction: "ڍ پيش جي مشق ڏسو.", items: [{ label: "ڍ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 23. ڏ (Dddal)
+    { slug: "dddal-zabar", order: 151, title: "ڏ زبر", image: "folderAlf zabr zer pesh/folder image/dddal_zabar_ddda.jpg", instruction: "ڏ زبر جي مشق ڏسو.", items: [{ label: "ڏ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 24. ذ (Zal)
+    { slug: "zal-zabar", order: 152, title: "ذ زبر", image: "folderAlf zabr zer pesh/folder image/zal_zabar_za.jpg", instruction: "ذ زبر جي مشق ڏسو.", items: [{ label: "ذ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "zal-zer", order: 153, title: "ذ زير", image: "folderAlf zabr zer pesh/Folder image zeer/zal_zer_ze.jpg", instruction: "ذ زير جي مشق ڏسو.", items: [{ label: "ذ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "zal-pesh", order: 154, title: "ذ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/zal_pesh_zo.jpg", instruction: "ذ پيش جي مشق ڏسو.", items: [{ label: "ذ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 25. ر (Re)
+    { slug: "re-zabar", order: 155, title: "ر زبر", image: "folderAlf zabr zer pesh/folder image/re_zabar_ra.jpg", instruction: "ر زبر جي مشق ڏسو.", items: [{ label: "ر زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "re-zer", order: 156, title: "ر زير", image: "folderAlf zabr zer pesh/Folder image zeer/re_zer_re.jpg", instruction: "ر زير جي مشق ڏسو.", items: [{ label: "ر زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "re-pesh", order: 157, title: "ر پيش", image: "folderAlf zabr zer pesh/Folder image pesh/re_pesh_ro.jpg", instruction: "ر پيش جي مشق ڏسو.", items: [{ label: "ر پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 26. ڙ (Rra)
+    { slug: "rra-zabar", order: 158, title: "ڙ زبر", image: "folderAlf zabr zer pesh/folder image/rra_zabar_rra.jpg", instruction: "ڙ زبر جي مشق ڏسو.", items: [{ label: "ڙ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "rra-zer", order: 159, title: "ڙ زير", image: "folderAlf zabr zer pesh/Folder image zeer/rra_zer_rre.jpg", instruction: "ڙ زير جي مشق ڏسو.", items: [{ label: "ڙ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "rra-pesh", order: 160, title: "ڙ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/rra_pesh_rro.jpg", instruction: "ڙ پيش جي مشق ڏسو.", items: [{ label: "ڙ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 27. ز (Ze)
+    { slug: "ze-zabar", order: 161, title: "ز زبر", image: "folderAlf zabr zer pesh/folder image/ze_zabar_za.jpg", instruction: "ز زبر جي مشق ڏسو.", items: [{ label: "ز زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "ze-zer", order: 162, title: "ز زير", image: "folderAlf zabr zer pesh/Folder image zeer/ze_zer_ze.jpg", instruction: "ز زير جي مشق ڏسو.", items: [{ label: "ز زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "ze-pesh", order: 163, title: "ز پيش", image: "folderAlf zabr zer pesh/Folder image pesh/ze_pesh_zo.jpg", instruction: "ز پيش جي مشق ڏسو.", items: [{ label: "ز پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 28. س (Seen)
+    { slug: "seen-zabar", order: 164, title: "س زبر", image: "folderAlf zabr zer pesh/folder image/seen_zabar_sa.jpg", instruction: "س زبر جي مشق ڏسو.", items: [{ label: "س زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "seen-zer", order: 165, title: "س زير", image: "folderAlf zabr zer pesh/Folder image zeer/seen_zer_se.jpg", instruction: "س زير جي مشق ڏسو.", items: [{ label: "س زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "seen-pesh", order: 166, title: "س پيش", image: "folderAlf zabr zer pesh/Folder image pesh/seen_pesh_so.jpg", instruction: "س پيش جي مشق ڏسو.", items: [{ label: "س پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 29. ش (Sheen)
+    { slug: "sheen-zabar", order: 167, title: "ش زبر", image: "folderAlf zabr zer pesh/folder image/sheen_zabar_sha.jpg", instruction: "ش زبر جي مشق ڏسو.", items: [{ label: "ش زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "sheen-zer", order: 168, title: "ش زير", image: "folderAlf zabr zer pesh/Folder image zeer/sheen_zer_she.jpg", instruction: "ش زير جي مشق ڏسو.", items: [{ label: "ش زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "sheen-pesh", order: 169, title: "ش پيش", image: "folderAlf zabr zer pesh/Folder image pesh/sheen_pesh_sho.jpg", instruction: "ش پيش جي مشق ڏسو.", items: [{ label: "ش پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 30. ص (Suad)
+    { slug: "suad-zabar", order: 170, title: "ص زبر", image: "folderAlf zabr zer pesh/folder image/suad_zabar_sa.jpg", instruction: "ص زبر جي مشق ڏسو.", items: [{ label: "ص زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "suad-zer", order: 171, title: "ص زير", image: "folderAlf zabr zer pesh/Folder image zeer/suad_zabar_sa.jpg", instruction: "ص زير جي مشق ڏسو.", items: [{ label: "ص زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "suad-pesh", order: 172, title: "ص پيش", image: "folderAlf zabr zer pesh/Folder image pesh/suad_pesh_so.jpg", instruction: "ص پيش جي مشق ڏسو.", items: [{ label: "ص پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 31. ض (Zuad)
+    { slug: "zuad-zer", order: 173, title: "ض زير", image: "folderAlf zabr zer pesh/Folder image zeer/zuad_zer_ze.jpg", instruction: "ض زير جي مشق ڏسو.", items: [{ label: "ض زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 32. ط (Toe)
+    { slug: "toe-zabar", order: 174, title: "ط زبر", image: "folderAlf zabr zer pesh/folder image/toe_zabar_ta.jpg", instruction: "ط زبر جي مشق ڏسو.", items: [{ label: "ط زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "toe-zer", order: 175, title: "ط زير", image: "folderAlf zabr zer pesh/Folder image zeer/toe_zer_te.jpg", instruction: "ط زير جي مشق ڏسو.", items: [{ label: "ط زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "toe-pesh", order: 176, title: "ط پيش", image: "folderAlf zabr zer pesh/Folder image pesh/toe_pesh_to.jpg", instruction: "ط پيش جي مشق ڏسو.", items: [{ label: "ط پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 33. ظ (Zoe)
+    { slug: "zoe-zabar", order: 177, title: "ظ زبر", image: "folderAlf zabr zer pesh/folder image/zoe_zabar_za.jpg", instruction: "ظ زبر جي مشق ڏسو.", items: [{ label: "ظ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "zoe-zer", order: 178, title: "ظ زير", image: "folderAlf zabr zer pesh/Folder image zeer/zoe_zer_ze.jpg", instruction: "ظ زير جي مشق ڏسو.", items: [{ label: "ظ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 34. ع (Ain)
+    { slug: "ain-zabar", order: 179, title: "ع زبر", image: "folderAlf zabr zer pesh/folder image/ain_zabar_a.jpg", instruction: "ع زبر جي مشق ڏسو.", items: [{ label: "ع زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "ain-zer", order: 180, title: "ع زير", image: "folderAlf zabr zer pesh/Folder image zeer/ain_zer_e.jpg", instruction: "ع زير جي مشق ڏسو.", items: [{ label: "ع زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "ain-pesh", order: 181, title: "ع پيش", image: "folderAlf zabr zer pesh/Folder image pesh/ain_pesh_o.jpg", instruction: "ع پيش جي مشق ڏسو.", items: [{ label: "ع پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 35. غ (Ghain)
+    { slug: "ghain-zabar", order: 182, title: "غ زبر", image: "folderAlf zabr zer pesh/folder image/ghain_zabar_gha.jpg", instruction: "غ زبر جي مشق ڏسو.", items: [{ label: "غ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "ghain-zer", order: 183, title: "غ زير", image: "folderAlf zabr zer pesh/Folder image zeer/ghain_zer_ghe.jpg", instruction: "غ زير جي مشق ڏسو.", items: [{ label: "غ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "ghain-pesh", order: 184, title: "غ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/ghain_pesh_gho.jpg", instruction: "غ پيش جي مشق ڏسو.", items: [{ label: "غ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 36. ف (Fe)
+    { slug: "fe-zabar", order: 185, title: "ف زبر", image: "folderAlf zabr zer pesh/folder image/fe_zabar_fa.jpg", instruction: "ف زبر جي مشق ڏسو.", items: [{ label: "ف زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "fe-zer", order: 186, title: "ف زير", image: "folderAlf zabr zer pesh/Folder image zeer/fe_zer_fe.jpg", instruction: "ف زير جي مشق ڏسو.", items: [{ label: "ف زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "fe-pesh", order: 187, title: "ف پيش", image: "folderAlf zabr zer pesh/Folder image pesh/fe_pesh_fo.jpg", instruction: "ف پيش جي مشق ڏسو.", items: [{ label: "ف پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 37. ڦ (Phe)
+    { slug: "phe-zabar", order: 188, title: "ڦ زبر", image: "folderAlf zabr zer pesh/folder image/phe_zabar_pha.jpg", instruction: "ڦ زبر جي مشق ڏسو.", items: [{ label: "ڦ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "phe-zer", order: 189, title: "ڦ زير", image: "folderAlf zabr zer pesh/Folder image zeer/phe_zer_phe.jpg", instruction: "ڦ زير جي مشق ڏسو.", items: [{ label: "ڦ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "phe-pesh", order: 190, title: "ڦ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/phe_pesh_pho.jpg", instruction: "ڦ پيش جي مشق ڏسو.", items: [{ label: "ڦ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 38. ق (Qaf)
+    { slug: "qaf-zabar", order: 191, title: "ق زبر", image: "folderAlf zabr zer pesh/folder image/qaf_zabar_qa.jpg", instruction: "ق زبر جي مشق ڏسو.", items: [{ label: "ق زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "qaf-zer", order: 192, title: "ق زير", image: "folderAlf zabr zer pesh/Folder image zeer/qaf_zer_qe.jpg", instruction: "ق زير جي مشق ڏسو.", items: [{ label: "ق زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "qaf-pesh", order: 193, title: "ق پيش", image: "folderAlf zabr zer pesh/Folder image pesh/qaf_pesh_qo.jpg", instruction: "ق پيش جي مشق ڏسو.", items: [{ label: "ق پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 39. ڪ (Kaf)
+    { slug: "kaf-zabar", order: 194, title: "ڪ زبر", image: "folderAlf zabr zer pesh/folder image/kaf_zabar_ka.jpg", instruction: "ڪ زبر جي مشق ڏسو.", items: [{ label: "ڪ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "kaf-zer", order: 195, title: "ڪ زير", image: "folderAlf zabr zer pesh/Folder image zeer/kaf_zer_ke.jpg", instruction: "ڪ زير جي مشق ڏسو.", items: [{ label: "ڪ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "kaf-pesh", order: 196, title: "ڪ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/kaf_pesh_ko.jpg", instruction: "ڪ پيش جي مشق ڏسو.", items: [{ label: "ڪ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 40. ک (Sindhi Ke)
+    { slug: "ke-zabar", order: 197, title: "ک زبر", image: "folderAlf zabr zer pesh/folder image/ke_zabar_ka.jpg", instruction: "ک زبر جي مشق ڏسو.", items: [{ label: "ک زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "ke-zer", order: 198, title: "ک زير", image: "folderAlf zabr zer pesh/Folder image zeer/ke_zer_ke.jpg", instruction: "ک زير جي مشق ڏسو.", items: [{ label: "ک زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "ke-pesh", order: 199, title: "ک پيش", image: "folderAlf zabr zer pesh/Folder image pesh/ke_pesh_ko.jpg", instruction: "ک پيش جي مشق ڏسو.", items: [{ label: "ک پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 41. ڳ (Gga)
+    { slug: "gga-zabar", order: 200, title: "ڳ زبر", image: "folderAlf zabr zer pesh/folder image/gga_zabar_gga.jpg", instruction: "ڳ زبر جي مشق ڏسو.", items: [{ label: "ڳ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "gga-zer", order: 201, title: "ڳ زير", image: "folderAlf zabr zer pesh/Folder image zeer/gga_zer_gge.jpg", instruction: "ڳ زير جي مشق ڏسو.", items: [{ label: "ڳ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "gga-pesh", order: 202, title: "ڳ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/gga_pesh_ggo.jpg", instruction: "ڳ پيش جي مشق ڏسو.", items: [{ label: "ڳ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 42. گھہ (Ghe)
+    { slug: "ghe-zabar", order: 203, title: "گھہ زبر", image: "folderAlf zabr zer pesh/folder image/ghe_zabar_gha.jpg", instruction: "گھہ زبر جي مشق ڏسو.", items: [{ label: "گھہ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "ghe-zer", order: 204, title: "گھہ زير", image: "folderAlf zabr zer pesh/Folder image zeer/ghe_zer_ghe.jpg", instruction: "گھہ زير جي مشق ڏسو.", items: [{ label: "گھہ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "ghe-pesh", order: 205, title: "گھہ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/ghe_pesh_gho.jpg", instruction: "گھہ پيش جي مشق ڏسو.", items: [{ label: "گھہ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 43. گ (Gaf)
+    { slug: "gaf-zabar", order: 206, title: "گ زبر", image: "folderAlf zabr zer pesh/folder image/gaf_zabar_ga.jpg", instruction: "گ زبر جي مشق ڏسو.", items: [{ label: "گ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "gaf-zer", order: 207, title: "گ زير", image: "folderAlf zabr zer pesh/Folder image zeer/gaf_zer_ge.jpg", instruction: "گ زير جي مشق ڏسو.", items: [{ label: "گ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "gaf-pesh", order: 208, title: "گ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/gaf_pesh_go.jpg", instruction: "گ پيش جي مشق ڏسو.", items: [{ label: "گ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 44. ڱ (Nga)
+    { slug: "nga-zabar", order: 209, title: "ڱ زبر", image: "folderAlf zabr zer pesh/folder image/nga_zabar_nga.jpg", instruction: "ڱ زبر جي مشق ڏسو.", items: [{ label: "ڱ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "nga-pesh", order: 210, title: "ڱ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/nga_pesh_ngo.jpg", instruction: "ڱ پيش جي مشق ڏسو.", items: [{ label: "ڱ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 45. ل (Lam)
+    { slug: "lam-zabar", order: 211, title: "ل زبر", image: "folderAlf zabr zer pesh/folder image/lam_zabar_la.jpg", instruction: "ل زبر جي مشق ڏسو.", items: [{ label: "ل زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "lam-zer", order: 212, title: "ل زير", image: "folderAlf zabr zer pesh/Folder image zeer/lam_zer_le.jpg", instruction: "ل زير جي مشق ڏسو.", items: [{ label: "ل زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "lam-pesh", order: 213, title: "ل پيش", image: "folderAlf zabr zer pesh/Folder image pesh/lam_pesh_lo.jpg", instruction: "ل پيش جي مشق ڏسو.", items: [{ label: "ل پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 46. م (Meem)
+    { slug: "meem-zabar", order: 214, title: "م زبر", image: "folderAlf zabr zer pesh/folder image/meem_zabar_ma.jpg", instruction: "م زبر جي مشق ڏسو.", items: [{ label: "م زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "meem-zer", order: 215, title: "م زير", image: "folderAlf zabr zer pesh/Folder image zeer/meem_zer_me.jpg", instruction: "م زير جي مشق ڏسو.", items: [{ label: "م زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "meem-pesh", order: 216, title: "م پيش", image: "folderAlf zabr zer pesh/Folder image pesh/meem_pesh_mo.jpg", instruction: "م پيش جي مشق ڏسو.", items: [{ label: "م پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 47. ن (Noon)
+    { slug: "noon-zabar", order: 217, title: "ن زبر", image: "folderAlf zabr zer pesh/folder image/noon_zabar_na.jpg", instruction: "ن زبر جي مشق ڏسو.", items: [{ label: "ن زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "noon-zer", order: 218, title: "ن زير", image: "folderAlf zabr zer pesh/Folder image zeer/noon_zer_ne.jpg", instruction: "ن زير جي مشق ڏسو.", items: [{ label: "ن زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "noon-pesh", order: 219, title: "ن پيش", image: "folderAlf zabr zer pesh/Folder image pesh/noon_pesh_no.jpg", instruction: "ن پيش جي مشق ڏسو.", items: [{ label: "ن پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 48. ڻ (Nno)
+    { slug: "nno-zabar", order: 220, title: "ڻ زبر", image: "folderAlf zabr zer pesh/folder image/nno_zabar_nna.jpg", instruction: "ڻ زبر جي مشق ڏسو.", items: [{ label: "ڻ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "nno-zer", order: 221, title: "ڻ زير", image: "folderAlf zabr zer pesh/Folder image zeer/nno_zer_nne.jpg", instruction: "ڻ زير جي مشق ڏسو.", items: [{ label: "ڻ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "nno-pesh", order: 222, title: "ڻ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/nno_pesh_nno.jpg", instruction: "ڻ پيش جي مشق ڏسو.", items: [{ label: "ڻ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 49. و (Wao)
+    { slug: "wao-zabar", order: 223, title: "و زبر", image: "folderAlf zabr zer pesh/folder image/wao_zabar_wa.jpg", instruction: "و زبر جي مشق ڏسو.", items: [{ label: "و زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "wao-zer", order: 224, title: "و زير", image: "folderAlf zabr zer pesh/Folder image zeer/wao_zer_we.jpg", instruction: "و زير جي مشق ڏسو.", items: [{ label: "و زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "wao-pesh", order: 225, title: "و پيش", image: "folderAlf zabr zer pesh/Folder image pesh/wao_pesh_wo.jpg", instruction: "و پيش جي مشق ڏسو.", items: [{ label: "و پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 50. ھ (He)
+    { slug: "he-2-zabar", order: 226, title: "ھ زبر", image: "folderAlf zabr zer pesh/folder image/he_zabar_ha.jpg", instruction: "ھ زبر جي مشق ڏسو.", items: [{ label: "ھ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "he-2-zer", order: 227, title: "ھ زير", image: "folderAlf zabr zer pesh/Folder image zeer/he_zer_he.jpg", instruction: "ھ زير جي مشق ڏسو.", items: [{ label: "ھ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "he-2-pesh", order: 228, title: "ھ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/he_pesh_ho.jpg", instruction: "ھ پيش جي مشق ڏسو.", items: [{ label: "ھ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 51. ء (Hamza)
+    { slug: "hamza-zabar", order: 229, title: "ء زبر", image: "folderAlf zabr zer pesh/folder image/hamza_zabar_a.jpg", instruction: "ء زبر جي مشق ڏسو.", items: [{ label: "ء زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "hamza-zer", order: 230, title: "ء زير", image: "folderAlf zabr zer pesh/Folder image zeer/hamza_zer_e.jpg", instruction: "ء زير جي مشق ڏسو.", items: [{ label: "ء زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "hamza-pesh", order: 231, title: "ء پيش", image: "folderAlf zabr zer pesh/Folder image pesh/hamza_pesh_o.jpg", instruction: "ء پيش جي مشق ڏسو.", items: [{ label: "ء پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+
+    // 52. ي (Ye)
+    { slug: "ye-zabar", order: 232, title: "ي زبر", image: "folderAlf zabr zer pesh/folder image/ye_zabar_ya.jpg", instruction: "ي زبر جي مشق ڏسو.", items: [{ label: "ي زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "ye-zer", order: 233, title: "ي زير", image: "folderAlf zabr zer pesh/Folder image zeer/ye_zer_ye.jpg", instruction: "ي زير جي مشق ڏسو.", items: [{ label: "ي زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
+    { slug: "ye-pesh", order: 234, title: "ي پيش", image: "folderAlf zabr zer pesh/Folder image pesh/ye_pesh_yo.jpg", instruction: "ي پيش جي مشق ڏسو.", items: [{ label: "ي پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] }
+];
+
+
 /* سڀ سبق */
 
 let lessons = [
@@ -2024,7 +2283,8 @@ let lessons = [
     lesson50,
     lesson51,
     lesson52,
-    ...extraLessons
+    ...extraLessons,
+    ...zabarZerPeshLessons
 ];
 
 let currentIndex = 0;
