@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="sd" dir="rtl">
-    
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SC86G3T2K2"></script>
 <script>
@@ -10,16 +10,19 @@
 
   gtag('config', 'G-SC86G3T2K2');
 </script>
-    
-    
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>تعليم جي دنيا</title>
-    
+
 <style>
 * {
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: auto;
 }
 
 body {
@@ -27,11 +30,13 @@ body {
     font-family: Arial, sans-serif;
     background: #edf4e9;
     color: #24452c;
+    -webkit-tap-highlight-color: transparent;
 }
 
-button {
+button, a, .image-stage, .hotspot {
     font-family: inherit;
     cursor: pointer;
+    touch-action: manipulation;
 }
 
 header {
@@ -52,18 +57,19 @@ header p {
 }
 
 /* =================================== */
-/* زبان تبدیل کرنے والے بٹن کا اسٹائل */
+/* زبان اور سیکشن کے بٹن */
 /* =================================== */
 .language-switch {
     display: flex;
     justify-content: center;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
     margin-top: 14px;
 }
 
 .language-btn {
     border: none;
-    padding: 10px 22px;
+    padding: 10px 20px;
     border-radius: 25px;
     font-size: 15px;
     font-weight: bold;
@@ -73,7 +79,7 @@ header p {
     box-shadow: 0 3px 8px #0002;
     text-decoration: none;
     display: inline-block;
-    transition: 0.2s ease;
+    transition: background-color 0.1s ease, color 0.1s ease;
 }
 
 .language-btn:hover {
@@ -94,8 +100,8 @@ header p {
 }
 
 .sidebar {
-    width: 230px;
-    min-width: 230px;
+    width: 245px;
+    min-width: 245px;
     background: #185b37;
     color: white;
     padding: 18px 12px;
@@ -103,9 +109,9 @@ header p {
 
 .sidebar h2 {
     text-align: center;
-    font-size: 21px;
+    font-size: 20px;
     margin-top: 5px;
-    padding-bottom: 12px;
+    padding-bottom: 10px;
     border-bottom: 1px solid #ffffff55;
 }
 
@@ -122,8 +128,8 @@ header p {
     color: white;
     border: 1px solid #ffffff35;
     border-radius: 9px;
-    padding: 13px 12px;
-    font-size: 16px;
+    padding: 11px 12px;
+    font-size: 15px;
 }
 
 .lesson-link.active {
@@ -164,7 +170,7 @@ header p {
 .page-heading {
     text-align: center;
     color: #216a3b;
-    font-size: 28px;
+    font-size: 26px;
     margin: 5px 0 8px;
 }
 
@@ -172,7 +178,7 @@ header p {
     text-align: center;
     color: #9b7831;
     font-size: 16px;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
 
 .image-card {
@@ -190,6 +196,7 @@ header p {
     width: 100%;
     position: relative;
     aspect-ratio: 1 / 1;
+    background: #faf7ec;
 }
 
 .lesson-image {
@@ -197,6 +204,7 @@ header p {
     height: 100%;
     display: block;
     object-fit: contain;
+    will-change: contents;
 }
 
 .hotspot {
@@ -284,69 +292,7 @@ header p {
     background: black;
 }
 
-/* =================================== */
-/* نئين سبق وارو بٽن ۽ باڪس (بند حالت ۾) */
-/* =================================== */
-.trilingual-launcher {
-    max-width: 900px;
-    margin: 24px auto;
-    padding: 18px;
-    background: #fffdf5;
-    border: 2px solid #d9b95f;
-    border-radius: 16px;
-    text-align: center;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
-}
-
-.trilingual-open-btn {
-    background: #145d35;
-    color: #f3c85b;
-    border: 2px solid #d9b95f;
-    padding: 13px 26px;
-    border-radius: 30px;
-    font-size: 17px;
-    font-weight: bold;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
-}
-
-.trilingual-open-btn:hover {
-    background: #1e7a48;
-}
-
-.trilingual-panel {
-    display: none;
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 2px dashed #d9b95f;
-}
-
-.trilingual-panel.open {
-    display: block;
-}
-
-.trilingual-fullpage-link {
-    display: inline-block;
-    margin-bottom: 14px;
-    padding: 9px 18px;
-    background: #f3c85b;
-    color: #185b37;
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 20px;
-    font-size: 14px;
-}
-
-.trilingual-frame {
-    width: 100%;
-    height: 700px;
-    border: 2px solid #b8d4b0;
-    border-radius: 14px;
-    background: #ffffff;
-    display: block;
-}
-
 /* FOOTER */
-
 footer {
     background: #185b37;
     color: white;
@@ -355,7 +301,6 @@ footer {
 }
 
 /* WRITING BUTTON */
-
 .writing-link {
     display: inline-block;
     margin: 18px auto 5px;
@@ -376,7 +321,6 @@ footer {
 }
 
 @media(max-width: 700px) {
-
     .main-layout {
         display: block;
     }
@@ -405,7 +349,7 @@ footer {
     }
 
     .page-heading {
-        font-size: 24px;
+        font-size: 22px;
     }
 
     .page-button {
@@ -435,6 +379,8 @@ footer {
         <a class="language-btn active" href="index.html">سنڌي</a>
         <a class="language-btn" href="english.html">English</a>
         <a class="language-btn" href="math.html">رياضي / Mathematics</a>
+        <a class="language-btn" href="urdu-reader.html">📗 اردو ریڈر</a>
+        <a class="language-btn" href="class-one.html">📘 کلاس 1</a>
     </div>
 </header>
 
@@ -459,22 +405,6 @@ footer {
 
 </div>
 
-<!-- =================================== -->
-<!-- بٹن دبانے پر کھلنے والا سبق سیکشن -->
-<!-- =================================== -->
-<section class="trilingual-launcher">
-    <button type="button" class="trilingual-open-btn" id="toggleTrilingualBtn" onclick="toggleTrilingualLesson()">
-        📚 سنڌي، اردو ۽ انگلش الفابيٽ سبق کوليو
-    </button>
-
-    <div class="trilingual-panel" id="trilingualPanel">
-        <a href="sindhi-alphabet-trilingual.html" class="trilingual-fullpage-link">
-            ↗ نئين الڳ صفحي ۾ پورو کوليو
-        </a>
-        <iframe data-src="sindhi-alphabet-trilingual.html" id="trilingualFrame" class="trilingual-frame" title="سنڌي، اردو ۽ انگلش الفابيٽ"></iframe>
-    </div>
-</section>
-
 <footer>
     <div>🌸 تعليم هر ٻار جو حق آهي 🌸</div>
 
@@ -483,7 +413,7 @@ footer {
     </a>
 </footer>
 
-<audio id="voicePlayer"></audio>
+<audio id="voicePlayer" preload="auto"></audio>
 
 <script>
 
@@ -500,1438 +430,60 @@ const API_ROOT =
 `https://api.github.com/repos/${USERNAME}/${REPOSITORY}/contents/media/lessons?ref=${BRANCH}`;
 
 
-/* سبق 1 */
-
-const lesson1 = {
-    slug: "alif",
-    order: 1,
-    title: "ا ـ الف",
-    image: "media/images/20261104_161107.jpg",
-    instruction: "تصوير ۾ ڪنهن به شيءِ تي ڪلڪ ڪريو ۽ ان جو آواز ٻڌو.",
-    items: [
-        {
-            label: "اک",
-            audio: "media/media/audio/alif-ak.mp3",
-            area: {top: 9, left: 1, width: 49, height: 30}
-        },
-        {
-            label: "انب",
-            audio: "media/media/audio/alif-anb.mp3",
-            area: {top: 40, left: 55, width: 43, height: 30}
-        },
-        {
-            label: "اٺ",
-            audio: "media/media/audio/alif-uth.mp3",
-            area: {top: 72, left: 1, width: 57, height: 25}
-        }
-    ]
-};
-
-
-/* سبق 2 */
-
-const lesson2 = {
-    slug: "bay",
-    order: 2,
-    title: "ب ـ بي",
-    image: "media/images/20261106_121859.jpg",
-    instruction: "تصوير ۾ هر شيءِ تي ڪلڪ ڪريو ۽ ان جو آواز ٻڌو.",
-    items: [
-        {
-            label: "بطخ",
-            audio: "media/media/audio/be-badaq.mp3",
-            area: {top: 0, left: 0, width: 100, height: 33.33}
-        },
-        {
-            label: "بصر",
-            audio: "media/media/audio/be-basar.mp3",
-            area: {top: 33.33, left: 0, width: 100, height: 33.34}
-        },
-        {
-            label: "بتي",
-            audio: "media/media/audio/be-batti.mp3",
-            area: {top: 66.67, left: 0, width: 100, height: 33.33}
-        }
-    ]
-};
-
-
-/* سبق 3 */
-
-const lesson3 = {
-    slug: "bay-do-chashmi",
-    order: 3,
-    title: "ٻ ـ ٻ",
-    image: "media/images/20261105_055821.jpg",
-    instruction: "تصوير ۾ ٻڪري، ٻلي يا ٻيڙي تي ٽچ ڪريو ۽ ان جو آواز ٻڌو.",
-    items: [
-        {
-            label: "ٻڪري",
-            audio: "media/media/audio/ba-bakri.mp3",
-            area: {top: 0, left: 0, width: 100, height: 33.33}
-        },
-        {
-            label: "ٻلي",
-            audio: "media/media/audio/ba-billi.mp3",
-            area: {top: 33.33, left: 0, width: 100, height: 33.34}
-        },
-        {
-            label: "ٻيڙي",
-            audio: "media/media/audio/ba-bairi.mp3",
-            area: {top: 66.67, left: 0, width: 100, height: 33.33}
-        }
-    ]
-};
-
-
-/* سبق 4 */
-
-const lesson4 = {
-    slug: "bho",
-    order: 4,
-    title: "ڀ ـ ڀي",
-    image: "media/images/20261105_113223.jpg",
-    instruction: "تصوير ۾ ڀت، ڀولڙو يا ڀينڊي تي ٽچ ڪريو ۽ ان جو آواز ٻڌو.",
-    items: [
-        {
-            label: "ڀت",
-            audio: "media/media/audio/bh-bhat.mp3",
-            area: {top: 0, left: 0, width: 100, height: 33.33}
-        },
-        {
-            label: "ڀولڙو",
-            audio: "media/media/audio/bh-bholro.mp3",
-            area: {top: 33.33, left: 0, width: 100, height: 33.34}
-        },
-        {
-            label: "ڀينڊي",
-            audio: "media/media/audio/bh-bhindi.mp3",
-            area: {top: 66.67, left: 0, width: 100, height: 33.33}
-        }
-    ]
-};
-
-
-/* سبق 5 */
-
-const lesson5 = {
-    slug: "te",
-    order: 5,
-    title: "ت ـ تي",
-    image: "media/images/20261105_120127.jpg",
-    instruction: "تصوير ۾ تارو، تالو يا تلوار تي ڪلڪ ڪريو ۽ ان جو آواز ٻڌو.",
-    items: [
-        {
-            label: "تارو",
-            audio: "media/media/audio/te-taro.mp3",
-            area: {top: 0, left: 0, width: 100, height: 33.33}
-        },
-        {
-            label: "تالو",
-            audio: "media/media/audio/te-talo.mp3",
-            area: {top: 33.33, left: 0, width: 100, height: 33.34}
-        },
-        {
-            label: "تلوار",
-            audio: "media/media/audio/te-talwar.mp3",
-            area: {top: 66.67, left: 0, width: 100, height: 33.33}
-        }
-    ]
-};
-
-
-/* سبق 6 */
-
-const lesson6 = {
-    slug: "th",
-    order: 6,
-    title: "ٿ ـ ٿ",
-    image: "media/images/20261105_124154.jpg",
-    instruction: "تصوير ۾ ٿمڀو، ٿيلو يا ٿوم تي ڪلڪ ڪريو ۽ ان جو آواز ٻڌو.",
-    items: [
-        {
-            label: "ٿمڀو",
-            audio: "media/media/audio/th-thambho.mp3",
-            area: {top: 0, left: 0, width: 100, height: 33.33}
-        },
-        {
-            label: "ٿيلو",
-            audio: "media/media/audio/th-theelo.mp3",
-            area: {top: 33.33, left: 0, width: 100, height: 33.34}
-        },
-        {
-            label: "ٿوم",
-            audio: "media/media/audio/th-thoom.mp3",
-            area: {top: 66.67, left: 0, width: 100, height: 33.33}
-        }
-    ]
-};
-
-
-/* سبق 7 */
-
-const lesson7 = {
-    slug: "tt",
-    order: 7,
-    title: "ٽ ـ ٽ",
-    image: "media/images/20261105_135052.jpg",
-    instruction: "تصوير ۾ ٽوپي، ٽنڊڻ يا ٽانگو تي ڪلڪ ڪريو ۽ ان جو آواز ٻڌو.",
-    items: [
-        {
-            label: "ٽوپي",
-            audio: "media/media/audio/te-topi.mp3",
-            area: {top: 0, left: 0, width: 100, height: 33.33}
-        },
-        {
-            label: "ٽنڊڻ",
-            audio: "media/media/audio/te-tindhan.mp3",
-            area: {top: 33.33, left: 0, width: 100, height: 33.34}
-        },
-        {
-            label: "ٽانگو",
-            audio: "media/media/audio/te-tango.mp3",
-            area: {top: 66.67, left: 0, width: 100, height: 33.33}
-        }
-    ]
-};
-
-
-/* سبق 8 */
-
-const lesson8 = {
-    slug: "tth",
-    order: 8,
-    title: "ٺ ـ ٺ",
-    instruction: "تصوير ۾ ٺوٺ، ٺپو يا ٺڪر تي ڪلڪ ڪريو ۽ ان جو آواز ٻڌو.",
-    image: "media/images/20261105_154801.jpg",
-    items: [
-        {
-            label: "ٺوٺ",
-            audio: "media/media/audio/th-thoth.mp3",
-            area: {top: 0, left: 0, width: 100, height: 33.33}
-        },
-        {
-            label: "ٺپو",
-            audio: "media/media/audio/th-thappo.mp3",
-            area: {top: 33.33, left: 0, width: 100, height: 33.34}
-        },
-        {
-            label: "ٺڪر",
-            audio: "media/media/audio/th-thakkar.mp3",
-            area: {top: 66.67, left: 0, width: 100, height: 33.33}
-        }
-    ]
-};
-
-    const lesson9 = {
-    slug: "se",
-    order: 9,
-    title: "ث ـ ث",
-    image: "media/images/20261105_162153.jpg",
-
-    items: [
-        {
-            text: "ثمر",
-            audio: "media/media/audio/sa-samar.mp3",
-            area: {
-                top: 0,
-                left: 0,
-                width: 100,
-                height: 50
-            }
-        },
-        {
-            text: "ثواب",
-            audio: "media/media/audio/sa-sawab.mp3",
-            area: {
-                top: 50,
-                left: 0,
-                width: 100,
-                height: 50
-            }
-        }
-    ]
-};
-
-    const lesson10 = {
-    slug: "pay",
-    order: 10,
-    title: "پ ـ پے",
-    image: "media/images/20261106_073829.jpg",
-
-    items: [
-        {
-            text: "پڳ",
-            audio: "media/media/audio/pa-pagh.mp3",
-            area: {
-                top: 0,
-                left: 0,
-                width: 100,
-                height: 33.33
-            }
-        },
-        {
-            text: "پن",
-            audio: "media/media/audio/pa-pan.mp3",
-            area: {
-                top: 33.33,
-                left: 0,
-                width: 100,
-                height: 33.33
-            }
-        },
-        {
-            text: "پکو",
-            audio: "media/media/audio/pa-pako.mp3",
-            area: {
-                top: 66.66,
-                left: 0,
-                width: 100,
-                height: 33.34
-            }
-        }
-    ]
-};
-
-    const lesson11 = {
-    slug: "jeem",
-    order: 11,
-    title: "ج ـ جيم",
-    image: "media/images/20261106_141428.jpg",
-
-    items: [
-        {
-            text: "جتي",
-            audio: "media/media/audio/ja-jati.mp3",
-            area: {
-                top: 0,
-                left: 0,
-                width: 100,
-                height: 25
-            }
-        },
-        {
-            text: "جنڊ",
-            audio: "media/media/audio/ja-jand.mp3",
-            area: {
-                top: 25,
-                left: 0,
-                width: 100,
-                height: 25
-            }
-        },
-        {
-            text: "جھاز",
-            audio: "media/media/audio/ja-jhaz.mp3",
-            area: {
-                top: 50,
-                left: 0,
-                width: 100,
-                height: 25
-            }
-        },
-        {
-            text: "جي",
-            audio: "media/media/audio/ja-je.mp3",
-            area: {
-                top: 75,
-                left: 0,
-                width: 100,
-                height: 25
-            }
-        }
-    ]
-};
-    
-    
-const lesson12 = {
-    slug: "jhe",
-    order: 12,
-    title: "ڄ ـ ڄ",
-    image: "media/images/20261106_150644.jpg",
-
-    items: [
-        {
-            text: "ڄڀ",
-            audio: "media/media/audio/jj-jibh.mp3",
-            area: {
-                top: 0,
-                left: 0,
-                width: 100,
-                height: 33.33
-            }
-        },
-        {
-            text: "ڄاري",
-            audio: "media/media/audio/jj-jhari.mp3",
-            area: {
-                top: 33.33,
-                left: 0,
-                width: 100,
-                height: 33.33
-            }
-        },
-        {
-            text: "ڄمون",
-            audio: "media/media/audio/jj-jamoon.mp3",
-            area: {
-                top: 66.66,
-                left: 0,
-                width: 100,
-                height: 33.34
-            }
-        }
-    ]
-};
-
-    const lesson13 = {
-    slug: "jhe",
-    order: 13,
-    title: "جھ ـ جھ",
-    image: "media/images/20261106_152539.jpg",
-
-    items: [
-        {
-            text: "جھرڪي",
-            audio: "media/media/audio/jh-jhirki.mp3",
-            area: {
-                top: 0,
-                left: 0,
-                width: 100,
-                height: 50
-            }
-        },
-        {
-            text: "جھنڊو",
-            audio: "media/media/audio/jh-jhando.mp3",
-            area: {
-                top: 50,
-                left: 0,
-                width: 100,
-                height: 50
-            }
-        }
-    ]
-};
-
-    const lesson14 = {
-    slug: "nj",
-    order: 14,
-    title: "ڃ ـ ڃ",
-    image: "media/images/InShot_20261103_151855946.jpg",
-    items: [
-        {
-            text: "مڃ",
-            audio: "media/media/audio/nj-manh.mp3",
-            area: { top: 0, left: 0, width: 100, height: 50 }
-        },
-        {
-            text: "ڃڄ",
-            audio: "media/media/audio/nj-njj.mp3",
-            area: { top: 50, left: 0, width: 100, height: 50 }
-        }
-    ]
-};
-
-const lesson15 = {
-    slug: "ch",
-    order: 15,
-    title: "چ ـ چ",
-    image: "media/images/InShot_20261101_115700142.jpg",
-    items: [
-        {
-            text: "چنڊ",
-            audio: "media/media/audio/ch-chand.mp3",
-            area: { top: 0, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "چونري",
-            audio: "media/media/audio/ch-chonri.mp3",
-            area: { top: 33.33, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "چولو",
-            audio: "media/media/audio/ch-cholo.mp3",
-            area: { top: 66.66, left: 0, width: 100, height: 33.34 }
-        }
-    ]
-};
-
-const lesson16 = {
-    slug: "chh",
-    order: 16,
-    title: "ڇ ـ ڇ",
-    image: "media/images/InShot_20261101_120256524.jpg",
-    items: [
-        {
-            text: "ڇٽي",
-            audio: "media/media/audio/chh-chhati.mp3",
-            area: { top: 0, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "ڇت",
-            audio: "media/media/audio/chh-chhat.mp3",
-            area: { top: 33.33, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "ڇوکرو",
-            audio: "media/media/audio/chh-chhokro.mp3",
-            area: { top: 66.66, left: 0, width: 100, height: 33.34 }
-        }
-    ]
-};
-
-const lesson17 = {
-    slug: "ha",
-    order: 17,
-    title: "ح ـ ح",
-    image: "media/images/InShot_20261101_121111408.jpg",
-    items: [
-        {
-            text: "حجم",
-            audio: "media/media/audio/h-hajam.mp3",
-            area: { top: 0, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "حقو",
-            audio: "media/media/audio/h-haqoo.mp3",
-            area: { top: 33.33, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "حوض",
-            audio: "media/media/audio/h-howz.mp3",
-            area: { top: 66.66, left: 0, width: 100, height: 33.34 }
-        }
-    ]
-};
-
-const lesson18 = {
-    slug: "kha",
-    order: 18,
-    title: "خ ـ خ",
-    image: "media/images/InShot_20261101_123437767.jpg",
-    items: [
-        {
-            text: "خچر",
-            audio: "media/media/audio/kh-khachar.mp3",
-            area: { top: 0, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "خانو",
-            audio: "media/media/audio/kh-khano.mp3",
-            area: { top: 33.33, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "خط",
-            audio: "media/media/audio/kh-khat.mp3",
-            area: { top: 66.66, left: 0, width: 100, height: 33.34 }
-        }
-    ]
-};
-
-const lesson19 = {
-    slug: "dal",
-    order: 19,
-    title: "د ـ د",
-    image: "media/images/InShot_20261101_123908924.jpg",
-    items: [
-        {
-            text: "در",
-            audio: "media/media/audio/d-dar.mp3",
-            area: { top: 0, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "دھل",
-            audio: "media/media/audio/d-dhol.mp3",
-            area: { top: 33.33, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "درزي",
-            audio: "media/media/audio/d-darzi.mp3",
-            area: { top: 66.66, left: 0, width: 100, height: 33.34 }
-        }
-    ]
-};
-
-const lesson20 = {
-    slug: "dhal",
-    order: 20,
-    title: "ڌ ـ ڌ",
-    image: "media/images/InShot_20261101_124237926.jpg",
-    items: [
-        {
-            text: "ڌوٻي",
-            audio: "media/media/audio/dh-dhobi.mp3",
-            area: { top: 0, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "ڌڻ",
-            audio: "media/media/audio/dh-dhan.mp3",
-            area: { top: 33.33, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "ڌاڳو",
-            audio: "media/media/audio/dh-dhago.mp3",
-            area: { top: 66.66, left: 0, width: 100, height: 33.34 }
-        }
-    ]
-};
-
-const lesson21 = {
-    slug: "ddal",
-    order: 21,
-    title: "ڏ ـ ڏ",
-    image: "media/images/InShot_20261101_131733910.jpg",
-    items: [
-        {
-            text: "ڏيڏر",
-            audio: "media/media/audio/dd-dhedar.mp3",
-            area: { top: 0, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "ڏاڙھون",
-            audio: "media/media/audio/dd-darhoon.mp3",
-            area: { top: 33.33, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "ڏاڪڻ",
-            audio: "media/media/audio/dd-dakan.mp3",
-            area: { top: 66.66, left: 0, width: 100, height: 33.34 }
-        }
-    ]
-};
-
-const lesson22 = {
-    slug: "dd",
-    order: 22,
-    title: "ڊ ـ ڊ",
-    image: "media/images/InShot_20261101_132652211.jpg",
-    items: [
-        {
-            text: "ڊيل",
-            audio: "media/media/audio/dr-deel.mp3",
-            area: { top: 0, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "ڊاک",
-            audio: "media/media/audio/dr-daak.mp3",
-            area: { top: 33.33, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "اڪثر",
-            audio: "media/media/audio/dr-daktar.mp3",
-            area: { top: 66.66, left: 0, width: 100, height: 33.34 }
-        }
-    ]
-};
-
-const lesson23 = {
-    slug: "ddh",
-    order: 23,
-    title: "ڍ ـ ڍ",
-    image: "media/images/InShot_20261103_084101805.jpg",
-    items: [
-        {
-            text: "ڍڳو",
-            audio: "media/media/audio/dh-dhago.mp3",
-            area: { top: 0, left: 0, width: 100, height: 50 }
-        },
-        {
-            text: "ڍڪڻ",
-            audio: "media/media/audio/dh-dhakan.mp3",
-            area: { top: 50, left: 0, width: 100, height: 50 }
-        }
-    ]
-};
-
-const lesson24 = {
-    slug: "zal",
-    order: 24,
-    title: "ذ ـ ذ",
-    image: "media/images/InShot_20261101_145658274.jpg",
-    items: [
-        {
-            text: "ذرو",
-            audio: "media/media/audio/z-zaro.mp3",
-            area: { top: 0, left: 0, width: 100, height: 50 }
-        },
-        {
-            text: "ذخيرو",
-            audio: "media/media/audio/z-zakheero.mp3",
-            area: { top: 50, left: 0, width: 100, height: 50 }
-        }
-    ]
-};
-
-const lesson25 = {
-    slug: "re",
-    order: 25,
-    title: "ر ـ ر",
-    image: "media/images/InShot_20261101_154531782.jpg",
-    items: [
-        {
-            text: "ريل",
-            audio: "media/media/audio/r-rail.mp3",
-            area: { top: 0, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "رڇ",
-            audio: "media/media/audio/r-rachh.mp3",
-            area: { top: 33.33, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "رلي",
-            audio: "media/media/audio/r-rlhe.mp3",
-            area: { top: 66.66, left: 0, width: 100, height: 33.34 }
-        }
-    ]
-};
-
-const lesson26 = {
-    slug: "rr",
-    order: 26,
-    title: "ڙ ـ ڙ",
-    image: "media/images/InShot_20261101_154927910.jpg",
-    items: [
-        {
-            text: "ماڙي",
-            audio: "media/media/audio/rr-mari.mp3",
-            area: { top: 0, left: 0, width: 100, height: 50 }
-        },
-        {
-            text: "رٻڙ",
-            audio: "media/media/audio/rr-rabar.mp3",
-            area: { top: 50, left: 0, width: 100, height: 50 }
-        }
-    ]
-};
-
-const lesson27 = {
-    slug: "ze",
-    order: 27,
-    title: "ز ـ ز",
-    image: "media/images/InShot_20261101_155602159.jpg",
-    items: [
-        {
-            text: "زنجير",
-            audio: "media/media/audio/z-zanjeer.mp3",
-            area: { top: 0, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "زيتون",
-            audio: "media/media/audio/z-zaitoon.mp3",
-            area: { top: 33.33, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "زيور",
-            audio: "media/media/audio/z-zewar.mp3",
-            area: { top: 66.66, left: 0, width: 100, height: 33.34 }
-        }
-    ]
-};
-
-const lesson28 = {
-    slug: "seen",
-    order: 28,
-    title: "س ـ س",
-    image: "media/images/InShot_20261101_162551924.jpg",
-    items: [
-        {
-            text: "سيٽي",
-            audio: "media/media/audio/s-seeti.mp3",
-            area: { top: 0, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "سج",
-            audio: "media/media/audio/s-sij.mp3",
-            area: { top: 33.33, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "سيھڙ",
-            audio: "media/media/audio/s-sehar.mp3",
-            area: { top: 66.66, left: 0, width: 100, height: 33.34 }
-        }
-    ]
-};
-
-const lesson29 = {
-    slug: "sheen",
-    order: 29,
-    title: "ش ـ ش",
-    image: "media/images/InShot_20261101_163903335.jpg",
-    items: [
-        {
-            text: "شينھن",
-            audio: "media/media/audio/sh-shenhan.mp3",
-            area: { top: 0, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "شعلو",
-            audio: "media/media/audio/sh-shoalo.mp3",
-            area: { top: 33.33, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "شيشي",
-            audio: "media/media/audio/sh-sheeshi.mp3",
-            area: { top: 66.66, left: 0, width: 100, height: 33.34 }
-        }
-    ]
-};
-
-const lesson30 = {
-    slug: "swad",
-    order: 30,
-    title: "ص ـ ص",
-    image: "media/images/InShot_20261106_094030541.jpg",
-    items: [
-        {
-            text: "صوف",
-            audio: "media/media/audio/s-soof.mp3",
-            area: { top: 0, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "صندوق",
-            audio: "media/media/audio/s-sandook.mp3",
-            area: { top: 33.33, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "صابڻ",
-            audio: "media/media/audio/s-sabun.mp3",
-            area: { top: 66.66, left: 0, width: 100, height: 33.34 }
-        }
-    ]
-};
-
-const lesson31 = {
-    slug: "zad",
-    order: 31,
-    title: "ض ـ ض",
-    image: "media/images/InShot_20261106_111532940.jpg",
-    items: [
-        {
-            text: "ضعيف",
-            audio: "media/media/audio/za-zaeef.mp3",
-            area: { top: 0, left: 0, width: 100, height: 50 }
-        },
-        {
-            text: "ضرب",
-            audio: "media/media/audio/za-zarb.mp3",
-            area: { top: 50, left: 0, width: 100, height: 50 }
-        }
-    ]
-};
-
-const lesson32 = {
-    slug: "to",
-    order: 32,
-    title: "ط ـ ط",
-    image: "media/images/InShot_20261101_190540922.jpg",
-    items: [
-        {
-            text: "طوطو",
-            audio: "media/media/audio/t-tota.mp3",
-            area: { top: 0, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "طرو",
-            audio: "media/media/audio/t-taro.mp3",
-            area: { top: 33.33, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "طبلو",
-            audio: "media/media/audio/t-tabla.mp3",
-            area: { top: 66.66, left: 0, width: 100, height: 33.34 }
-        }
-    ]
-};
-
-const lesson33 = {
-    slug: "zo",
-    order: 33,
-    title: "ظ ـ ظ",
-    image: "media/images/InShot_20261103_082956501.jpg",
-    items: [
-        {
-            text: "ظالم",
-            audio: "media/media/audio/za-zalim.mp3",
-            area: { top: 0, left: 0, width: 100, height: 50 }
-        },
-        {
-            text: "ظروف",
-            audio: "media/media/audio/za-zaroof.mp3",
-            area: { top: 50, left: 0, width: 100, height: 50 }
-        }
-    ]
-};
-
-const lesson34 = {
-    slug: "ain",
-    order: 34,
-    title: "ع ـ ع",
-    image: "media/images/InShot_20261103_092111355.jpg",
-    items: [
-        {
-            text: "عينڪ",
-            audio: "media/media/audio/a-ainak.mp3",
-            area: { top: 0, left: 0, width: 100, height: 50 }
-        },
-        {
-            text: "عورت",
-            audio: "media/media/audio/a-aurat.mp3",
-            area: { top: 50, left: 0, width: 100, height: 50 }
-        }
-    ]
-};
-
-const lesson35 = {
-    slug: "ghain",
-    order: 35,
-    title: "غ ـ غ",
-    image: "media/images/InShot_20261103_092711570.jpg",
-    items: [
-        {
-            text: "غاليچو",
-            audio: "media/media/audio/gh-ghalicho.mp3",
-            area: { top: 0, left: 0, width: 100, height: 50 }
-        },
-        {
-            text: "غليل",
-            audio: "media/media/audio/gh-ghaleel.mp3",
-            area: { top: 50, left: 0, width: 100, height: 50 }
-        }
-    ]
-};
-
-const lesson36 = {
-    slug: "fe",
-    order: 36,
-    title: "ف ـ ف",
-    image: "media/images/InShot_20261103_095127508.jpg",
-    items: [
-        {
-            text: "فانوس",
-            audio: "media/media/audio/f-fanoos.mp3",
-            area: { top: 0, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "فوج",
-            audio: "media/media/audio/f-fauj.mp3",
-            area: { top: 33.33, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "فصل",
-            audio: "media/media/audio/f-fasal.mp3",
-            area: { top: 66.66, left: 0, width: 100, height: 33.34 }
-        }
-    ]
-};
-
-const lesson37 = {
-    slug: "phe",
-    order: 37,
-    title: "ڦ ـ ڦ",
-    image: "media/images/InShot_20261103_095702594.jpg",
-    items: [
-        {
-            text: "ڦيٿو",
-            audio: "media/media/audio/ph-pheetho.mp3",
-            area: { top: 0, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "ڦڻي",
-            audio: "media/media/audio/ph-phani.mp3",
-            area: { top: 33.33, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "ڦوڪڻو",
-            audio: "media/media/audio/ph-phookno.mp3",
-            area: { top: 66.66, left: 0, width: 100, height: 33.34 }
-        }
-    ]
-};
-
-const lesson38 = {
-    slug: "qaf",
-    order: 38,
-    title: "ق ـ ق",
-    image: "media/images/InShot_20261103_132939735.jpg",
-    items: [
-        {
-            text: "قلم",
-            audio: "media/media/audio/q-qalam.mp3",
-            area: { top: 0, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "قلعو",
-            audio: "media/media/audio/q-qila.mp3",
-            area: { top: 33.33, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "قطار",
-            audio: "media/media/audio/q-qatar.mp3",
-            area: { top: 66.66, left: 0, width: 100, height: 33.34 }
-        }
-    ]
-};
-
-const lesson39 = {
-    slug: "kaf",
-    order: 39,
-    title: "ڪ ـ ڪ",
-    image: "media/images/InShot_20261106_112630707.jpg",
-    items: [
-        {
-            text: "ڪتو",
-            audio: "media/media/audio/k-kato.mp3",
-            area: { top: 0, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "ڪينچي",
-            audio: "media/media/audio/k-kainchi.mp3",
-            area: { top: 33.33, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "ڪيلا",
-            audio: "media/media/audio/k-kela.mp3",
-            area: { top: 66.66, left: 0, width: 100, height: 33.34 }
-        }
-    ]
-};
-
-const lesson40 = {
-    slug: "khe",
-    order: 40,
-    title: "ک ـ ک",
-    image: "media/images/InShot_20261103_121458147.jpg",
-    items: [
-        {
-            text: "کٽ",
-            audio: "media/media/audio/kh-khat.mp3",
-            area: { top: 0, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "مارو",
-            audio: "media/media/audio/kh-kharo.mp3",
-            area: { top: 33.33, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "کجي",
-            audio: "media/media/audio/kh-khajji.mp3",
-            area: { top: 66.66, left: 0, width: 100, height: 33.34 }
-        }
-    ]
-};
-
-const lesson41 = {
-    slug: "gaf",
-    order: 41,
-    title: "گ ـ گ",
-    image: "media/images/InShot_20261103_123914297.jpg",
-    items: [
-        {
-            text: "گڏھ",
-            audio: "media/media/audio/g-gadho.mp3",
-            area: { top: 0, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "گابو",
-            audio: "media/media/audio/g-gabo.mp3",
-            area: { top: 33.33, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "گڏي",
-            audio: "media/media/audio/g-gadi.mp3",
-            area: { top: 66.66, left: 0, width: 100, height: 33.34 }
-        }
-    ]
-};
-
-const lesson42 = {
-    slug: "ghe",
-    order: 42,
-    title: "ڳ ـ ڳ",
-    image: "media/images/InShot_20261103_123558114.jpg",
-    items: [
-        {
-            text: "ڳئون",
-            audio: "media/media/audio/gh-ghaeoon.mp3",
-            area: { top: 0, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "ڳيرو",
-            audio: "media/media/audio/gh-gero.mp3",
-            area: { top: 33.33, left: 0, width: 100, height: 33.33 }
-        },
-        {
-            text: "گچي",
-            audio: "media/media/audio/g-gachi.mp3",
-            area: { top: 66.66, left: 0, width: 100, height: 33.34 }
-        }
-    ]
-};
-
-    
-    const lesson43 = {
-    slug: "gh",
-    order: 43,
-    title: "گھ ـ گھ",
-    image: "media/images/InShot_20261103_124445741.jpg",
-
-    items: [
-        {
-            text: "گھوڙو",
-            audio: "media/media/audio/gh-ghoro.mp3",
-            area: {
-                top: 0,
-                left: 0,
-                width: 100,
-                height: 33.33
-            }
-        },
-        {
-            text: "گھڙيال",
-            audio: "media/media/audio/gh-ghariyal.mp3",
-            area: {
-                top: 33.33,
-                left: 0,
-                width: 100,
-                height: 33.33
-            }
-        },
-        {
-            text: "گھر",
-            audio: "media/media/audio/gh-ghar.mp3",
-            area: {
-                top: 66.66,
-                left: 0,
-                width: 100,
-                height: 33.34
-            }
-        }
-    ]
-};
-
-
-const lesson44 = {
-    slug: "ng",
-    order: 44,
-    title: "ڱ ـ ڱ",
-    image: "media/images/InShot_20261103_125603580.jpg",
-
-    items: [
-        {
-            text: "سڱ",
-            audio: "media/media/audio/ng-sang.mp3",
-            area: {
-                top: 0,
-                left: 0,
-                width: 100,
-                height: 50
-            }
-        },
-        {
-            text: "اڳر",
-            audio: "media/media/audio/ng-aggar.mp3",
-            area: {
-                top: 50,
-                left: 0,
-                width: 100,
-                height: 50
-            }
-        }
-    ]
-};
-
-
-const lesson45 = {
-    slug: "lam",
-    order: 45,
-    title: "ل ـ ل",
-    image: "media/images/InShot_20261103_130043672.jpg",
-
-    items: [
-        {
-            text: "لڪڻ",
-            audio: "media/media/audio/l-lakan.mp3",
-            area: {
-                top: 0,
-                left: 0,
-                width: 100,
-                height: 33.33
-            }
-        },
-        {
-            text: "لغڙ",
-            audio: "media/media/audio/l-laghar.mp3",
-            area: {
-                top: 33.33,
-                left: 0,
-                width: 100,
-                height: 33.33
-            }
-        },
-        {
-            text: "لاٽون",
-            audio: "media/media/audio/l-latton.mp3",
-            area: {
-                top: 66.66,
-                left: 0,
-                width: 100,
-                height: 33.34
-            }
-        }
-    ]
-};
-
-
-const lesson46 = {
-    slug: "meem",
-    order: 46,
-    title: "م ـ م",
-    image: "media/images/InShot_20261103_130500966.jpg",
-
-    items: [
-        {
-            text: "مس",
-            audio: "media/media/audio/m-mas.mp3",
-            area: {
-                top: 0,
-                left: 0,
-                width: 100,
-                height: 33.33
-            }
-        },
-        {
-            text: "مڇي",
-            audio: "media/media/audio/m-machhi.mp3",
-            area: {
-                top: 33.33,
-                left: 0,
-                width: 100,
-                height: 33.33
-            }
-        },
-        {
-            text: "ميز",
-            audio: "media/media/audio/m-mez.mp3",
-            area: {
-                top: 66.66,
-                left: 0,
-                width: 100,
-                height: 33.34
-            }
-        }
-    ]
-};
-
-
-const lesson47 = {
-    slug: "noon",
-    order: 47,
-    title: "ن ـ ن",
-    image: "media/images/InShot_20261103_131531384.jpg",
-
-    items: [
-        {
-            text: "نٿ",
-            audio: "media/media/audio/n-nath.mp3",
-            area: {
-                top: 0,
-                left: 0,
-                width: 100,
-                height: 33.33
-            }
-        },
-        {
-            text: "نانگ",
-            audio: "media/media/audio/n-nang.mp3",
-            area: {
-                top: 33.33,
-                left: 0,
-                width: 100,
-                height: 33.33
-            }
-        },
-        {
-            text: "نارنگي",
-            audio: "media/media/audio/n-narangi.mp3",
-            area: {
-                top: 66.66,
-                left: 0,
-                width: 100,
-                height: 33.34
-            }
-        }
-    ]
-};
-
-
-const lesson48 = {
-    slug: "waw",
-    order: 48,
-    title: "ڻ- ڻ",
-    image: "media/images/InShot_20261103_131821958.jpg",
-
-    items: [
-        {
-            text: "وڻ",
-            audio: "media/media/audio/v-van.mp3",
-            area: {
-                top: 0,
-                left: 0,
-                width: 100,
-                height: 50
-            }
-        },
-        {
-            text: "راڻي",
-            audio: "media/media/audio/v-rani.mp3",
-            area: {
-                top: 50,
-                left: 0,
-                width: 100,
-                height: 50
-            }
-        }
-    ]
-};
-
-
-const lesson49 = {
-    slug: "waw-2",
-    order: 49,
-    title: "و ـ و",
-    image: "media/images/InShot_20261103_132812914.jpg",
-
-    items: [
-        {
-            text: "واڍو",
-            audio: "media/media/audio/v-wado.mp3",
-            area: {
-                top: 0,
-                left: 0,
-                width: 100,
-                height: 33.33
-            }
-        },
-        {
-            text: "وانڱڻ",
-            audio: "media/media/audio/v-wangn.mp3",
-            area: {
-                top: 33.33,
-                left: 0,
-                width: 100,
-                height: 33.33
-            }
-        },
-        {
-            text:"وٽ",
-            audio: "media/media/audio/v-wate .mp3",
-            area: {
-                top: 66.66,
-                left: 0,
-                width: 100,
-                height: 33.34
-            }
-        }
-    ]
-};
-
-
-const lesson50 = {
-    slug: "he",
-    order: 50,
-    title: "ھ ـ ھ",
-    image: "media/images/InShot_20261103_133240907.jpg",
-
-    items: [
-        {
-            text: "ھاٿي",
-            audio: "media/media/audio/h-hathi.mp3",
-            area: {
-                top: 0,
-                left: 0,
-                width: 100,
-                height: 33.33
-            }
-        },
-        {
-            text: "ھرڻ",
-            audio: "media/media/audio/h-hiran.mp3",
-            area: {
-                top: 33.33,
-                left: 0,
-                width: 100,
-                height: 33.33
-            }
-        },
-        {
-            text: "ھٿ",
-            audio: "media/media/audio/h-hath.mp3",
-            area: {
-                top: 66.66,
-                left: 0,
-                width: 100,
-                height: 33.34
-            }
-        }
-    ]
-};
-
-
-const lesson51 = {
-    slug: "hamza",
-    order: 51,
-    title: "ء ـ ء",
-    image: "media/images/InShot_20261103_133628901.jpg",
-
-    items: [
-        {
-            text: "ائٽ",
-            audio: "media/media/audio/ae-ait.mp3",
-            area: {
-                top: 0,
-                left: 0,
-                width: 100,
-                height: 100
-            }
-        }
-    ]
-};
-
-
-const lesson52 = {
-    slug: "ye",
-    order: 52,
-    title: "ي ـ ي",
-    image: "media/images/InShot_20261103_134000147.jpg",
-
-    items: [
-        {
-            text: "يڪتارو",
-            audio: "media/media/audio/y-yaktaro.mp3",
-            area: {
-                top: 0,
-                left: 0,
-                width: 100,
-                height: 50
-            }
-        },
-        {
-            text: "يکو",
-            audio: "media/media/audio/y-yako.mp3",
-            area: {
-                top: 50,
-                left: 0,
-                width: 100,
-                height: 50
-            }
-        }
-    ]
-};
-
-
-/* نوان سبق: الف باجي پٽي کان سبق 29 تائين */
+/* LESSONS 1 - 52 */
+
+const lesson1 = { slug: "alif", order: 1, title: "ا ـ الف", image: "media/images/20261104_161107.jpg", instruction: "تصوير ۾ ڪنهن به شيءِ تي ڪلڪ ڪريو ۽ ان جو آواز ٻڌو.", items: [{ label: "اک", audio: "media/media/audio/alif-ak.mp3", area: {top: 9, left: 1, width: 49, height: 30} }, { label: "انب", audio: "media/media/audio/alif-anb.mp3", area: {top: 40, left: 55, width: 43, height: 30} }, { label: "اٺ", audio: "media/media/audio/alif-uth.mp3", area: {top: 72, left: 1, width: 57, height: 25} }] };
+const lesson2 = { slug: "bay", order: 2, title: "ب ـ بي", image: "media/images/20261106_121859.jpg", instruction: "تصوير ۾ هر شيءِ تي ڪلڪ ڪريو ۽ ان جو آواز ٻڌو.", items: [{ label: "بطخ", audio: "media/media/audio/be-badaq.mp3", area: {top: 0, left: 0, width: 100, height: 33.33} }, { label: "بصر", audio: "media/media/audio/be-basar.mp3", area: {top: 33.33, left: 0, width: 100, height: 33.34} }, { label: "بتي", audio: "media/media/audio/be-batti.mp3", area: {top: 66.67, left: 0, width: 100, height: 33.33} }] };
+const lesson3 = { slug: "bay-do-chashmi", order: 3, title: "ٻ ـ ٻ", image: "media/images/20261105_055821.jpg", instruction: "تصوير ۾ ٻڪري، ٻلي يا ٻيڙي تي ٽچ ڪريو ۽ ان جو آواز ٻڌو.", items: [{ label: "ٻڪري", audio: "media/media/audio/ba-bakri.mp3", area: {top: 0, left: 0, width: 100, height: 33.33} }, { label: "ٻلي", audio: "media/media/audio/ba-billi.mp3", area: {top: 33.33, left: 0, width: 100, height: 33.34} }, { label: "ٻيڙي", audio: "media/media/audio/ba-bairi.mp3", area: {top: 66.67, left: 0, width: 100, height: 33.33} }] };
+const lesson4 = { slug: "bho", order: 4, title: "ڀ ـ ڀي", image: "media/images/20261105_113223.jpg", instruction: "تصوير ۾ ڀت، ڀولڙو يا ڀينڊي تي ٽچ ڪريو ۽ ان جو آواز ٻڌو.", items: [{ label: "ڀت", audio: "media/media/audio/bh-bhat.mp3", area: {top: 0, left: 0, width: 100, height: 33.33} }, { label: "ڀولڙو", audio: "media/media/audio/bh-bholro.mp3", area: {top: 33.33, left: 0, width: 100, height: 33.34} }, { label: "ڀينڊي", audio: "media/media/audio/bh-bhindi.mp3", area: {top: 66.67, left: 0, width: 100, height: 33.33} }] };
+const lesson5 = { slug: "te", order: 5, title: "ت ـ تي", image: "media/images/20261105_120127.jpg", instruction: "تصوير ۾ تارو، تالو يا تلوار تي ڪلڪ ڪريو ۽ ان جو آواز ٻڌو.", items: [{ label: "تارو", audio: "media/media/audio/te-taro.mp3", area: {top: 0, left: 0, width: 100, height: 33.33} }, { label: "تالو", audio: "media/media/audio/te-talo.mp3", area: {top: 33.33, left: 0, width: 100, height: 33.34} }, { label: "تلوار", audio: "media/media/audio/te-talwar.mp3", area: {top: 66.67, left: 0, width: 100, height: 33.33} }] };
+const lesson6 = { slug: "th", order: 6, title: "ٿ ـ ٿ", image: "media/images/20261105_124154.jpg", instruction: "تصوير ۾ ٿمڀو، ٿيلو يا ٿوم تي ڪلڪ ڪريو ۽ ان جو آواز ٻڌو.", items: [{ label: "ٿمڀو", audio: "media/media/audio/th-thambho.mp3", area: {top: 0, left: 0, width: 100, height: 33.33} }, { label: "ٿيلو", audio: "media/media/audio/th-theelo.mp3", area: {top: 33.33, left: 0, width: 100, height: 33.34} }, { label: "ٿوم", audio: "media/media/audio/th-thoom.mp3", area: {top: 66.67, left: 0, width: 100, height: 33.33} }] };
+const lesson7 = { slug: "tt", order: 7, title: "ٽ ـ ٽ", image: "media/images/20261105_135052.jpg", instruction: "تصوير ۾ ٽوپي، ٽنڊڻ يا ٽانگو تي ڪلڪ ڪريو ۽ ان جو آواز ٻڌو.", items: [{ label: "ٽوپي", audio: "media/media/audio/te-topi.mp3", area: {top: 0, left: 0, width: 100, height: 33.33} }, { label: "ٽنڊڻ", audio: "media/media/audio/te-tindhan.mp3", area: {top: 33.33, left: 0, width: 100, height: 33.34} }, { label: "ٽانگو", audio: "media/media/audio/te-tango.mp3", area: {top: 66.67, left: 0, width: 100, height: 33.33} }] };
+const lesson8 = { slug: "tth", order: 8, title: "ٺ ـ ٺ", image: "media/images/20261105_154801.jpg", instruction: "تصوير ۾ ٺوٺ، ٺپو يا ٺڪر تي ڪلڪ ڪريو ۽ ان جو آواز ٻڌو.", items: [{ label: "ٺوٺ", audio: "media/media/audio/th-thoth.mp3", area: {top: 0, left: 0, width: 100, height: 33.33} }, { label: "ٺپو", audio: "media/media/audio/th-thappo.mp3", area: {top: 33.33, left: 0, width: 100, height: 33.34} }, { label: "ٺڪر", audio: "media/media/audio/th-thakkar.mp3", area: {top: 66.67, left: 0, width: 100, height: 33.33} }] };
+const lesson9 = { slug: "se", order: 9, title: "ث ـ ث", image: "media/images/20261105_162153.jpg", items: [{ text: "ثمر", audio: "media/media/audio/sa-samar.mp3", area: { top: 0, left: 0, width: 100, height: 50 } }, { text: "ثواب", audio: "media/media/audio/sa-sawab.mp3", area: { top: 50, left: 0, width: 100, height: 50 } }] };
+const lesson10 = { slug: "pay", order: 10, title: "پ ـ پے", image: "media/images/20261106_073829.jpg", items: [{ text: "پڳ", audio: "media/media/audio/pa-pagh.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "پن", audio: "media/media/audio/pa-pan.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "پکو", audio: "media/media/audio/pa-pako.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson11 = { slug: "jeem", order: 11, title: "ج ـ جيم", image: "media/images/20261106_141428.jpg", items: [{ text: "جتي", audio: "media/media/audio/ja-jati.mp3", area: { top: 0, left: 0, width: 100, height: 25 } }, { text: "جنڊ", audio: "media/media/audio/ja-jand.mp3", area: { top: 25, left: 0, width: 100, height: 25 } }, { text: "جھاز", audio: "media/media/audio/ja-jhaz.mp3", area: { top: 50, left: 0, width: 100, height: 25 } }, { text: "جي", audio: "media/media/audio/ja-je.mp3", area: { top: 75, left: 0, width: 100, height: 25 } }] };
+const lesson12 = { slug: "jhe", order: 12, title: "ڄ ـ ڄ", image: "media/images/20261106_150644.jpg", items: [{ text: "ڄڀ", audio: "media/media/audio/jj-jibh.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "ڄاري", audio: "media/media/audio/jj-jhari.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "ڄمون", audio: "media/media/audio/jj-jamoon.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson13 = { slug: "jhe", order: 13, title: "جھ ـ جھ", image: "media/images/20261106_152539.jpg", items: [{ text: "جھرڪي", audio: "media/media/audio/jh-jhirki.mp3", area: { top: 0, left: 0, width: 100, height: 50 } }, { text: "جھنڊو", audio: "media/media/audio/jh-jhando.mp3", area: { top: 50, left: 0, width: 100, height: 50 } }] };
+const lesson14 = { slug: "nj", order: 14, title: "ڃ ـ ڃ", image: "media/images/InShot_20261103_151855946.jpg", items: [{ text: "مڃ", audio: "media/media/audio/nj-manh.mp3", area: { top: 0, left: 0, width: 100, height: 50 } }, { text: "ڃڄ", audio: "media/media/audio/nj-njj.mp3", area: { top: 50, left: 0, width: 100, height: 50 } }] };
+const lesson15 = { slug: "ch", order: 15, title: "چ ـ چ", image: "media/images/InShot_20261101_115700142.jpg", items: [{ text: "چنڊ", audio: "media/media/audio/ch-chand.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "چونري", audio: "media/media/audio/ch-chonri.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "چولو", audio: "media/media/audio/ch-cholo.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson16 = { slug: "chh", order: 16, title: "ڇ ـ ڇ", image: "media/images/InShot_20261101_120256524.jpg", items: [{ text: "ڇٽي", audio: "media/media/audio/chh-chhati.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "ڇت", audio: "media/media/audio/chh-chhat.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "ڇوکرو", audio: "media/media/audio/chh-chhokro.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson17 = { slug: "ha", order: 17, title: "ح ـ ح", image: "media/images/InShot_20261101_121111408.jpg", items: [{ text: "حجم", audio: "media/media/audio/h-hajam.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "حقو", audio: "media/media/audio/h-haqoo.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "حوض", audio: "media/media/audio/h-howz.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson18 = { slug: "kha", order: 18, title: "خ ـ خ", image: "media/images/InShot_20261101_123437767.jpg", items: [{ text: "خچر", audio: "media/media/audio/kh-khachar.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "خانو", audio: "media/media/audio/kh-khano.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "خط", audio: "media/media/audio/kh-khat.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson19 = { slug: "dal", order: 19, title: "د ـ د", image: "media/images/InShot_20261101_123908924.jpg", items: [{ text: "در", audio: "media/media/audio/d-dar.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "دھل", audio: "media/media/audio/d-dhol.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "درزي", audio: "media/media/audio/d-darzi.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson20 = { slug: "dhal", order: 20, title: "ڌ ـ ڌ", image: "media/images/InShot_20261101_124237926.jpg", items: [{ text: "ڌوٻي", audio: "media/media/audio/dh-dhobi.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "ڌڻ", audio: "media/media/audio/dh-dhan.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "ڌاڳو", audio: "media/media/audio/dh-dhago.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson21 = { slug: "ddal", order: 21, title: "ڏ ـ ڏ", image: "media/images/InShot_20261101_131733910.jpg", items: [{ text: "ڏيڏر", audio: "media/media/audio/dd-dhedar.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "ڏاڙھون", audio: "media/media/audio/dd-darhoon.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "ڏاڪڻ", audio: "media/media/audio/dd-dakan.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson22 = { slug: "dd", order: 22, title: "ڊ ـ ڊ", image: "media/images/InShot_20261101_132652211.jpg", items: [{ text: "ڊيل", audio: "media/media/audio/dr-deel.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "ڊاک", audio: "media/media/audio/dr-daak.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "اڪثر", audio: "media/media/audio/dr-daktar.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson23 = { slug: "ddh", order: 23, title: "ڍ ـ ڍ", image: "media/images/InShot_20261103_084101805.jpg", items: [{ text: "ڍڳو", audio: "media/media/audio/dh-dhago.mp3", area: { top: 0, left: 0, width: 100, height: 50 } }, { text: "ڍڪڻ", audio: "media/media/audio/dh-dhakan.mp3", area: { top: 50, left: 0, width: 100, height: 50 } }] };
+const lesson24 = { slug: "zal", order: 24, title: "ذ ـ ذ", image: "media/images/InShot_20261101_145658274.jpg", items: [{ text: "ذرو", audio: "media/media/audio/z-zaro.mp3", area: { top: 0, left: 0, width: 100, height: 50 } }, { text: "ذخيرو", audio: "media/media/audio/z-zakheero.mp3", area: { top: 50, left: 0, width: 100, height: 50 } }] };
+const lesson25 = { slug: "re", order: 25, title: "ر ـ ر", image: "media/images/InShot_20261101_154531782.jpg", items: [{ text: "ريل", audio: "media/media/audio/r-rail.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "رڇ", audio: "media/media/audio/r-rachh.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "رلي", audio: "media/media/audio/r-rlhe.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson26 = { slug: "rr", order: 26, title: "ڙ ـ ڙ", image: "media/images/InShot_20261101_154927910.jpg", items: [{ text: "ماڙي", audio: "media/media/audio/rr-mari.mp3", area: { top: 0, left: 0, width: 100, height: 50 } }, { text: "رٻڙ", audio: "media/media/audio/rr-rabar.mp3", area: { top: 50, left: 0, width: 100, height: 50 } }] };
+const lesson27 = { slug: "ze", order: 27, title: "ز ـ ز", image: "media/images/InShot_20261101_155602159.jpg", items: [{ text: "زنجير", audio: "media/media/audio/z-zanjeer.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "زيتون", audio: "media/media/audio/z-zaitoon.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "زيور", audio: "media/media/audio/z-zewar.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson28 = { slug: "seen", order: 28, title: "س ـ س", image: "media/images/InShot_20261101_162551924.jpg", items: [{ text: "سيٽي", audio: "media/media/audio/s-seeti.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "سج", audio: "media/media/audio/s-sij.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "سيھڙ", audio: "media/media/audio/s-sehar.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson29 = { slug: "sheen", order: 29, title: "ش ـ ش", image: "media/images/InShot_20261101_163903335.jpg", items: [{ text: "شينھن", audio: "media/media/audio/sh-shenhan.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "شعلو", audio: "media/media/audio/sh-shoalo.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "شيشي", audio: "media/media/audio/sh-sheeshi.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson30 = { slug: "swad", order: 30, title: "ص ـ ص", image: "media/images/InShot_20261106_094030541.jpg", items: [{ text: "صوف", audio: "media/media/audio/s-soof.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "صندوق", audio: "media/media/audio/s-sandook.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "صابڻ", audio: "media/media/audio/s-sabun.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson31 = { slug: "zad", order: 31, title: "ض ـ ض", image: "media/images/InShot_20261106_111532940.jpg", items: [{ text: "ضعيف", audio: "media/media/audio/za-zaeef.mp3", area: { top: 0, left: 0, width: 100, height: 50 } }, { text: "ضرب", audio: "media/media/audio/za-zarb.mp3", area: { top: 50, left: 0, width: 100, height: 50 } }] };
+const lesson32 = { slug: "to", order: 32, title: "ط ـ ط", image: "media/images/InShot_20261101_190540922.jpg", items: [{ text: "طوطو", audio: "media/media/audio/t-tota.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "طرو", audio: "media/media/audio/t-taro.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "طبلو", audio: "media/media/audio/t-tabla.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson33 = { slug: "zo", order: 33, title: "ظ ـ ظ", image: "media/images/InShot_20261103_082956501.jpg", items: [{ text: "ظالم", audio: "media/media/audio/za-zalim.mp3", area: { top: 0, left: 0, width: 100, height: 50 } }, { text: "ظروف", audio: "media/media/audio/za-zaroof.mp3", area: { top: 50, left: 0, width: 100, height: 50 } }] };
+const lesson34 = { slug: "ain", order: 34, title: "ع ـ ع", image: "media/images/InShot_20261103_092111355.jpg", items: [{ text: "عينڪ", audio: "media/media/audio/a-ainak.mp3", area: { top: 0, left: 0, width: 100, height: 50 } }, { text: "عورت", audio: "media/media/audio/a-aurat.mp3", area: { top: 50, left: 0, width: 100, height: 50 } }] };
+const lesson35 = { slug: "ghain", order: 35, title: "غ ـ غ", image: "media/images/InShot_20261103_092711570.jpg", items: [{ text: "غاليچو", audio: "media/media/audio/gh-ghalicho.mp3", area: { top: 0, left: 0, width: 100, height: 50 } }, { text: "غليل", audio: "media/media/audio/gh-ghaleel.mp3", area: { top: 50, left: 0, width: 100, height: 50 } }] };
+const lesson36 = { slug: "fe", order: 36, title: "ف ـ ف", image: "media/images/InShot_20261103_095127508.jpg", items: [{ text: "فانوس", audio: "media/media/audio/f-fanoos.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "فوج", audio: "media/media/audio/f-fauj.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "فصل", audio: "media/media/audio/f-fasal.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson37 = { slug: "phe", order: 37, title: "ڦ ـ ڦ", image: "media/images/InShot_20261103_095702594.jpg", items: [{ text: "ڦيٿو", audio: "media/media/audio/ph-pheetho.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "ڦڻي", audio: "media/media/audio/ph-phani.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "ڦوڪڻو", audio: "media/media/audio/ph-phookno.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson38 = { slug: "qaf", order: 38, title: "ق ـ ق", image: "media/images/InShot_20261103_132939735.jpg", items: [{ text: "قلم", audio: "media/media/audio/q-qalam.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "قلعو", audio: "media/media/audio/q-qila.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "قطار", audio: "media/media/audio/q-qatar.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson39 = { slug: "kaf", order: 39, title: "ڪ ـ ڪ", image: "media/images/InShot_20261106_112630707.jpg", items: [{ text: "ڪتو", audio: "media/media/audio/k-kato.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "ڪينچي", audio: "media/media/audio/k-kainchi.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "ڪيلا", audio: "media/media/audio/k-kela.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson40 = { slug: "khe", order: 40, title: "ک ـ ک", image: "media/images/InShot_20261103_121458147.jpg", items: [{ text: "کٽ", audio: "media/media/audio/kh-khat.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "مارو", audio: "media/media/audio/kh-kharo.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "کجي", audio: "media/media/audio/kh-khajji.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson41 = { slug: "gaf", order: 41, title: "گ ـ گ", image: "media/images/InShot_20261103_123914297.jpg", items: [{ text: "گڏھ", audio: "media/media/audio/g-gadho.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "گابو", audio: "media/media/audio/g-gabo.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "گڏي", audio: "media/media/audio/g-gadi.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson42 = { slug: "ghe", order: 42, title: "ڳ ـ ڳ", image: "media/images/InShot_20261103_123558114.jpg", items: [{ text: "ڳئون", audio: "media/media/audio/gh-ghaeoon.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "ڳيرو", audio: "media/media/audio/gh-gero.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "گچي", audio: "media/media/audio/g-gachi.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson43 = { slug: "gh", order: 43, title: "گھ ـ گھ", image: "media/images/InShot_20261103_124445741.jpg", items: [{ text: "گھوڙو", audio: "media/media/audio/gh-ghoro.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "گھڙيال", audio: "media/media/audio/gh-ghariyal.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "گھر", audio: "media/media/audio/gh-ghar.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson44 = { slug: "ng", order: 44, title: "ڱ ـ ڱ", image: "media/images/InShot_20261103_125603580.jpg", items: [{ text: "سڱ", audio: "media/media/audio/ng-sang.mp3", area: { top: 0, left: 0, width: 100, height: 50 } }, { text: "اڳر", audio: "media/media/audio/ng-aggar.mp3", area: { top: 50, left: 0, width: 100, height: 50 } }] };
+const lesson45 = { slug: "lam", order: 45, title: "ل ـ ل", image: "media/images/InShot_20261103_130043672.jpg", items: [{ text: "لڪڻ", audio: "media/media/audio/l-lakan.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "لغڙ", audio: "media/media/audio/l-laghar.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "لاٽون", audio: "media/media/audio/l-latton.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson46 = { slug: "meem", order: 46, title: "م ـ م", image: "media/images/InShot_20261103_130500966.jpg", items: [{ text: "مس", audio: "media/media/audio/m-mas.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "مڇي", audio: "media/media/audio/m-machhi.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "ميز", audio: "media/media/audio/m-mez.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson47 = { slug: "noon", order: 47, title: "ن ـ ن", image: "media/images/InShot_20261103_131531384.jpg", items: [{ text: "نٿ", audio: "media/media/audio/n-nath.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "نانگ", audio: "media/media/audio/n-nang.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "نارنگي", audio: "media/media/audio/n-narangi.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson48 = { slug: "waw", order: 48, title: "ڻ- ڻ", image: "media/images/InShot_20261103_131821958.jpg", items: [{ text: "وڻ", audio: "media/media/audio/v-van.mp3", area: { top: 0, left: 0, width: 100, height: 50 } }, { text: "راڻي", audio: "media/media/audio/v-rani.mp3", area: { top: 50, left: 0, width: 100, height: 50 } }] };
+const lesson49 = { slug: "waw-2", order: 49, title: "و ـ و", image: "media/images/InShot_20261103_132812914.jpg", items: [{ text: "واڍو", audio: "media/media/audio/v-wado.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "وانڱڻ", audio: "media/media/audio/v-wangn.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text:"وٽ", audio: "media/media/audio/v-wate .mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson50 = { slug: "he", order: 50, title: "ھ ـ ھ", image: "media/images/InShot_20261103_133240907.jpg", items: [{ text: "ھاٿي", audio: "media/media/audio/h-hathi.mp3", area: { top: 0, left: 0, width: 100, height: 33.33 } }, { text: "ھرڻ", audio: "media/media/audio/h-hiran.mp3", area: { top: 33.33, left: 0, width: 100, height: 33.33 } }, { text: "ھٿ", audio: "media/media/audio/h-hath.mp3", area: { top: 66.66, left: 0, width: 100, height: 33.34 } }] };
+const lesson51 = { slug: "hamza", order: 51, title: "ء ـ ء", image: "media/images/InShot_20261103_133628901.jpg", items: [{ text: "ائٽ", audio: "media/media/audio/ae-ait.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] };
+const lesson52 = { slug: "ye", order: 52, title: "ي ـ ي", image: "media/images/InShot_20261103_134000147.jpg", items: [{ text: "يڪتارو", audio: "media/media/audio/y-yaktaro.mp3", area: { top: 0, left: 0, width: 100, height: 50 } }, { text: "يکو", audio: "media/media/audio/y-yako.mp3", area: { top: 50, left: 0, width: 100, height: 50 } }] };
 
 const extraLessons = [
     { slug: "alfa-b-ji-pati", order: 53, title: "الف باجي پٽي", image: "media/images/Alfa B ji pati.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] },
@@ -1968,365 +520,215 @@ const extraLessons = [
     { slug: "nawan-sabaq-29", order: 84, title: "اڳيون سبق 29", image: "media/images/losses29.jpg", instruction: "اڳين سبقن جي تصوير ڏسو.", items: [] }
 ];
 
-
-/* زبر، زیر، پیش سبق (order 85 سے شروع، ترتیب: زبر، پھر زیر، پھر پیش) */
-
 const zabarZerPeshLessons = [
-    // 1. ا (Alif)
     { slug: "alif-zabar", order: 85, title: "ا زبر", image: "folderAlf zabr zer pesh/folder image/alif_zabar_a.jpg", instruction: "ا زبر جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ا زبر", audio: "folderAlf zabr zer pesh/folder mp3/alif_zabar_a.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "alif-zer", order: 86, title: "ا زير", image: "folderAlf zabr zer pesh/Folder image zeer/alif_zer_e.jpg", instruction: "ا زير جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ا زير", audio: "folderAlf zabr zer pesh/folder mp3/alif_zer_e.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "alif-pesh", order: 87, title: "ا پيش", image: "folderAlf zabr zer pesh/Folder image pesh/alif_pesh_o.jpg", instruction: "ا پيش جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ا پيش", audio: "folderAlf zabr zer pesh/folder mp3/alif_pesh_o.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 2. ب (Be)
     { slug: "be-zabar", order: 88, title: "ب زبر", image: "folderAlf zabr zer pesh/folder image/be_zabar_ba.jpg", instruction: "ب زبر جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ب زبر", audio: "folderAlf zabr zer pesh/folder mp3/be_zabar_ba.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "be-zer", order: 89, title: "ب زير", image: "folderAlf zabr zer pesh/Folder image zeer/be_zer_be.jpg", instruction: "ب زير جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ب زير", audio: "folderAlf zabr zer pesh/folder mp3/be_zer_be.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "be-pesh", order: 90, title: "ب پيش", image: "folderAlf zabr zer pesh/Folder image pesh/be_pesh_bo.jpg", instruction: "ب پيش جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ب پيش", audio: "folderAlf zabr zer pesh/folder mp3/be_pesh_bo.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 3. ٻ (Bbe)
     { slug: "bbe-zabar", order: 91, title: "ٻ زبر", image: "folderAlf zabr zer pesh/folder image/bbe_zabar_bba.jpg", instruction: "ٻ زبر جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ٻ زبر", audio: "folderAlf zabr zer pesh/folder mp3/bbe_zabar_bba.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "bbe-zer", order: 92, title: "ٻ زير", image: "folderAlf zabr zer pesh/Folder image zeer/bbe_zer_bbe.jpg", instruction: "ٻ زير جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ٻ زير", audio: "folderAlf zabr zer pesh/folder mp3/bbe_zer_bbe.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "bbe-pesh", order: 93, title: "ٻ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/bbe_pesh_bbo.jpg", instruction: "ٻ پيش جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ٻ پيش", audio: "folderAlf zabr zer pesh/folder mp3/bbe_pesh_bbo.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 4. ڀ (Bhe)
     { slug: "bhe-zabar", order: 94, title: "ڀ زبر", image: "folderAlf zabr zer pesh/folder image/bhe_zabar_bha.jpg", instruction: "ڀ زبر جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ڀ زبر", audio: "folderAlf zabr zer pesh/folder mp3/bhe_zabar_bha.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "bhe-zer", order: 95, title: "ڀ زير", image: "folderAlf zabr zer pesh/Folder image zeer/bhe_zer_bhe.jpg", instruction: "ڀ زير جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ڀ زير", audio: "folderAlf zabr zer pesh/folder mp3/bhe_zer_bhe.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "bhe-pesh", order: 96, title: "ڀ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/bhe_pesh_bho.jpg", instruction: "ڀ پيش جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ڀ پيش", audio: "folderAlf zabr zer pesh/folder mp3/bhe_pesh_bho.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 5. ت (Te)
     { slug: "te-zabar", order: 97, title: "ت زبر", image: "folderAlf zabr zer pesh/folder image/te_zabar_ta.jpg", instruction: "ت زبر جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ت زبر", audio: "folderAlf zabr zer pesh/folder mp3/te_zabar_ta.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "te-zer", order: 98, title: "ت زير", image: "folderAlf zabr zer pesh/Folder image zeer/te_zer_te.jpg", instruction: "ت زير جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ت زير", audio: "folderAlf zabr zer pesh/folder mp3/te_zer_te.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "te-pesh", order: 99, title: "ت پيش", image: "folderAlf zabr zer pesh/Folder image pesh/te_pesh_to.jpg", instruction: "ت پيش جي مشق ڏسو ۽ آواز ٻڌو.", items: [{ label: "ت پيش", audio: "folderAlf zabr zer pesh/folder mp3/te_pesh_to.mp3", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 6. ٽ (Tte)
     { slug: "tte-zabar", order: 100, title: "ٽ زبر", image: "folderAlf zabr zer pesh/folder image/tte_zabar_tta.jpg", instruction: "ٽ زبر جي مشق ڏسو.", items: [{ label: "ٽ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "tte-zer", order: 101, title: "ٽ زير", image: "folderAlf zabr zer pesh/Folder image zeer/tte_zer_tte.jpg", instruction: "ٽ زير جي مشق ڏسو.", items: [{ label: "ٽ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "tte-pesh", order: 102, title: "ٽ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/tte_pesh_tto.jpg", instruction: "ٽ پيش جي مشق ڏسو.", items: [{ label: "ٽ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 7. ٿ (The)
     { slug: "the-zabar", order: 103, title: "ٿ زبر", image: "folderAlf zabr zer pesh/folder image/the_zabar_tha.jpg", instruction: "ٿ زبر جي مشق ڏسو.", items: [{ label: "ٿ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "the-zer", order: 104, title: "ٿ زير", image: "folderAlf zabr zer pesh/Folder image zeer/the_zer_the.jpg", instruction: "ٿ زير جي مشق ڏسو.", items: [{ label: "ٿ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "the-pesh", order: 105, title: "ٿ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/the_pesh_tho.jpg", instruction: "ٿ پيش جي مشق ڏسو.", items: [{ label: "ٿ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 8. ث (Se)
     { slug: "se-zabar", order: 106, title: "ث زبر", image: "folderAlf zabr zer pesh/folder image/se_zabar_sa.jpg", instruction: "ث زبر جي مشق ڏسو.", items: [{ label: "ث زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "se-zer", order: 107, title: "ث زير", image: "folderAlf zabr zer pesh/Folder image zeer/se_zer_se.jpg", instruction: "ث زير جي مشق ڏسو.", items: [{ label: "ث زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "se-pesh", order: 108, title: "ث پيش", image: "folderAlf zabr zer pesh/Folder image pesh/se_pesh_so.jpg", instruction: "ث پيش جي مشق ڏسو.", items: [{ label: "ث پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 9. پ (Pe)
     { slug: "pe-zabar", order: 109, title: "پ زبر", image: "folderAlf zabr zer pesh/folder image/pe_zabar_pa.jpg", instruction: "پ زبر جي مشق ڏسو.", items: [{ label: "پ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "pe-zer", order: 110, title: "پ زير", image: "folderAlf zabr zer pesh/Folder image zeer/pe_zer_pe.jpg", instruction: "پ زير جي مشق ڏسو.", items: [{ label: "پ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "pe-pesh", order: 111, title: "پ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/pe_pesh_po.jpg", instruction: "پ پيش جي مشق ڏسو.", items: [{ label: "پ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 10. ج (Je)
     { slug: "je-zabar", order: 112, title: "ج زبر", image: "folderAlf zabr zer pesh/folder image/je_zabar_ja.jpg", instruction: "ج زبر جي مشق ڏسو.", items: [{ label: "ج زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "je-zer", order: 113, title: "ج زير", image: "folderAlf zabr zer pesh/Folder image zeer/je_zer_je.jpg", instruction: "ج زير جي مشق ڏسو.", items: [{ label: "ج زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "je-pesh", order: 114, title: "ج پيش", image: "folderAlf zabr zer pesh/Folder image pesh/je_pesh_jo.jpg", instruction: "ج پيش جي مشق ڏسو.", items: [{ label: "ج پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 11. ڄ (Jje)
     { slug: "jje-zabar", order: 115, title: "ڄ زبر", image: "folderAlf zabr zer pesh/folder image/jje_zabar_jja.jpg", instruction: "ڄ زبر جي مشق ڏسو.", items: [{ label: "ڄ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "jje-zer", order: 116, title: "ڄ زير", image: "folderAlf zabr zer pesh/Folder image zeer/jje_zer_jje.jpg", instruction: "ڄ زير جي مشق ڏسو.", items: [{ label: "ڄ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "jje-pesh", order: 117, title: "ڄ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/jje_pesh_jjo.jpg", instruction: "ڄ پيش جي مشق ڏسو.", items: [{ label: "ڄ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 12. جھہ (Jhe)
     { slug: "jhe-zabar", order: 118, title: "جھہ زبر", image: "folderAlf zabr zer pesh/folder image/jhe_zabar_jha.jpg", instruction: "جھہ زبر جي مشق ڏسو.", items: [{ label: "جھہ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "jhe-zer", order: 119, title: "جھہ زير", image: "folderAlf zabr zer pesh/Folder image zeer/jhe_zer_jhe.jpg", instruction: "جھہ زير جي مشق ڏسو.", items: [{ label: "جھہ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "jhe-pesh", order: 120, title: "جھہ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/jhe_pesh_jho.jpg", instruction: "جھہ پيش جي مشق ڏسو.", items: [{ label: "جھہ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 13. ڃ (Nye)
     { slug: "nye-zabar", order: 121, title: "ڃ زبر", image: "folderAlf zabr zer pesh/folder image/nye_zabar_nya.jpg", instruction: "ڃ زبر جي مشق ڏسو.", items: [{ label: "ڃ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "nye-zer", order: 122, title: "ڃ زير", image: "folderAlf zabr zer pesh/Folder image zeer/nye_zer_nye.jpg", instruction: "ڃ زير جي مشق ڏسو.", items: [{ label: "ڃ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "nye-pesh", order: 123, title: "ڃ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/nye_pesh_nyo.jpg", instruction: "ڃ پيش جي مشق ڏسو.", items: [{ label: "ڃ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 14. ٺ (Tthe)
     { slug: "tthe-zabar", order: 124, title: "ٺ زبر", image: "folderAlf zabr zer pesh/folder image/tthe_zabar_ttha.jpg", instruction: "ٺ زبر جي مشق ڏسو.", items: [{ label: "ٺ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "tthe-zer", order: 125, title: "ٺ زير", image: "folderAlf zabr zer pesh/Folder image zeer/tthe_zer_tthe.jpg", instruction: "ٺ زير جي مشق ڏسو.", items: [{ label: "ٺ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "tthe-pesh", order: 126, title: "ٺ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/tthe_pesh_ttho.jpg", instruction: "ٺ پيش جي مشق ڏسو.", items: [{ label: "ٺ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 15. ڇ (Chhe)
     { slug: "chhe-zabar", order: 127, title: "ڇ زبر", image: "folderAlf zabr zer pesh/folder image/chhe_zabar_chha.jpg", instruction: "ڇ زبر جي مشق ڏسو.", items: [{ label: "ڇ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "chhe-zer", order: 128, title: "ڇ زير", image: "folderAlf zabr zer pesh/Folder image zeer/chhe_zer_chhe.jpg", instruction: "ڇ زير جي مشق ڏسو.", items: [{ label: "ڇ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "chhe-pesh", order: 129, title: "ڇ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/chhe_pesh_chho.jpg", instruction: "ڇ پيش جي مشق ڏسو.", items: [{ label: "ڇ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 16. چ (Che)
     { slug: "che-zabar", order: 130, title: "چ زبر", image: "folderAlf zabr zer pesh/folder image/che_zabar_cha.jpg", instruction: "چ زبر جي مشق ڏسو.", items: [{ label: "چ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "che-zer", order: 131, title: "چ زير", image: "folderAlf zabr zer pesh/Folder image zeer/che_zer_che.jpg", instruction: "چ زير جي مشق ڏسو.", items: [{ label: "چ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "che-pesh", order: 132, title: "چ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/che_pesh_cho.jpg", instruction: "چ پيش جي مشق ڏسو.", items: [{ label: "چ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 17. ح (He)
     { slug: "he-zabar", order: 133, title: "ح زبر", image: "folderAlf zabr zer pesh/folder image/he_zabar_ha.jpg", instruction: "ح زبر جي مشق ڏسو.", items: [{ label: "ح زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "he-zer", order: 134, title: "ح زير", image: "folderAlf zabr zer pesh/Folder image zeer/he_zer_he.jpg", instruction: "ح زير جي مشق ڏسو.", items: [{ label: "ح زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "he-pesh", order: 135, title: "ح پيش", image: "folderAlf zabr zer pesh/Folder image pesh/he_pesh_ho.jpg", instruction: "ح پيش جي مشق ڏسو.", items: [{ label: "ح پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 18. خ (Khe)
     { slug: "khe-zabar", order: 136, title: "خ زبر", image: "folderAlf zabr zer pesh/folder image/khe_zabar_kha.jpg", instruction: "خ زبر جي مشق ڏسو.", items: [{ label: "خ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "khe-zer", order: 137, title: "خ زير", image: "folderAlf zabr zer pesh/Folder image zeer/khe_zer_khe.jpg", instruction: "خ زير جي مشق ڏسو.", items: [{ label: "خ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "khe-pesh", order: 138, title: "خ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/khe_pesh_kho.jpg", instruction: "خ پيش جي مشق ڏسو.", items: [{ label: "خ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 19. د (Dal)
     { slug: "dal-zabar", order: 139, title: "د زبر", image: "folderAlf zabr zer pesh/folder image/dal_zabar_da.jpg", instruction: "د زبر جي مشق ڏسو.", items: [{ label: "د زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "dal-zer", order: 140, title: "د زير", image: "folderAlf zabr zer pesh/Folder image zeer/dal_zer_de.jpg", instruction: "د زير جي مشق ڏسو.", items: [{ label: "د زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "dal-pesh", order: 141, title: "د پيش", image: "folderAlf zabr zer pesh/Folder image pesh/dal_pesh_do.jpg", instruction: "د پيش جي مشق ڏسو.", items: [{ label: "د پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 20. ڌ (Dhe)
     { slug: "dhe-zabar", order: 142, title: "ڌ زبر", image: "folderAlf zabr zer pesh/folder image/dhe_zabar_dha.jpg", instruction: "ڌ زبر جي مشق ڏسو.", items: [{ label: "ڌ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "dhe-zer", order: 143, title: "ڌ زير", image: "folderAlf zabr zer pesh/Folder image zeer/dhe_zer_dhe.jpg", instruction: "ڌ زير جي مشق ڏسو.", items: [{ label: "ڌ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "dhe-pesh", order: 144, title: "ڌ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/dhe_pesh_dho.jpg", instruction: "ڌ پيش جي مشق ڏسو.", items: [{ label: "ڌ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 21. ڊ (Ddal)
     { slug: "ddal-zabar", order: 145, title: "ڊ زبر", image: "folderAlf zabr zer pesh/folder image/ddal_zabar_dda.jpg", instruction: "ڊ زبر جي مشق ڏسو.", items: [{ label: "ڊ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "ddal-zer", order: 146, title: "ڊ زير", image: "folderAlf zabr zer pesh/Folder image zeer/ddal_zer_dde.jpg", instruction: "ڊ زير جي مشق ڏسو.", items: [{ label: "ڊ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "ddal-pesh", order: 147, title: "ڊ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/ddal_pesh_ddo.jpg", instruction: "ڊ پيش جي مشق ڏسو.", items: [{ label: "ڊ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 22. ڍ (Implosive Dhal)
     { slug: "implosive-dhal-zabar", order: 148, title: "ڍ زبر", image: "folderAlf zabr zer pesh/folder image/dhal_zabar_ddha.jpg", instruction: "ڍ زبر جي مشق ڏسو.", items: [{ label: "ڍ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "implosive-dhal-zer", order: 149, title: "ڍ زير", image: "folderAlf zabr zer pesh/Folder image zeer/dhal_zer_ddhe.jpg", instruction: "ڍ زير جي مشق ڏسو.", items: [{ label: "ڍ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "implosive-dhal-pesh", order: 150, title: "ڍ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/dhal_pesh_ddho.jpg", instruction: "ڍ پيش جي مشق ڏسو.", items: [{ label: "ڍ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 23. ڏ (Dddal)
     { slug: "dddal-zabar", order: 151, title: "ڏ زبر", image: "folderAlf zabr zer pesh/folder image/dddal_zabar_ddda.jpg", instruction: "ڏ زبر جي مشق ڏسو.", items: [{ label: "ڏ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 24. ذ (Zal)
     { slug: "zal-zabar", order: 152, title: "ذ زبر", image: "folderAlf zabr zer pesh/folder image/zal_zabar_za.jpg", instruction: "ذ زبر جي مشق ڏسو.", items: [{ label: "ذ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "zal-zer", order: 153, title: "ذ زير", image: "folderAlf zabr zer pesh/Folder image zeer/zal_zer_ze.jpg", instruction: "ذ زير جي مشق ڏسو.", items: [{ label: "ذ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "zal-pesh", order: 154, title: "ذ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/zal_pesh_zo.jpg", instruction: "ذ پيش جي مشق ڏسو.", items: [{ label: "ذ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 25. ر (Re)
     { slug: "re-zabar", order: 155, title: "ر زبر", image: "folderAlf zabr zer pesh/folder image/re_zabar_ra.jpg", instruction: "ر زبر جي مشق ڏسو.", items: [{ label: "ر زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "re-zer", order: 156, title: "ر زير", image: "folderAlf zabr zer pesh/Folder image zeer/re_zer_re.jpg", instruction: "ر زير جي مشق ڏسو.", items: [{ label: "ر زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "re-pesh", order: 157, title: "ر پيش", image: "folderAlf zabr zer pesh/Folder image pesh/re_pesh_ro.jpg", instruction: "ر پيش جي مشق ڏسو.", items: [{ label: "ر پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 26. ڙ (Rra)
     { slug: "rra-zabar", order: 158, title: "ڙ زبر", image: "folderAlf zabr zer pesh/folder image/rra_zabar_rra.jpg", instruction: "ڙ زبر جي مشق ڏسو.", items: [{ label: "ڙ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "rra-zer", order: 159, title: "ڙ زير", image: "folderAlf zabr zer pesh/Folder image zeer/rra_zer_rre.jpg", instruction: "ڙ زير جي مشق ڏسو.", items: [{ label: "ڙ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "rra-pesh", order: 160, title: "ڙ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/rra_pesh_rro.jpg", instruction: "ڙ پيش جي مشق ڏسو.", items: [{ label: "ڙ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 27. ز (Ze)
     { slug: "ze-zabar", order: 161, title: "ز زبر", image: "folderAlf zabr zer pesh/folder image/ze_zabar_za.jpg", instruction: "ز زبر جي مشق ڏسو.", items: [{ label: "ز زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "ze-zer", order: 162, title: "ز زير", image: "folderAlf zabr zer pesh/Folder image zeer/ze_zer_ze.jpg", instruction: "ز زير جي مشق ڏسو.", items: [{ label: "ز زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "ze-pesh", order: 163, title: "ز پيش", image: "folderAlf zabr zer pesh/Folder image pesh/ze_pesh_zo.jpg", instruction: "ز پيش جي مشق ڏسو.", items: [{ label: "ز پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 28. س (Seen)
     { slug: "seen-zabar", order: 164, title: "س زبر", image: "folderAlf zabr zer pesh/folder image/seen_zabar_sa.jpg", instruction: "س زبر جي مشق ڏسو.", items: [{ label: "س زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "seen-zer", order: 165, title: "س زير", image: "folderAlf zabr zer pesh/Folder image zeer/seen_zer_se.jpg", instruction: "س زير جي مشق ڏسو.", items: [{ label: "س زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "seen-pesh", order: 166, title: "س پيش", image: "folderAlf zabr zer pesh/Folder image pesh/seen_pesh_so.jpg", instruction: "س پيش جي مشق ڏسو.", items: [{ label: "س پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 29. ش (Sheen)
     { slug: "sheen-zabar", order: 167, title: "ش زبر", image: "folderAlf zabr zer pesh/folder image/sheen_zabar_sha.jpg", instruction: "ش زبر جي مشق ڏسو.", items: [{ label: "ش زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "sheen-zer", order: 168, title: "ش زير", image: "folderAlf zabr zer pesh/Folder image zeer/sheen_zer_she.jpg", instruction: "ش زير جي مشق ڏسو.", items: [{ label: "ش زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "sheen-pesh", order: 169, title: "ش پيش", image: "folderAlf zabr zer pesh/Folder image pesh/sheen_pesh_sho.jpg", instruction: "ش پيش جي مشق ڏسو.", items: [{ label: "ش پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 30. ص (Suad)
     { slug: "suad-zabar", order: 170, title: "ص زبر", image: "folderAlf zabr zer pesh/folder image/suad_zabar_sa.jpg", instruction: "ص زبر جي مشق ڏسو.", items: [{ label: "ص زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "suad-zer", order: 171, title: "ص زير", image: "folderAlf zabr zer pesh/Folder image zeer/suad_zabar_sa.jpg", instruction: "ص زير جي مشق ڏسو.", items: [{ label: "ص زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "suad-pesh", order: 172, title: "ص پيش", image: "folderAlf zabr zer pesh/Folder image pesh/suad_pesh_so.jpg", instruction: "ص پيش جي مشق ڏسو.", items: [{ label: "ص پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 31. ض (Zuad)
     { slug: "zuad-zer", order: 173, title: "ض زير", image: "folderAlf zabr zer pesh/Folder image zeer/zuad_zer_ze.jpg", instruction: "ض زير جي مشق ڏسو.", items: [{ label: "ض زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 32. ط (Toe)
     { slug: "toe-zabar", order: 174, title: "ط زبر", image: "folderAlf zabr zer pesh/folder image/toe_zabar_ta.jpg", instruction: "ط زبر جي مشق ڏسو.", items: [{ label: "ط زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "toe-zer", order: 175, title: "ط زير", image: "folderAlf zabr zer pesh/Folder image zeer/toe_zer_te.jpg", instruction: "ط زير جي مشق ڏسو.", items: [{ label: "ط زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "toe-pesh", order: 176, title: "ط پيش", image: "folderAlf zabr zer pesh/Folder image pesh/toe_pesh_to.jpg", instruction: "ط پيش جي مشق ڏسو.", items: [{ label: "ط پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 33. ظ (Zoe)
     { slug: "zoe-zabar", order: 177, title: "ظ زبر", image: "folderAlf zabr zer pesh/folder image/zoe_zabar_za.jpg", instruction: "ظ زبر جي مشق ڏسو.", items: [{ label: "ظ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "zoe-zer", order: 178, title: "ظ زير", image: "folderAlf zabr zer pesh/Folder image zeer/zoe_zer_ze.jpg", instruction: "ظ زير جي مشق ڏسو.", items: [{ label: "ظ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 34. ع (Ain)
     { slug: "ain-zabar", order: 179, title: "ع زبر", image: "folderAlf zabr zer pesh/folder image/ain_zabar_a.jpg", instruction: "ع زبر جي مشق ڏسو.", items: [{ label: "ع زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "ain-zer", order: 180, title: "ع زير", image: "folderAlf zabr zer pesh/Folder image zeer/ain_zer_e.jpg", instruction: "ع زير جي مشق ڏسو.", items: [{ label: "ع زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "ain-pesh", order: 181, title: "ع پيش", image: "folderAlf zabr zer pesh/Folder image pesh/ain_pesh_o.jpg", instruction: "ع پيش جي مشق ڏسو.", items: [{ label: "ع پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 35. غ (Ghain)
     { slug: "ghain-zabar", order: 182, title: "غ زبر", image: "folderAlf zabr zer pesh/folder image/ghain_zabar_gha.jpg", instruction: "غ زبر جي مشق ڏسو.", items: [{ label: "غ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "ghain-zer", order: 183, title: "غ زير", image: "folderAlf zabr zer pesh/Folder image zeer/ghain_zer_ghe.jpg", instruction: "غ زير جي مشق ڏسو.", items: [{ label: "غ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "ghain-pesh", order: 184, title: "غ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/ghain_pesh_gho.jpg", instruction: "غ پيش جي مشق ڏسو.", items: [{ label: "غ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 36. ف (Fe)
     { slug: "fe-zabar", order: 185, title: "ف زبر", image: "folderAlf zabr zer pesh/folder image/fe_zabar_fa.jpg", instruction: "ف زبر جي مشق ڏسو.", items: [{ label: "ف زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "fe-zer", order: 186, title: "ف زير", image: "folderAlf zabr zer pesh/Folder image zeer/fe_zer_fe.jpg", instruction: "ف زير جي مشق ڏسو.", items: [{ label: "ف زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "fe-pesh", order: 187, title: "ف پيش", image: "folderAlf zabr zer pesh/Folder image pesh/fe_pesh_fo.jpg", instruction: "ف پيش جي مشق ڏسو.", items: [{ label: "ف پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 37. ڦ (Phe)
     { slug: "phe-zabar", order: 188, title: "ڦ زبر", image: "folderAlf zabr zer pesh/folder image/phe_zabar_pha.jpg", instruction: "ڦ زبر جي مشق ڏسو.", items: [{ label: "ڦ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "phe-zer", order: 189, title: "ڦ زير", image: "folderAlf zabr zer pesh/Folder image zeer/phe_zer_phe.jpg", instruction: "ڦ زير جي مشق ڏسو.", items: [{ label: "ڦ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "phe-pesh", order: 190, title: "ڦ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/phe_pesh_pho.jpg", instruction: "ڦ پيش جي مشق ڏسو.", items: [{ label: "ڦ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 38. ق (Qaf)
     { slug: "qaf-zabar", order: 191, title: "ق زبر", image: "folderAlf zabr zer pesh/folder image/qaf_zabar_qa.jpg", instruction: "ق زبر جي مشق ڏسو.", items: [{ label: "ق زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "qaf-zer", order: 192, title: "ق زير", image: "folderAlf zabr zer pesh/Folder image zeer/qaf_zer_qe.jpg", instruction: "ق زير جي مشق ڏسو.", items: [{ label: "ق زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "qaf-pesh", order: 193, title: "ق پيش", image: "folderAlf zabr zer pesh/Folder image pesh/qaf_pesh_qo.jpg", instruction: "ق پيش جي مشق ڏسو.", items: [{ label: "ق پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 39. ڪ (Kaf)
     { slug: "kaf-zabar", order: 194, title: "ڪ زبر", image: "folderAlf zabr zer pesh/folder image/kaf_zabar_ka.jpg", instruction: "ڪ زبر جي مشق ڏسو.", items: [{ label: "ڪ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "kaf-zer", order: 195, title: "ڪ زير", image: "folderAlf zabr zer pesh/Folder image zeer/kaf_zer_ke.jpg", instruction: "ڪ زير جي مشق ڏسو.", items: [{ label: "ڪ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "kaf-pesh", order: 196, title: "ڪ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/kaf_pesh_ko.jpg", instruction: "ڪ پيش جي مشق ڏسو.", items: [{ label: "ڪ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 40. ک (Sindhi Ke)
     { slug: "ke-zabar", order: 197, title: "ک زبر", image: "folderAlf zabr zer pesh/folder image/ke_zabar_ka.jpg", instruction: "ک زبر جي مشق ڏسو.", items: [{ label: "ک زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "ke-zer", order: 198, title: "ک زير", image: "folderAlf zabr zer pesh/Folder image zeer/ke_zer_ke.jpg", instruction: "ک زير جي مشق ڏسو.", items: [{ label: "ک زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "ke-pesh", order: 199, title: "ک پيش", image: "folderAlf zabr zer pesh/Folder image pesh/ke_pesh_ko.jpg", instruction: "ک پيش جي مشق ڏسو.", items: [{ label: "ک پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 41. ڳ (Gga)
     { slug: "gga-zabar", order: 200, title: "ڳ زبر", image: "folderAlf zabr zer pesh/folder image/gga_zabar_gga.jpg", instruction: "ڳ زبر جي مشق ڏسو.", items: [{ label: "ڳ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "gga-zer", order: 201, title: "ڳ زير", image: "folderAlf zabr zer pesh/Folder image zeer/gga_zer_gge.jpg", instruction: "ڳ زير جي مشق ڏسو.", items: [{ label: "ڳ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "gga-pesh", order: 202, title: "ڳ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/gga_pesh_ggo.jpg", instruction: "ڳ پيش جي مشق ڏسو.", items: [{ label: "ڳ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 42. گھہ (Ghe)
     { slug: "ghe-zabar", order: 203, title: "گھہ زبر", image: "folderAlf zabr zer pesh/folder image/ghe_zabar_gha.jpg", instruction: "گھہ زبر جي مشق ڏسو.", items: [{ label: "گھہ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "ghe-zer", order: 204, title: "گھہ زير", image: "folderAlf zabr zer pesh/Folder image zeer/ghe_zer_ghe.jpg", instruction: "گھہ زير جي مشق ڏسو.", items: [{ label: "گھہ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "ghe-pesh", order: 205, title: "گھہ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/ghe_pesh_gho.jpg", instruction: "گھہ پيش جي مشق ڏسو.", items: [{ label: "گھہ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 43. گ (Gaf)
     { slug: "gaf-zabar", order: 206, title: "گ زبر", image: "folderAlf zabr zer pesh/folder image/gaf_zabar_ga.jpg", instruction: "گ زبر جي مشق ڏسو.", items: [{ label: "گ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "gaf-zer", order: 207, title: "گ زير", image: "folderAlf zabr zer pesh/Folder image zeer/gaf_zer_ge.jpg", instruction: "گ زير جي مشق ڏسو.", items: [{ label: "گ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "gaf-pesh", order: 208, title: "گ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/gaf_pesh_go.jpg", instruction: "گ پيش جي مشق ڏسو.", items: [{ label: "گ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 44. ڱ (Nga)
     { slug: "nga-zabar", order: 209, title: "ڱ زبر", image: "folderAlf zabr zer pesh/folder image/nga_zabar_nga.jpg", instruction: "ڱ زبر جي مشق ڏسو.", items: [{ label: "ڱ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "nga-pesh", order: 210, title: "ڱ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/nga_pesh_ngo.jpg", instruction: "ڱ پيش جي مشق ڏسو.", items: [{ label: "ڱ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 45. ل (Lam)
     { slug: "lam-zabar", order: 211, title: "ل زبر", image: "folderAlf zabr zer pesh/folder image/lam_zabar_la.jpg", instruction: "ل زبر جي مشق ڏسو.", items: [{ label: "ل زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "lam-zer", order: 212, title: "ل زير", image: "folderAlf zabr zer pesh/Folder image zeer/lam_zer_le.jpg", instruction: "ل زير جي مشق ڏسو.", items: [{ label: "ل زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "lam-pesh", order: 213, title: "ل پيش", image: "folderAlf zabr zer pesh/Folder image pesh/lam_pesh_lo.jpg", instruction: "ل پيش جي مشق ڏسو.", items: [{ label: "ل پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 46. م (Meem)
     { slug: "meem-zabar", order: 214, title: "م زبر", image: "folderAlf zabr zer pesh/folder image/meem_zabar_ma.jpg", instruction: "م زبر جي مشق ڏسو.", items: [{ label: "م زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "meem-zer", order: 215, title: "م زير", image: "folderAlf zabr zer pesh/Folder image zeer/meem_zer_me.jpg", instruction: "م زير جي مشق ڏسو.", items: [{ label: "م زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "meem-pesh", order: 216, title: "م پيش", image: "folderAlf zabr zer pesh/Folder image pesh/meem_pesh_mo.jpg", instruction: "م پيش جي مشق ڏسو.", items: [{ label: "م پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 47. ن (Noon)
     { slug: "noon-zabar", order: 217, title: "ن زبر", image: "folderAlf zabr zer pesh/folder image/noon_zabar_na.jpg", instruction: "ن زبر جي مشق ڏسو.", items: [{ label: "ن زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "noon-zer", order: 218, title: "ن زير", image: "folderAlf zabr zer pesh/Folder image zeer/noon_zer_ne.jpg", instruction: "ن زير جي مشق ڏسو.", items: [{ label: "ن زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "noon-pesh", order: 219, title: "ن پيش", image: "folderAlf zabr zer pesh/Folder image pesh/noon_pesh_no.jpg", instruction: "ن پيش جي مشق ڏسو.", items: [{ label: "ن پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 48. ڻ (Nno)
     { slug: "nno-zabar", order: 220, title: "ڻ زبر", image: "folderAlf zabr zer pesh/folder image/nno_zabar_nna.jpg", instruction: "ڻ زبر جي مشق ڏسو.", items: [{ label: "ڻ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "nno-zer", order: 221, title: "ڻ زير", image: "folderAlf zabr zer pesh/Folder image zeer/nno_zer_nne.jpg", instruction: "ڻ زير جي مشق ڏسو.", items: [{ label: "ڻ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "nno-pesh", order: 222, title: "ڻ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/nno_pesh_nno.jpg", instruction: "ڻ پيش جي مشق ڏسو.", items: [{ label: "ڻ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 49. و (Wao)
     { slug: "wao-zabar", order: 223, title: "و زبر", image: "folderAlf zabr zer pesh/folder image/wao_zabar_wa.jpg", instruction: "و زبر جي مشق ڏسو.", items: [{ label: "و زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "wao-zer", order: 224, title: "و زير", image: "folderAlf zabr zer pesh/Folder image zeer/wao_zer_we.jpg", instruction: "و زير جي مشق ڏسو.", items: [{ label: "و زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "wao-pesh", order: 225, title: "و پيش", image: "folderAlf zabr zer pesh/Folder image pesh/wao_pesh_wo.jpg", instruction: "و پيش جي مشق ڏسو.", items: [{ label: "و پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 50. ھ (He)
     { slug: "he-2-zabar", order: 226, title: "ھ زبر", image: "folderAlf zabr zer pesh/folder image/he_zabar_ha.jpg", instruction: "ھ زبر جي مشق ڏسو.", items: [{ label: "ھ زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "he-2-zer", order: 227, title: "ھ زير", image: "folderAlf zabr zer pesh/Folder image zeer/he_zer_he.jpg", instruction: "ھ زير جي مشق ڏسو.", items: [{ label: "ھ زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "he-2-pesh", order: 228, title: "ھ پيش", image: "folderAlf zabr zer pesh/Folder image pesh/he_pesh_ho.jpg", instruction: "ھ پيش جي مشق ڏسو.", items: [{ label: "ھ پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 51. ء (Hamza)
     { slug: "hamza-zabar", order: 229, title: "ء زبر", image: "folderAlf zabr zer pesh/folder image/hamza_zabar_a.jpg", instruction: "ء زبر جي مشق ڏسو.", items: [{ label: "ء زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "hamza-zer", order: 230, title: "ء زير", image: "folderAlf zabr zer pesh/Folder image zeer/hamza_zer_e.jpg", instruction: "ء زير جي مشق ڏسو.", items: [{ label: "ء زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "hamza-pesh", order: 231, title: "ء پيش", image: "folderAlf zabr zer pesh/Folder image pesh/hamza_pesh_o.jpg", instruction: "ء پيش جي مشق ڏسو.", items: [{ label: "ء پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
-
-    // 52. ي (Ye)
     { slug: "ye-zabar", order: 232, title: "ي زبر", image: "folderAlf zabr zer pesh/folder image/ye_zabar_ya.jpg", instruction: "ي زبر جي مشق ڏسو.", items: [{ label: "ي زبر", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "ye-zer", order: 233, title: "ي زير", image: "folderAlf zabr zer pesh/Folder image zeer/ye_zer_ye.jpg", instruction: "ي زير جي مشق ڏسو.", items: [{ label: "ي زير", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] },
     { slug: "ye-pesh", order: 234, title: "ي پيش", image: "folderAlf zabr zer pesh/Folder image pesh/ye_pesh_yo.jpg", instruction: "ي پيش جي مشق ڏسو.", items: [{ label: "ي پيش", audio: "", area: { top: 0, left: 0, width: 100, height: 100 } }] }
 ];
 
-
 /* سڀ سبق */
-
 let lessons = [
-    lesson1,
-    lesson2,
-    lesson3,
-    lesson4,
-    lesson5,
-    lesson6,
-    lesson7,
-    lesson8,
-    lesson9,
-    lesson10,
-    lesson11,
-    lesson12,
-    lesson13,
-    lesson14,
-    lesson15,
-    lesson16,
-    lesson17,
-    lesson18,
-    lesson19,
-    lesson20,
-    lesson21,
-    lesson22,
-    lesson23,
-    lesson24,
-    lesson25,
-    lesson26,
-    lesson27,
-    lesson28,
-    lesson29,
-    lesson30,
-    lesson31,
-    lesson32,
-    lesson33,
-    lesson34,
-    lesson35,
-    lesson36,
-    lesson37,
-    lesson38,
-    lesson39,
-    lesson40,
-    lesson41,
-    lesson42,
-    lesson43,
-    lesson44,
-    lesson45,
-    lesson46,
-    lesson47,
-    lesson48,
-    lesson49,
-    lesson50,
-    lesson51,
-    lesson52,
+    lesson1, lesson2, lesson3, lesson4, lesson5, lesson6, lesson7, lesson8, lesson9, lesson10,
+    lesson11, lesson12, lesson13, lesson14, lesson15, lesson16, lesson17, lesson18, lesson19, lesson20,
+    lesson21, lesson22, lesson23, lesson24, lesson25, lesson26, lesson27, lesson28, lesson29, lesson30,
+    lesson31, lesson32, lesson33, lesson34, lesson35, lesson36, lesson37, lesson38, lesson39, lesson40,
+    lesson41, lesson42, lesson43, lesson44, lesson45, lesson46, lesson47, lesson48, lesson49, lesson50,
+    lesson51, lesson52,
     ...extraLessons,
     ...zabarZerPeshLessons
 ];
 
 let currentIndex = 0;
 
-/* بٹن دبانے پر نیا سبق کھولنے/بند کرنے کا فنکشن */
+/* ============================================================ */
+/* اسپیڈ اور پری لوڈ فنکشنز (تیز اوپن اور سموتھ رن کے لیے) */
+/* ============================================================ */
+const preloadedImages = new Map();
 
-function toggleTrilingualLesson() {
-    const panel = document.getElementById("trilingualPanel");
-    const btn = document.getElementById("toggleTrilingualBtn");
-    const frame = document.getElementById("trilingualFrame");
+function preloadImagePath(path) {
+    const url = getFileURL(path);
+    if (!url || preloadedImages.has(url)) return;
+    const img = new Image();
+    img.decoding = "async";
+    img.src = url;
+    preloadedImages.set(url, img);
+}
 
-    const isOpen = panel.classList.toggle("open");
-
-    if (isOpen) {
-        if (!frame.src && frame.dataset.src) {
-            frame.src = frame.dataset.src;
+function preloadNearbyLessons(index) {
+    const nearbyIndices = [index + 1, index + 2, index - 1];
+    nearbyIndices.forEach(function(idx) {
+        if (idx >= 0 && idx < lessons.length && lessons[idx] && lessons[idx].image) {
+            preloadImagePath(lessons[idx].image);
         }
-        btn.textContent = "✖ سنڌي، اردو ۽ انگلش الفابيٽ سبق بند ڪريو";
-    } else {
-        btn.textContent = "📚 سنڌي، اردو ۽ انگلش الفابيٽ سبق کوليو";
+    });
+}
+
+function updateSidebarActive(index) {
+    const links = document.querySelectorAll("#lessonList .lesson-link");
+    if (links.length !== lessons.length) {
+        renderSidebar();
+        return;
     }
+    links.forEach(function(btn, idx) {
+        btn.classList.toggle("active", idx === index);
+    });
 }
 
 /* آواز جو نظام */
-
 const player = document.getElementById("voicePlayer");
 let activeButton = null;
 
 function getFileURL(path) {
     if (!path) return "";
-
-    if (
-        path.startsWith("http://") ||
-        path.startsWith("https://")
-    ) {
-        return path;
-    }
-
-    return RAW_ROOT + path
-        .split("/")
-        .map(part => encodeURIComponent(part))
-        .join("/");
+    if (path.startsWith("http://") || path.startsWith("https://")) return path;
+    return RAW_ROOT + path.split("/").map(part => encodeURIComponent(part)).join("/");
 }
 
 function stopAudio() {
@@ -2343,7 +745,6 @@ function stopAudio() {
 
 function playAudio(path, button) {
     stopAudio();
-
     if (!path) return;
 
     player.src = getFileURL(path);
@@ -2353,7 +754,6 @@ function playAudio(path, button) {
     player.play().catch(function(error) {
         console.log("Audio Error:", error);
         showStatus("آواز هلائڻ ۾ مسئلو ٿيو. آڊيو فائل چيڪ ڪريو.");
-
         if (activeButton) {
             activeButton.classList.remove("active");
             activeButton = null;
@@ -2372,77 +772,69 @@ player.addEventListener("error", function() {
     showStatus("آڊيو فائل نه ملي. ان جو نالو ۽ رستو چيڪ ڪريو.");
 });
 
-
 /* پيغام */
-
 function showStatus(message) {
     const status = document.getElementById("statusMessage");
-
-    if (status) {
-        status.textContent = message;
-    }
+    if (status) status.textContent = message;
 }
-
 
 /* سائڊ بار */
-
 function toggleSidebar() {
-    document.getElementById("sidebar")
-        .classList.toggle("open");
+    document.getElementById("sidebar").classList.toggle("open");
 }
 
-
 /* سبقن جي فهرست */
-
 function renderSidebar() {
     const list = document.getElementById("lessonList");
-    list.replaceChildren();
+    const fragment = document.createDocumentFragment();
 
     lessons.forEach(function(lesson, index) {
         const button = document.createElement("button");
-
+        button.type = "button";
         button.className = "lesson-link";
-        button.textContent = "سبق " + (index + 1) + " — " + lesson.title;
+        button.textContent = (index + 1) + " — " + lesson.title;
 
-        button.onclick = function() {
-            showLesson(index);
-            document.getElementById("sidebar")
-                .classList.remove("open");
-        };
-
-        if (index === currentIndex) {
-            button.classList.add("active");
+        if (index + 1 < lessons.length && lessons[index + 1].image) {
+            button.addEventListener("pointerenter", function() {
+                preloadImagePath(lessons[index + 1].image);
+            }, { passive: true });
         }
 
-        list.appendChild(button);
+        button.onclick = function() {
+            document.getElementById("sidebar").classList.remove("open");
+            requestAnimationFrame(function() {
+                showLesson(index);
+            });
+        };
+
+        if (index === currentIndex) button.classList.add("active");
+        fragment.appendChild(button);
     });
+
+    list.replaceChildren(fragment);
 }
 
-
 /* سبق جو صفحو */
-
 function showLesson(index) {
     if (index < 0 || index >= lessons.length) return;
 
     stopAudio();
     closeVideo();
-
     currentIndex = index;
 
     const lesson = lessons[index];
     const container = document.getElementById("lessonContainer");
-
-    container.replaceChildren();
+    const fragment = document.createDocumentFragment();
 
     const title = document.createElement("h2");
     title.className = "page-heading";
     title.textContent = lesson.title;
-    container.appendChild(title);
+    fragment.appendChild(title);
 
     const number = document.createElement("div");
     number.className = "page-number";
-    number.textContent = "سبق نمبر " + (index + 1);
-    container.appendChild(number);
+    number.textContent = "صفحو / سبق نمبر " + (index + 1);
+    fragment.appendChild(number);
 
     const imageCard = document.createElement("div");
     imageCard.className = "image-card";
@@ -2452,6 +844,9 @@ function showLesson(index) {
 
     const image = document.createElement("img");
     image.className = "lesson-image";
+    image.decoding = "async";
+    image.loading = "eager";
+    image.fetchPriority = "high";
     image.src = getFileURL(lesson.image);
     image.alt = lesson.title;
 
@@ -2461,9 +856,8 @@ function showLesson(index) {
 
     stage.appendChild(image);
 
-    lesson.items.forEach(function(item) {
+    (lesson.items || []).forEach(function(item) {
         const button = document.createElement("button");
-
         button.type = "button";
         button.className = "hotspot";
         button.title = item.label || item.text || "";
@@ -2482,29 +876,27 @@ function showLesson(index) {
     });
 
     imageCard.appendChild(stage);
-    container.appendChild(imageCard);
+    fragment.appendChild(imageCard);
 
     const instruction = document.createElement("p");
     instruction.className = "instruction";
     instruction.textContent = lesson.instruction || "";
-    container.appendChild(instruction);
+    fragment.appendChild(instruction);
 
     const status = document.createElement("div");
     status.className = "status";
     status.id = "statusMessage";
-    container.appendChild(status);
+    fragment.appendChild(status);
 
     if (lesson.video) {
         const videoArea = document.createElement("div");
         videoArea.className = "video-area";
 
         const videoButton = document.createElement("button");
+        videoButton.type = "button";
         videoButton.className = "video-button";
         videoButton.textContent = "▶ وڊيو ڏسو";
-
-        videoButton.onclick = function() {
-            openVideo(lesson.video);
-        };
+        videoButton.onclick = function() { openVideo(lesson.video); };
 
         videoArea.appendChild(videoButton);
 
@@ -2515,43 +907,35 @@ function showLesson(index) {
         video.playsInline = true;
 
         videoArea.appendChild(video);
-        container.appendChild(videoArea);
+        fragment.appendChild(videoArea);
     }
 
     const controls = document.createElement("div");
     controls.className = "page-controls";
 
     const previous = document.createElement("button");
+    previous.type = "button";
     previous.className = "page-button";
     previous.textContent = "→ پويون سبق";
     previous.disabled = index === 0;
-
-    previous.onclick = function() {
-        showLesson(currentIndex - 1);
-    };
+    previous.onclick = function() { showLesson(currentIndex - 1); };
 
     const page = document.createElement("span");
     page.className = "current-page";
     page.textContent = (index + 1) + " / " + lessons.length;
 
     const next = document.createElement("button");
+    next.type = "button";
     next.className = "page-button";
     next.textContent = "اڳيون سبق ←";
     next.disabled = index === lessons.length - 1;
-
-    next.onclick = function() {
-        showLesson(currentIndex + 1);
-    };
+    next.onclick = function() { showLesson(currentIndex + 1); };
 
     controls.appendChild(previous);
     controls.appendChild(page);
     controls.appendChild(next);
+    fragment.appendChild(controls);
 
-    container.appendChild(controls);
-
-    // ==========================================
-    // سنڌي بورڊ (Writing Board) کا بٹن
-    // ==========================================
     const boardLinkContainer = document.createElement("div");
     boardLinkContainer.style.textAlign = "center";
     boardLinkContainer.style.marginTop = "20px";
@@ -2564,23 +948,22 @@ function showLesson(index) {
             ✍️ لکڻ جي مشق جو بورڊ کوليو
         </a>
     `;
-    container.appendChild(boardLinkContainer);
+    fragment.appendChild(boardLinkContainer);
 
-    renderSidebar();
+    container.replaceChildren(fragment);
+
+    updateSidebarActive(index);
+    preloadNearbyLessons(index);
 }
 
-
 /* وڊيو */
-
 function openVideo(path) {
     stopAudio();
-
     const video = document.getElementById("lessonVideo");
     if (!video) return;
 
     video.src = getFileURL(path);
     video.style.display = "block";
-
     video.play().catch(function(error) {
         console.log("Video Error:", error);
         showStatus("وڊيو هلائڻ ۾ مسئلو ٿيو.");
@@ -2589,7 +972,6 @@ function openVideo(path) {
 
 function closeVideo() {
     const video = document.getElementById("lessonVideo");
-
     if (video) {
         video.pause();
         video.removeAttribute("src");
@@ -2598,79 +980,49 @@ function closeVideo() {
     }
 }
 
-
 /* GitHub مان وڌيڪ سبق لوڊ ڪرڻ */
-
 async function loadMoreLessons() {
     try {
         const response = await fetch(API_ROOT);
-
-        if (!response.ok) {
-            console.log("GitHub lessons folder not found.");
-            return;
-        }
+        if (!response.ok) return;
 
         const folders = await response.json();
-
-        const directories = folders.filter(function(item) {
-            return item.type === "dir";
-        });
+        const directories = folders.filter(item => item.type === "dir");
+        let addedAny = false;
 
         for (const folder of directories) {
             try {
-                const path =
-                    "media/lessons/" +
-                    folder.name +
-                    "/lesson.json";
-
+                const path = "media/lessons/" + folder.name + "/lesson.json";
                 const jsonResponse = await fetch(getFileURL(path));
-
                 if (!jsonResponse.ok) continue;
 
                 const data = await jsonResponse.json();
+                if (!data.title || !data.image || !Array.isArray(data.items)) continue;
 
-                if (
-                    !data.title ||
-                    !data.image ||
-                    !Array.isArray(data.items)
-                ) {
-                    continue;
-                }
-
-                const alreadyExists = lessons.some(function(item) {
-                    return (
-                        item.slug === folder.name ||
-                        (
-                            data.order &&
-                            Number(item.order) === Number(data.order)
-                        )
-                    );
-                });
+                const alreadyExists = lessons.some(item =>
+                    item.slug === folder.name || (data.order && Number(item.order) === Number(data.order))
+                );
 
                 if (!alreadyExists) {
                     data.slug = folder.name;
                     lessons.push(data);
+                    addedAny = true;
                 }
-
             } catch (error) {
                 console.log("سبق لوڊ نه ٿيو:", folder.name);
             }
         }
 
-        lessons.sort(function(a, b) {
-            return Number(a.order) - Number(b.order);
-        });
-
-        showLesson(currentIndex);
-
+        if (addedAny) {
+            lessons.sort((a, b) => Number(a.order) - Number(b.order));
+            showLesson(currentIndex);
+        }
     } catch (error) {
         console.log("GitHub API Error:", error);
     }
 }
 
-
 /* ويب سائيٽ شروع */
-
 showLesson(0);
 loadMoreLessons();
 
