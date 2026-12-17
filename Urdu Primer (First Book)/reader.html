@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SC86G3T2K2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-SC86G3T2K2');
+</script>
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اردو ریڈر — Urdu Primer (First Book)</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: auto;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #edf4e9;
+    color: #24452c;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button, a, .image-stage {
+    font-family: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+header {
+    background: linear-gradient(120deg, #145d35, #329653);
+    color: white;
+    text-align: center;
+    padding: 18px 10px;
+    box-shadow: 0 3px 10px #0002;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+header p {
+    margin: 7px 0 0;
+}
+
+.language-switch {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.language-btn {
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: bold;
+    background: white;
+    color: #145d35;
+    cursor: pointer;
+    box-shadow: 0 3px 8px #0002;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.language-btn:hover {
+    background: #f3c85b;
+    color: #185b37;
+}
+
+.language-btn.active {
+    background: #f3c85b;
+    color: #185b37;
+    border: 2px solid white;
+}
+
+.main-layout {
+    display: flex;
+    flex-direction: row;
+    min-height: calc(100vh - 110px);
+}
+
+.sidebar {
+    width: 265px;
+    min-width: 265px;
+    background: #185b37;
+    color: white;
+    padding: 18px 12px;
+    max-height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar h2 {
+    text-align: center;
+    font-size: 20px;
+    margin-top: 5px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ffffff55;
+}
+
+.lesson-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.lesson-link {
+    width: 100%;
+    text-align: right;
+    background: #ffffff18;
+    color: white;
+    border: 1px solid #ffffff35;
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.lesson-link.active {
+    background: #f3c85b;
+    color: #273b25;
+    font-weight: bold;
+}
+
+.sidebar-toggle {
+    display: none;
+    width: calc(100% - 20px);
+    margin: 10px;
+    padding: 12px;
+    background: #185b37;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+.content {
+    flex: 1;
+    padding: 25px 15px;
+    min-width: 0;
+}
+
+.book {
+    max-width: 850px;
+    margin: auto;
+    background: #fffdf5;
+    min-height: 650px;
+    border-radius: 12px;
+    border: 1px solid #e4d9b9;
+    box-shadow: 0 7px 22px #0002;
+    padding: 22px;
+}
+
+.page-heading {
+    text-align: center;
+    color: #216a3b;
+    font-size: 25px;
+    margin: 5px 0 8px;
+}
+
+.page-number {
+    text-align: center;
+    color: #9b7831;
+    font-size: 16px;
+    margin-bottom: 16px;
+}
+
+.image-card {
+    max-width: 650px;
+    width: 100%;
+    margin: auto;
+    border: 4px solid #d9b95f;
+    border-radius: 12px;
+    padding: 5px;
+    background: white;
+    overflow: hidden;
+}
+
+.image-stage {
+    width: 100%;
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background: #faf7ec;
+}
+
+.lesson-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    will-change: contents;
+}
+
+.instruction {
+    text-align: center;
+    font-size: 17px;
+    line-height: 1.8;
+    margin: 20px 5px;
+    color: #536b50;
+}
+
+.status {
+    text-align: center;
+    color: #b83227;
+    min-height: 24px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.page-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #e6dfc8;
+}
+
+.page-button {
+    background: #247a43;
+    color: white;
+    border: none;
+    padding: 12px 23px;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+.page-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.current-page {
+    color: #9b7831;
+    font-weight: bold;
+}
+
+footer {
+    background: #185b37;
+    color: white;
+    text-align: center;
+    padding: 20px 12px;
+}
+
+@media(max-width: 700px) {
+    .main-layout {
+        display: block;
+    }
+
+    .sidebar {
+        display: none;
+        width: 100%;
+        min-width: 0;
+        max-height: 360px;
+    }
+
+    .sidebar.open {
+        display: block;
+    }
+
+    .sidebar-toggle {
+        display: block;
+    }
+
+    .content {
+        padding: 10px;
+    }
+
+    .book {
+        padding: 12px;
+        min-height: 500px;
+    }
+
+    .page-heading {
+        font-size: 21px;
+    }
+
+    .page-button {
+        padding: 11px 15px;
+        font-size: 14px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📗 اردو ریڈر — Urdu Primer (First Book) 📗</h1>
+    <p>اچو ته گڏجي سکون ۽ اڳتي وڌون</p>
+
+    <div class="language-switch">
+        <a class="language-btn" href="../index.html">سنڌي</a>
+        <a class="language-btn" href="../english.html">English</a>
+        <a class="language-btn" href="../math.html">رياضي / Mathematics</a>
+        <a class="language-btn active" href="urdu-reader.html">📗 اردو ریڈر</a>
+        <a class="language-btn" href="../class-one.html">📘 کلاس 1</a>
+    </div>
+</header>
+
+<button class="sidebar-toggle" onclick="toggleSidebar()">
+    ☰ اسباق کی فہرست کھولیں
+</button>
+
+<div class="main-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <h2>📖 اسباق کی فہرست</h2>
+        <div class="lesson-list" id="lessonList"></div>
+    </aside>
+
+    <main class="content">
+        <div class="book">
+            <div id="lessonContainer">
+                <h2 class="page-heading">سبق لوڈ ہو رہا ہے...</h2>
+            </div>
+        </div>
+    </main>
+
+</div>
+
+<footer>
+    <div>🌸 تعلیم ہر بچے کا حق ہے 🌸</div>
+</footer>
+
+<script>
+
+const USERNAME = "sanaullamastoi548-maker";
+const REPOSITORY = "The-world-of-education";
+const BRANCH = "main";
+const FOLDER_PATH = "Urdu Primer (First Book)/Image";
+
+const RAW_ROOT =
+`https://raw.githubusercontent.com/${USERNAME}/${REPOSITORY}/${BRANCH}/`;
+
+const urduReaderLessons = [
+    { file: "01_cover_urdu_qaida_class1.jpg", title: "کور صفحہ — اردو قاعدہ" },
+    { file: "02_copyright_and_authors.jpg", title: "کاپی رائٹ اور مصنفین" },
+    { file: "03_pish_lafz_foreword.jpg", title: "پیش لفظ" },
+    { file: "04_fehrist_index.jpg", title: "فہرست" },
+    { file: "05_hidayat_asatza_part1.jpg", title: "ہدایات برائے اساتذہ (حصہ 1)" },
+    { file: "06_hidayat_asatza_part2.jpg", title: "ہدایات برائے اساتذہ (حصہ 2)" },
+    { file: "07_qabl_az_tehreer_mashq.jpg", title: "قبل از تحریر مشق" },
+    { file: "08_lesson_alif_anar_aa_aam.jpg", title: "سبق: الف انار، آ آم" },
+    { file: "09_lesson_ba_pa.jpg", title: "سبق: ب، پ" },
+    { file: "10_lesson_ta_tta_sa.jpg", title: "سبق: ت، ٹ، ث" },
+    { file: "11_jaiza_alif_to_sa.jpg", title: "جائزہ: الف تا ث" },
+    { file: "12_nazam_dua_part1.jpg", title: "نظم: دعا (حصہ 1)" },
+    { file: "13_nazam_dua_part2.jpg", title: "نظم: دعا (حصہ 2)" },
+    { file: "14_lesson_jeem_che.jpg", title: "سبق: ج، چ" },
+    { file: "15_lesson_ha_kha.jpg", title: "سبق: ح، خ" },
+    { file: "16_jaiza_jeem_to_kha.jpg", title: "جائزہ: ج تا خ" },
+    { file: "17_lesson_school.jpg", title: "سبق: اسکول" },
+    { file: "18_lesson_dal_ddal_zal.jpg", title: "سبق: د، ڈ، ذ" },
+    { file: "19_lesson_ra_rra.jpg", title: "سبق: ر، ڑ" },
+    { file: "20_lesson_za_zha.jpg", title: "سبق: ز، ژ" },
+    { file: "21_jaiza_dal_to_zha.jpg", title: "جائزہ: د تا ژ" },
+    { file: "22_lesson_waqt_daulat_hai.jpg", title: "سبق: وقت دولت ہے" },
+    { file: "23_lesson_seen_sheen.jpg", title: "سبق: س، ش" },
+    { file: "24_lesson_suad_zuad.jpg", title: "سبق: ص، ض" },
+    { file: "25_lesson_toe_zoe.jpg", title: "سبق: ط، ظ" },
+    { file: "26_jaiza_seen_to_zoe.jpg", title: "جائزہ: س تا ظ" },
+    { file: "27_nazam_chand_taray.jpg", title: "نظم: چاند تارے" },
+    { file: "28_lesson_ain_ghain.jpg", title: "سبق: ع، غ" },
+    { file: "29_lesson_fa_qaf.jpg", title: "سبق: ف، ق" },
+    { file: "30_lesson_kaf_gaf.jpg", title: "سبق: ک، گ" },
+    { file: "31_jaiza_fa_to_ghain.jpg", title: "جائزہ: ف تا غ" },
+    { file: "32_lesson_main_sab_kuch_kar_sakta_hoon_part1.jpg", title: "سبق: میں سب کچھ کر سکتا ہوں (حصہ 1)" },
+    { file: "33_lesson_main_sab_kuch_kar_sakta_hoon_part2.jpg", title: "سبق: میں سب کچھ کر سکتا ہوں (حصہ 2)" },
+    { file: "34_lesson_lam_meem.jpg", title: "سبق: ل، م" },
+    { file: "35_lesson_noon_wao.jpg", title: "سبق: ن، و" },
+    { file: "36_lesson_ha_hamza.jpg", title: "سبق: ہ، ء" },
+    { file: "37_lesson_choti_ye_bari_ye.jpg", title: "سبق: چھوٹی ی، بڑی ے" },
+    { file: "38_jaiza_lam_to_bari_ye.jpg", title: "جائزہ: ل تا بڑی ے" },
+    { file: "39_haroof_e_tahaji_mufrad_chart.jpg", title: "حروفِ تہجی مفرد چارٹ" },
+    { file: "40_lesson_baat_se_baat.jpg", title: "سبق: بات سے بات" },
+    { file: "41_lesson_bha_pha.jpg", title: "سبق: بھ، پھ" },
+    { file: "42_lesson_tha_ttha.jpg", title: "سبق: تھ، ٹھ" },
+    { file: "43_lesson_jha_chha.jpg", title: "سبق: جھ، چھ" },
+    { file: "44_lesson_dha_ddha.jpg", title: "سبق: دھ، ڈھ" },
+    { file: "45_lesson_rha_rrha.jpg", title: "سبق: رح، ڑھ" },
+    { file: "46_lesson_kha_gha.jpg", title: "سبق: کھ، گھ" },
+    { file: "47_lesson_lha_mha.jpg", title: "سبق: لح، مح" },
+    { file: "48_lesson_nha_wha.jpg", title: "سبق: نح، وح" },
+    { file: "49_haroof_e_tahaji_murakkab_chart.jpg", title: "حروفِ تہجی مرکب چارٹ" },
+    { file: "50_zabar_zer_pesh_taaruf.jpg", title: "زبر، زیر، پیش کا تعارف" },
+    { file: "51_ek_rukni_do_rukni_mufrad_alfaz.jpg", title: "ایک رکنی، دو رکنی مفرد الفاظ" },
+    { file: "52_haroof_ki_mukhtalif_shakalain_part1.jpg", title: "حروف کی مختلف شکلیں (حصہ 1)" },
+    { file: "53_haroof_ki_mukhtalif_shakalain_part2.jpg", title: "حروف کی مختلف شکلیں (حصہ 2)" },
+    { file: "54_ek_rukni_murakkab_lafz_part1.jpg", title: "ایک رکنی مرکب لفظ (حصہ 1)" },
+    { file: "55_ek_rukni_murakkab_lafz_part2.jpg", title: "ایک رکنی مرکب لفظ (حصہ 2)" },
+    { file: "56_do_rukni_murakkab_lafz_part1.jpg", title: "دو رکنی مرکب لفظ (حصہ 1)" },
+    { file: "57_do_rukni_murakkab_lafz_part2.jpg", title: "دو رکنی مرکب لفظ (حصہ 2)" },
+    { file: "58_seh_rukni_murakkab_lafz_part1.jpg", title: "سہ رکنی مرکب لفظ (حصہ 1)" },
+    { file: "59_seh_rukni_murakkab_lafz_part2.jpg", title: "سہ رکنی مرکب لفظ (حصہ 2)" },
+    { file: "60_noon_ghunna_aur_tashdeed.jpg", title: "نون غنہ اور تشدید" },
+    { file: "61_wao_madoola.jpg", title: "واؤ معدولہ" },
+    { file: "62_jazam.jpg", title: "جزم" },
+    { file: "63_tanween.jpg", title: "تنوین" },
+    { file: "64_nazam_dua_akhir.jpg", title: "نظم: دعا (اختتامی)" }
+];
+
+let currentIndex = 0;
+const preloadedImages = new Map();
+
+function getLessonImageURL(fileName) {
+    const fullPath = `${FOLDER_PATH}/${fileName}`;
+    return RAW_ROOT + fullPath.split("/").map(part => encodeURIComponent(part)).join("/");
+}
+
+function preloadImageFile(fileName) {
+    if (!fileName) return;
+    const url = getLessonImageURL(fileName);
+    if (preloadedImages.has(url)) return;
+    const img = new Image();
+    img.decoding = "async";
+    img.src = url;
+    preloadedImages.set(url, img);
+}
+
+function preloadNearbyLessons(index) {
+    const nearby = [index + 1, index + 2, index - 1];
+    nearby.forEach(function(idx) {
+        if (idx >= 0 && idx < urduReaderLessons.length) {
+            preloadImageFile(urduReaderLessons[idx].file);
+        }
+    });
+}
+
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("open");
+}
+
+function updateSidebarActive(index) {
+    const links = document.querySelectorAll("#lessonList .lesson-link");
+    if (links.length !== urduReaderLessons.length) {
+        renderSidebar();
+        return;
+    }
+    links.forEach(function(btn, idx) {
+        btn.classList.toggle("active", idx === index);
+    });
+}
+
+function renderSidebar() {
+    const list = document.getElementById("lessonList");
+    const fragment = document.createDocumentFragment();
+
+    urduReaderLessons.forEach(function(lesson, index) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "lesson-link";
+        button.textContent = `${index + 1} — ${lesson.title}`;
+
+        if (index + 1 < urduReaderLessons.length) {
+            button.addEventListener("pointerenter", function() {
+                preloadImageFile(urduReaderLessons[index + 1].file);
+            }, { passive: true });
+        }
+
+        button.onclick = function() {
+            document.getElementById("sidebar").classList.remove("open");
+            requestAnimationFrame(function() {
+                showLesson(index);
+            });
+        };
+
+        if (index === currentIndex) button.classList.add("active");
+        fragment.appendChild(button);
+    });
+
+    list.replaceChildren(fragment);
+}
+
+function showStatus(msg) {
+    const el = document.getElementById("statusMessage");
+    if (el) el.textContent = msg;
+}
+
+function showLesson(index) {
+    if (index < 0 || index >= urduReaderLessons.length) return;
+    currentIndex = index;
+
+    const lesson = urduReaderLessons[index];
+    const container = document.getElementById("lessonContainer");
+    const fragment = document.createDocumentFragment();
+
+    const title = document.createElement("h2");
+    title.className = "page-heading";
+    title.textContent = lesson.title;
+    fragment.appendChild(title);
+
+    const pageNum = document.createElement("div");
+    pageNum.className = "page-number";
+    pageNum.textContent = `صفحہ / سبق نمبر ${index + 1} از ${urduReaderLessons.length}`;
+    fragment.appendChild(pageNum);
+
+    const imageCard = document.createElement("div");
+    imageCard.className = "image-card";
+
+    const stage = document.createElement("div");
+    stage.className = "image-stage";
+
+    const image = document.createElement("img");
+    image.className = "lesson-image";
+    image.decoding = "async";
+    image.loading = "eager";
+    image.fetchPriority = "high";
+    image.src = getLessonImageURL(lesson.file);
+    image.alt = lesson.title;
+
+    image.onerror = function() {
+        showStatus(`تصویر لوڈ نہیں ہو سکی: ${FOLDER_PATH}/${lesson.file}`);
+    };
+
+    stage.appendChild(image);
+    imageCard.appendChild(stage);
+    fragment.appendChild(imageCard);
+
+    const instruction = document.createElement("p");
+    instruction.className = "instruction";
+    instruction.textContent = "اگلے یا پچھلے سبق پر جانے کے لیے نیچے بٹن دبائیں یا فہرست سے سبق منتخب کریں۔";
+    fragment.appendChild(instruction);
+
+    const status = document.createElement("div");
+    status.className = "status";
+    status.id = "statusMessage";
+    fragment.appendChild(status);
+
+    const controls = document.createElement("div");
+    controls.className = "page-controls";
+
+    const previous = document.createElement("button");
+    previous.type = "button";
+    previous.className = "page-button";
+    previous.textContent = "→ پچھلا سبق";
+    previous.disabled = index === 0;
+    previous.onclick = function() { showLesson(currentIndex - 1); };
+
+    const counter = document.createElement("span");
+    counter.className = "current-page";
+    counter.textContent = `${index + 1} / ${urduReaderLessons.length}`;
+
+    const next = document.createElement("button");
+    next.type = "button";
+    next.className = "page-button";
+    next.textContent = "اگلا سبق ←";
+    next.disabled = index === urduReaderLessons.length - 1;
+    next.onclick = function() { showLesson(currentIndex + 1); };
+
+    controls.appendChild(previous);
+    controls.appendChild(counter);
+    controls.appendChild(next);
+    fragment.appendChild(controls);
+
+    container.replaceChildren(fragment);
+
+    updateSidebarActive(index);
+    preloadNearbyLessons(index);
+}
+
+renderSidebar();
+showLesson(0);
+
+</script>
+
+</body>
+</html>
