@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="sd" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تعليم جي دنيا — زبر، زير، پيش</title>
+<style>
+body{font-family:sans-serif;background:#fff8e1;margin:0;padding:16px;text-align:center}
+h1{color:#1565c0}
+.tabs button{font-size:22px;padding:10px 28px;margin:6px;border:0;border-radius:30px;background:#e0e0e0;cursor:pointer}
+.tabs button.active{background:#ff9800;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;max-width:1000px;margin:20px auto}
+.card{background:#fff;border:3px solid #90caf9;border-radius:18px;padding:8px;cursor:pointer}
+.card:active{transform:scale(.96)}
+.card img{width:100%;border-radius:12px}
+.card .ch{font-size:34px;font-weight:bold;color:#1565c0}
+</style></head><body>
+<h1>تعليم جي دنيا</h1><h2>زبر، زير، پيش — تصوير تي دٻايو، آواز ٻڌو 🔊</h2>
+<div class="tabs">
+<button id="b-zabar" class="active" onclick="show('zabar')">زبر</button>
+<button id="b-zer" onclick="show('zer')">زير</button>
+<button id="b-pesh" onclick="show('pesh')">پيش</button>
+</div>
+<div class="grid" id="grid"></div>
+<script>
+const DATA=[{"ch": "ا", "zabar": "alif_zabar_a", "zer": "alif_zer_e", "pesh": "alif_pesh_o"}, {"ch": "ب", "zabar": "be_zabar_ba", "zer": "be_zer_be", "pesh": "be_pesh_bo"}, {"ch": "ٻ", "zabar": "bbe_zabar_bba", "zer": "bbe_zer_bbe", "pesh": "bbe_pesh_bbo"}, {"ch": "ڀ", "zabar": "bhe_zabar_bha", "zer": "bhe_zer_bhe", "pesh": "bhe_pesh_bho"}, {"ch": "ت", "zabar": "te_zabar_ta", "zer": "te_zer_te", "pesh": "te_pesh_to"}, {"ch": "ٿ", "zabar": "the_zabar_tha", "zer": "the_zer_the", "pesh": "the_pesh_tho"}, {"ch": "ٽ", "zabar": "tte_zabar_tta", "zer": "tte_zer_tte", "pesh": "tte_pesh_tto"}, {"ch": "ٺ", "zabar": "tthe_zabar_ttha", "zer": "tthe_zer_tthe", "pesh": "tthe_pesh_ttho"}, {"ch": "ث", "zabar": "se_zabar_sa", "zer": "se_zer_se", "pesh": "se_pesh_so"}, {"ch": "پ", "zabar": "pe_zabar_pa", "zer": "pe_zer_pe", "pesh": "pe_pesh_po"}, {"ch": "ج", "zabar": "je_zabar_ja", "zer": "je_zer_je", "pesh": "je_pesh_jo"}, {"ch": "ڄ", "zabar": "jje_zabar_jja", "zer": "jje_zer_jje", "pesh": "jje_pesh_jjo"}, {"ch": "جھ", "zabar": "jhe_zabar_jha", "zer": "jhe_zer_jhe", "pesh": "jhe_pesh_jho"}, {"ch": "ڃ", "zabar": "nye_zabar_nya", "zer": "nye_zer_nye", "pesh": "nye_pesh_nyo"}, {"ch": "چ", "zabar": "che_zabar_cha", "zer": "che_zer_che", "pesh": "che_pesh_cho"}, {"ch": "ڇ", "zabar": "chhe_zabar_chha", "zer": "chhe_zer_chhe", "pesh": "chhe_pesh_chho"}, {"ch": "ح", "zabar": "ha_zabar_ha", "zer": "he_zer_he", "pesh": "he_pesh_ho"}, {"ch": "خ", "zabar": "khe_zabar_kha", "zer": "khe_zer_khe", "pesh": "khe_pesh_kho"}, {"ch": "د", "zabar": "dal_zabar_da", "zer": "dal_zer_de", "pesh": "dal_pesh_do"}, {"ch": "ڌ", "zabar": "dhal_zabar_ddha", "zer": "dhal_zer_dhe", "pesh": "dhal_pesh_dho"}, {"ch": "ڏ", "zabar": "dddal_zabar_ddda", "zer": "dddal_zer_ddde", "pesh": "dddal_pesh_dddo"}, {"ch": "ڊ", "zabar": "ddal_zabar_dda", "zer": "ddal_zer_dde", "pesh": "ddal_pesh_ddo"}, {"ch": "ڍ", "zabar": "dhe_zabar_dha", "zer": "implosive_dhal_zer_ddhe", "pesh": "implosive_dhal_pesh_ddho"}, {"ch": "ذ", "zabar": "zal_zabar_za", "zer": "zal_zer_ze", "pesh": "zal_pesh_zo"}, {"ch": "ر", "zabar": "re_zabar_ra", "zer": "re_zer_re", "pesh": "re_pesh_ro"}, {"ch": "ڙ", "zabar": "rra_zabar_rra", "zer": "rra_zer_rre", "pesh": "rra_pesh_rro"}, {"ch": "ز", "zabar": "ze_zabar_za", "zer": "ze_zer_ze", "pesh": "ze_pesh_zo"}, {"ch": "س", "zabar": "seen_zabar_sa", "zer": "seen_zer_se", "pesh": "seen_pesh_so"}, {"ch": "ش", "zabar": "sheen_zabar_sha", "zer": "sheen_zer_she", "pesh": "sheen_pesh_sho"}, {"ch": "ص", "zabar": "suad_zabar_sa", "zer": "suad_zer_se", "pesh": "suad_pesh_so"}, {"ch": "ض", "zabar": "zuad_zabar_za", "zer": "zuad_zer_ze", "pesh": "zuad_pesh_zo"}, {"ch": "ط", "zabar": "toe_zabar_ta", "zer": "toe_zer_te", "pesh": "toe_pesh_to"}, {"ch": "ظ", "zabar": "zoe_zabar_za", "zer": "zoe_zer_ze", "pesh": "zoe_pesh_zo"}, {"ch": "ع", "zabar": "ain_zabar_a", "zer": "ain_zer_e", "pesh": "ain_pesh_o"}, {"ch": "غ", "zabar": "ghain_zabar_gha", "zer": "ghain_zer_ghe", "pesh": "ghain_pesh_gho"}, {"ch": "ف", "zabar": "fe_zabar_fa", "zer": "fe_zer_fe", "pesh": "fe_pesh_fo"}, {"ch": "ڦ", "zabar": "phe_zabar_pha", "zer": "phe_zer_phe", "pesh": "phe_pesh_pho"}, {"ch": "ق", "zabar": "qaf_zabar_qa", "zer": "qaf_zer_qe", "pesh": "qaf_pesh_qo"}, {"ch": "ڪ", "zabar": "kaf_zabar_ka", "zer": "kaf_zer_ke", "pesh": "kaf_pesh_ko"}, {"ch": "ک", "zabar": "ke_zabar_ka", "zer": "sindhi_ke_zer_ke", "pesh": "sindhi_ke_pesh_ko"}, {"ch": "گ", "zabar": "gaf_zabar_ga", "zer": "gaf_zer_ge", "pesh": "gaf_pesh_go"}, {"ch": "ڳ", "zabar": "gga_zabar_gga", "zer": "gga_zer_gge", "pesh": "gga_pesh_ggo"}, {"ch": "گھ", "zabar": "ghe_zabar_gha", "zer": "ghe_zer_ghe", "pesh": "ghe_pesh_gho"}, {"ch": "ڱ", "zabar": "nga_zabar_nga", "zer": "nga_zer_nge", "pesh": "nga_pesh_ngo"}, {"ch": "ل", "zabar": "lam_zabar_la", "zer": "lam_zer_le", "pesh": "lam_pesh_lo"}, {"ch": "م", "zabar": "meem_zabar_ma", "zer": "meem_zer_me", "pesh": "meem_pesh_mo"}, {"ch": "ن", "zabar": "noon_zabar_na", "zer": "noon_zer_ne", "pesh": "noon_pesh_no"}, {"ch": "ڻ", "zabar": "nno_zabar_nna", "zer": "nno_zer_nne", "pesh": "nno_pesh_nno"}, {"ch": "و", "zabar": "wao_zabar_wa", "zer": "wao_zer_we", "pesh": "wao_pesh_wo"}, {"ch": "ھ", "zabar": "he_zabar_ha", "zer": "dochashmi_he_zer_he", "pesh": "dochashmi_he_pesh_ho"}, {"ch": "ء", "zabar": "hamza_zabar_a", "zer": "hamza_zer_e", "pesh": "hamza_pesh_o"}, {"ch": "ي", "zabar": "ye_zabar_ya", "zer": "ye_zer_ye", "pesh": "ye_pesh_yo"}];
+const FOLDERS={zabar:"folder image",zer:"Folder image zeer",pesh:"Folder image pesh"};
+let audio=new Audio();
+function play(src){audio.pause();audio.src=src;audio.play();}
+function show(type){
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+ document.getElementById("b-"+type).classList.add("active");
+ const g=document.getElementById("grid");g.innerHTML="";
+ DATA.forEach(r=>{
+  const base=r[type];
+  const d=document.createElement("div");d.className="card";
+  const img=document.createElement("img");
+  img.src=encodeURI(FOLDERS[type]+"/"+base+".jpg");
+  img.alt=r.ch; img.loading="lazy";
+  img.onerror=function(){this.onerror=null;this.src=encodeURI(FOLDERS[type]+"/"+base+" .jpg");};
+  const c=document.createElement("div");c.className="ch";c.textContent=r.ch;
+  d.appendChild(img);d.appendChild(c);
+  d.onclick=()=>play(encodeURI("folder mp3/"+base+".mp3"));
+  g.appendChild(d);
+ });
+}
+show("zabar");
+</script></body></html>
