@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class One English Book — Taleem Ji Dunya</title>
+<style>body{font-family:sans-serif;background:#fff8e1;margin:0;padding:16px;text-align:center}h1{color:#1565c0}.page{max-width:560px;margin:24px auto;background:#fff;border-radius:20px;padding:14px;box-shadow:0 2px 10px #0002}.page img{width:100%;border-radius:14px}.words{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px;background:#fff8e1;border:3px solid #ff9800;border-radius:24px;padding:16px}.word{width:110px}.circle{width:96px;height:96px;border-radius:50%;background:#e3f2fd;border:3px solid #1565c0;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:auto;cursor:pointer}.circle .em{font-size:38px}.circle .en{font-weight:bold;color:#1565c0}.sd,.ur{font-size:20px}button{background:#ff9800;color:#fff;border:0;border-radius:30px;padding:12px 26px;font-size:18px;margin-top:12px;cursor:pointer}</style></head><body>
+<h1>Class One — English Book</h1><p>تعليم جي دنيا</p><div id="book"></div>
+<script>
+const PAGES=[
+{img:"Class One1/English/English book/page-02.jpg",title:"Introducing Myself",say:"Assalam-o-Alaikum students. Walekum-o-Salaam teacher. Thank you all students. Please sit down. Thank you teacher.",words:[["👩‍🏫","teacher","استاد","استاد"],["🧒","student","شاگرد","طالب علم"]]},
+{img:"Class One1/English/English book/page-03.jpg",title:"Introducing Myself",say:"My name is Asma. I am your teacher. My name is Kabir. I am your student teacher. My name is Sara. My name is Ali.",words:[["🙂","name","نالو","نام"],["👩‍🏫","teacher","استاد","استاد"]]},
+{img:"Class One1/English/English book/page-04.jpg",title:"Alphabet Train",say:"A B C D E F G H I J K L M N O P Q R S T U V W X Y Z",words:[["🔤","alphabet","اکر","حروف"]]},
+{img:"Class One1/English/English book/page-05.jpg",title:"Aa Bb Cc Dd",say:"A apple, arm, ant. B ball, balloon, book. C cat, candle, car. D dog, doll, duck.",words:[["🍎","apple","صوف","سیب"],["⚽","ball","بال","گیند"],["🐱","cat","ٻلي","بلی"],["🦆","duck","بدڪ","بطخ"]]},
+{img:"Class One1/English/English book/page-08.jpg",title:"Ee Ff Gg Hh",say:"E egg, eye, ear. F fish, fan, flower. G goat, glass, gate. H hen, house, horse.",words:[["🥚","egg","آنو","انڈا"],["🐟","fish","مڇي","مچھلی"],["🐐","goat","ٻڪري","بکری"],["🐴","horse","گھوڙو","گھوڑا"]]},
+{img:"Class One1/English/English book/page-11.jpg",title:"Ii Jj Kk Ll",say:"I insect, iron, inkpot. J jug, jacket, jeep. K kettle, kite, key. L lamp, lion, leaf.",words:[["🐜","insect","ڪيڙو","کیڑا"],["🫖","jug","جڳ","جگ"],["🔑","key","چاٻي","چابی"],["🦁","lion","شينهن","شیر"]]},
+{img:"Class One1/English/English book/page-14.jpg",title:"Mm Nn Oo Pp",say:"M mango, monkey, mug. N nose, nest, net. O ox, orange, onion. P pencil, parrot, pilot.",words:[["🥭","mango","انب","آم"],["🐵","monkey","ڀولڙو","بندر"],["🍊","orange","نارنگي","مالٹا"],["🦜","parrot","طوطو","طوطا"]]},
+{img:"Class One1/English/English book/page-17.jpg",title:"Qq Rr Ss Tt Uu",say:"Q queen, quilt, queue. R ring, rabbit, robot. S star, soap, sun. T tree, tap, table. U umbrella, umpire, urn.",words:[["👸","queen","راڻي","ملکہ"],["🐰","rabbit","سيهڙ","خرگوش"],["⭐","star","تارو","ستارہ"],["☀️","sun","سج","سورج"]]}
+];
+function speak(t){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.speak(u)}
+PAGES.forEach(p=>{let d=document.createElement("div");d.className="page";
+d.innerHTML=`<h2>${p.title}</h2><img src="${encodeURI(p.img)}"><div class="words">${p.words.map(w=>`<div class="word"><div class="circle" onclick="speak('${w[1]}')"><div class="em">${w[0]}</div><div class="en">${w[1]}</div></div><div class="sd">${w[2]}</div><div class="ur">${w[3]}</div></div>`).join("")}</div><button onclick="speak(\`${p.say}\`)">🔊 Listen — ٻڌو — سنیں</button>`;
+document.getElementById("book").appendChild(d)});
+</script></body></html>
