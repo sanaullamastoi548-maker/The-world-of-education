@@ -173,10 +173,22 @@ const PAGES=[
 {"img": "Class One1/English/English book/page-111.jpg", "title": "Page 111 — 6.7 Colouring — Map and Flag of Pakistan", "say": "Colour the map and flag of Pakistan. Colour the flag in white and green. Pakistan Zindabad.", "words": [["🇵🇰", "Pakistan", "پاڪستان", "پاکستان"], ["🇵🇰", "flag", "جهنڊو", "جھنڈا"], ["🗺️", "map", "نقشو", "نقشہ"], ["🟢", "green", "سائو", "سبز"], ["⚪", "white", "اڇو", "سفید"], ["🎨", "colour", "رنگ", "رنگ"]]}
 ];
 function speak(t){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.speak(u)}
+let currentAudio=null,currentBtn=null;
+function resetBtn(){if(currentBtn)currentBtn.textContent="🔊 Listen — ٻڌو — سنیں"}
+function playLesson(btn,src){
+ if(currentAudio&&currentBtn===btn&&!currentAudio.paused){currentAudio.pause();resetBtn();return}
+ if(currentAudio){currentAudio.pause();resetBtn()}
+ speechSynthesis.cancel();
+ currentAudio=new Audio(src);currentBtn=btn;
+ btn.textContent="⏸ Pause — روڪيو — روکیں";
+ currentAudio.onended=function(){resetBtn();currentAudio=null;currentBtn=null};
+ currentAudio.onerror=function(){resetBtn()};
+ currentAudio.play();
+}
 let bookRendered=false;
 function renderBook(){if(bookRendered)return;bookRendered=true;
 PAGES.forEach(p=>{let d=document.createElement("div");d.className="page";
-d.innerHTML=`<h2>${p.title}</h2><img src="${encodeURI(p.img)}"><div class="words">${p.words.map(w=>`<div class="word"><div class="circle" onclick="speak('${w[1]}')"><div class="em">${w[0]}</div><div class="en">${w[1]}</div></div><div class="sd">${w[2]}</div><div class="ur">${w[3]}</div></div>`).join("")}</div><button onclick="speak(\`${p.say}\`)">🔊 Listen — ٻڌو — سنیں</button>`;
+d.innerHTML=`<h2>${p.title}</h2><img src="${encodeURI(p.img)}"><div class="words">${p.words.map(w=>`<div class="word"><div class="circle" onclick="speak('${w[1]}')"><div class="em">${w[0]}</div><div class="en">${w[1]}</div></div><div class="sd">${w[2]}</div><div class="ur">${w[3]}</div></div>`).join("")}</div><button onclick="playLesson(this,'${encodeURI(p.img.replace('/page-','/audio/page-').replace('.jpg','.mp3'))}')">🔊 Listen — ٻڌو — سنیں</button>`;
 document.getElementById("book").appendChild(d)});}
 const COMING={
 en:"Coming soon, InshaAllah! Pages will be added here soon.",
