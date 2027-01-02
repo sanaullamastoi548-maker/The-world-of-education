@@ -11,7 +11,51 @@
 .hidden{display:none!important}.panel{max-width:560px;margin:24px auto;background:#fff;border:3px dashed #ff9800;border-radius:24px;padding:28px 18px;box-shadow:0 2px 10px #0002}
 .panel .big{font-size:30px;font-weight:bold;color:#e65100}.panel p{font-size:21px;line-height:1.8}
 [dir=rtl] .card,[dir=rtl] .panel{direction:rtl}
+#rkl{max-width:640px;margin:28px auto;background:linear-gradient(180deg,#fff3e0,#e3f2fd);border:4px solid #ff9800;border-radius:28px;padding:20px 14px;box-shadow:0 4px 14px #0003}
+.rkl-head{font-size:30px;font-weight:bold;color:#e65100;line-height:1.5}
+.rkl-tag{font-size:17px;color:#1565c0;margin:6px 0 14px;line-height:1.7}
+.rkl-box{background:#fff;border-radius:22px;padding:16px 14px;margin:14px auto;box-shadow:0 2px 8px #0002;max-width:560px}
+.rkl-title{font-size:24px;font-weight:bold;color:#6a1b9a;margin-bottom:10px}
+.rkl-p{font-size:18px;line-height:1.8;margin:6px 0}
+#rkl label{display:block;text-align:right;font-size:18px;margin:10px 0}
+#rkl input,#rkl select{display:block;width:100%;box-sizing:border-box;font-size:19px;padding:11px;margin-top:5px;border:2px solid #ff9800;border-radius:14px;font-family:inherit;background:#fffdf7}
+.rkl-btn{background:#2e7d32;font-size:19px;padding:12px 22px;margin:6px 4px}
+.rkl-en{background:#1565c0}.rkl-ur{background:#6a1b9a}.rkl-grey{background:#455a64}
+.rkl-msg{font-size:18px;color:#2e7d32;margin-top:8px;line-height:1.8}
+.rkl-q{font-size:64px;line-height:1.2}
+.rkl-qword{font-size:34px;font-weight:bold;color:#1565c0;margin-bottom:10px}
+.rkl-opt{display:block;width:92%;margin:8px auto;background:#fff8e1;color:#333;border:3px solid #ff9800;font-size:23px;padding:12px}
+.rkl-opt.right{background:#c8e6c9;border-color:#2e7d32}
+.rkl-opt.wrong{background:#ffcdd2;border-color:#c62828}
+.rkl-stars{font-size:30px;letter-spacing:3px}
+#rkl-trace-letter{font-size:44px;font-weight:bold;color:#e65100}
+#rkl-canvas{background:#fffdf7;border:3px dashed #ff9800;border-radius:18px;touch-action:none;max-width:100%}
+.rkl-rev{background:#fff8e1;border:2px solid #ff9800;border-radius:16px;padding:10px;margin:8px 0;font-size:19px;line-height:1.8}
+/* Beautiful kid-friendly background */
+html{min-height:100%}
+body{background:linear-gradient(180deg,#b3e5fc 0%,#e1f5fe 28%,#fff8e1 62%,#ffe0f0 100%);background-attachment:fixed;position:relative;overflow-x:hidden}
+#bg-particles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#bg-particles span{position:absolute;bottom:-40px;opacity:.55;animation:rklFloat linear infinite;will-change:transform}
+@keyframes rklFloat{0%{transform:translateY(0) rotate(0deg)}100%{transform:translateY(-110vh) rotate(300deg)}}
+@media (prefers-reduced-motion:reduce){#bg-particles span{animation:none}}
+body>*{position:relative;z-index:1}
+h1{font-size:44px;margin:14px 0 2px;background:linear-gradient(90deg,#1565c0,#6a1b9a,#e65100);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;letter-spacing:.5px}
+h2{color:#1565c0;font-size:30px}
+body>p{font-size:21px;color:#6a1b9a;font-weight:bold;margin:4px 0 10px}
+.card{transition:transform .18s ease,box-shadow .18s ease;border:3px solid #ffffffaa}
+.card:hover,.card:active{transform:translateY(-4px) scale(1.02);box-shadow:0 10px 22px #0004}
+.c-en{background:linear-gradient(145deg,#42a5f5,#1565c0)}
+.c-sd{background:linear-gradient(145deg,#66bb6a,#2e7d32)}
+.c-ur{background:linear-gradient(145deg,#ab47bc,#6a1b9a)}
+.sub{background:linear-gradient(180deg,#ffffff,#fff8e1)}
+.page{border:3px solid #ffe0b2;box-shadow:0 8px 24px #0002}
+.circle{transition:transform .15s ease}.circle:hover,.circle:active{transform:scale(1.07)}
+button{box-shadow:0 4px 10px #0003;transition:transform .15s ease}button:active{transform:scale(.97)}
+#rkl{background:linear-gradient(180deg,#ffffffee,#fff3e0ee 45%,#e3f2fdee);backdrop-filter:blur(2px)}
+.rkl-box{border:2px solid #ffe0b2}
+.nav{max-width:680px}
 </style></head><body>
+<div id="bg-particles" aria-hidden="true"></div>
 <h1>Class One</h1><p>تعليم جي دنيا — Taleem Ji Dunya</p>
 <div id="home" class="nav">
 <p style="font-size:20px">Choose your section — پنهنجو حصو چونڊيو — اپنا حصہ چنیں</p>
@@ -19,7 +63,45 @@
 <button class="card c-en" onclick="showSection('english')"><span class="icon">📘</span><span class="big">English</span><span class="small">English Book • General Knowledge • Mathematics</span></button>
 <button class="card c-sd" onclick="showSection('sindhi')"><span class="icon">📗</span><span class="big" dir="rtl">سنڌي</span><span class="small" dir="rtl">سنڌي پھريون ڪتاب • جنرل نالج • رياضي</span></button>
 <button class="card c-ur" onclick="showSection('urdu')"><span class="icon">📙</span><span class="big" dir="rtl">اردو</span><span class="small" dir="rtl">اردو پہلی کتاب • جنرل نالج • ریاضی</span></button>
-</div></div>
+</div>
+<div id="rkl" dir="rtl">
+<div class="rkl-head">🎒 Roz Kids Learning — روز کڈز لرننگ</div>
+<div class="rkl-tag">Urdu English Online Class for Kids — Class 1 Free<br>اردو انگلش آن لائن کلاس — کلاس ون مفت</div>
+<div id="rkl-welcome" class="rkl-box hidden"></div>
+<div id="rkl-admission" class="rkl-box">
+<div class="rkl-title">📝 داخلہ — Admission</div>
+<label>بچے کا نام — Child name<input id="rkl-name" type="text" placeholder="نام لکھیں"></label>
+<label>والدین کا موبائل — Parent mobile<input id="rkl-mobile" type="tel" inputmode="tel" placeholder="03xxxxxxxxx"></label>
+<label>کلاس — Class<select id="rkl-class"><option>Class One</option></select></label>
+<label>منصوبہ — Plan<select id="rkl-plan"><option>مفت</option></select></label>
+<button class="rkl-btn" onclick="rklAdmit()">داخلہ کریں ✅</button>
+<div id="rkl-admit-msg" class="rkl-msg"></div>
+</div>
+<div class="rkl-box">
+<div class="rkl-title">❓ سوال — Quiz</div>
+<p class="rkl-p">مضمون چنیں، پھر 5 سوالوں کے جواب دیں اور ستارے جیتیں ⭐</p>
+<button class="rkl-btn rkl-en" onclick="rklStartQuiz('english')">English Quiz 📘</button>
+<button class="rkl-btn rkl-ur" onclick="rklStartQuiz('urdu')">اردو سوال 📙</button>
+<div id="rkl-quiz"></div>
+</div>
+<div class="rkl-box">
+<div class="rkl-title">✍️ لکھنا — Writing</div>
+<p class="rkl-p">انگلی سے حرف کے اوپر لکھیں</p>
+<div id="rkl-trace-letter">A</div>
+<canvas id="rkl-canvas" width="320" height="240"></canvas>
+<div>
+<button class="rkl-btn rkl-grey" onclick="rklClearCanvas()">صاف کریں 🧽</button>
+<button class="rkl-btn" onclick="rklTraceDone()">مکمل ✅</button>
+<button class="rkl-btn rkl-en" onclick="rklNextLetter()">اگلا حرف ➡️</button>
+</div>
+<div id="rkl-write-msg" class="rkl-msg"></div>
+</div>
+<div class="rkl-box">
+<div class="rkl-title">🔁 دہرائی — Revision</div>
+<div id="rkl-revision"><p class="rkl-p">ابھی کوئی دہرائی نہیں۔ سوال کھیلیں، دہرائی یہاں آ جائے گی۔</p></div>
+</div>
+</div>
+</div>
 
 <div id="section-english" class="nav hidden">
 <button class="back" onclick="showHome()">⬅ Back — واپس</button>
@@ -909,4 +991,118 @@ document.getElementById("coming-msg").textContent=COMING[lang];
 document.getElementById("coming-panel").dir=(lang==="en")?"ltr":"rtl";
 document.getElementById("coming-back").onclick=function(){showSection(section)};
 document.getElementById("coming").classList.remove("hidden")}
+/* Roz Kids Learning — school system */
+const RKL_URL="https://script.google.com/macros/s/AKfycbyQcilgYQJWpMSgkrPJTamnPA0WLANpWQf3RYFupugVuP9L76uuIeSfl_rUI1nlHxDT/exec";
+function rklPost(data){try{fetch(RKL_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(data)}).catch(function(){});}catch(e){}}
+function rklStudent(){try{return JSON.parse(localStorage.getItem("rkl_student")||"null");}catch(e){return null;}}
+function rklToday(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+function rklDatePlus(days){var d=new Date();d.setDate(d.getDate()+days);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function rklStars(){return parseInt(localStorage.getItem("rkl_stars")||"0",10)||0;}
+function rklAddStars(n){localStorage.setItem("rkl_stars",String(rklStars()+n));rklWelcome();}
+function rklWelcome(){var s=rklStudent(),w=document.getElementById("rkl-welcome");if(!w)return;
+if(s){w.classList.remove("hidden");w.innerHTML="<div class='rkl-title'>🌟 خوش آمدید "+s.name+"!</div><p class='rkl-p'>کلاس: "+s.className+" — منصوبہ: "+s.plan+"</p><div class='rkl-stars'>"+"⭐".repeat(Math.min(rklStars(),10))+"</div><p class='rkl-p'>آپ کے ستارے: "+rklStars()+"</p>";
+document.getElementById("rkl-admission").classList.add("hidden");}}
+function rklAdmit(){var name=document.getElementById("rkl-name").value.trim();
+var mobile=document.getElementById("rkl-mobile").value.trim();
+var className=document.getElementById("rkl-class").value;
+var plan=document.getElementById("rkl-plan").value;
+var msg=document.getElementById("rkl-admit-msg");
+if(!name||mobile.length<10){msg.textContent="براہ کرم بچے کا نام اور والدین کا درست موبائل نمبر لکھیں۔";return;}
+var s={name:name,mobile:mobile,className:className,plan:plan};
+localStorage.setItem("rkl_student",JSON.stringify(s));
+rklPost({type:"admission",name:name,mobile:mobile,className:className,plan:plan});
+msg.textContent="مبارک ہو! داخلہ ہو گیا 🎉";
+rklWelcome();rklAttendance();}
+function rklAttendance(){var s=rklStudent();if(!s)return;
+if(localStorage.getItem("rkl_attendance")==rklToday())return;
+localStorage.setItem("rkl_attendance",rklToday());
+rklPost({type:"attendance",studentId:s.mobile,name:s.name});}
+/* Quiz */
+var rklQuiz=null;
+function rklPool(subject){var seen={},pool=[];
+if(subject==="english"){PAGES.forEach(function(p){(p.words||[]).forEach(function(w){
+if(w[1]&&w[3]&&!seen[w[1]]){seen[w[1]]=1;pool.push({emoji:w[0],word:w[1],meaning:w[3]});}});});}
+else{URDU_BOOK_PAGES.forEach(function(p){(p.words||[]).forEach(function(w){
+if(w[1]&&w[3]&&!seen[w[1]]){seen[w[1]]=1;pool.push({emoji:w[0],word:w[1],meaning:w[3]});}});});}
+return pool;}
+function rklShuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function rklStartQuiz(subject){var pool=rklShuffle(rklPool(subject).slice());
+if(pool.length<5)return;
+rklQuiz={subject:subject,pool:pool,qs:pool.slice(0,5),i:0,correct:0,wrong:[]};
+rklShowQ();}
+function rklShowQ(){var box=document.getElementById("rkl-quiz");var q=rklQuiz.qs[rklQuiz.i];
+var others=rklShuffle(rklQuiz.pool.filter(function(x){return x.meaning!==q.meaning;}).slice()).slice(0,2);
+var opts=rklShuffle([q.meaning,others[0].meaning,others[1].meaning]);
+var ask=rklQuiz.subject==="english"?"What does this mean? — اس کا مطلب کیا ہے؟":"اس کا انگریزی مطلب کیا ہے؟";
+box.innerHTML="<p class='rkl-p'>سوال "+(rklQuiz.i+1)+" / 5 — "+ask+"</p><div class='rkl-q'>"+q.emoji+"</div><div class='rkl-qword'>"+q.word+"</div>"+
+opts.map(function(o){return "<button class='rkl-opt' onclick=\"rklAnswer(this,'"+o.replace(/'/g,"\\'")+"')\">"+o+"</button>";}).join("");}
+function rklAnswer(btn,choice){var q=rklQuiz.qs[rklQuiz.i];
+var btns=document.querySelectorAll("#rkl-quiz .rkl-opt");
+btns.forEach(function(b){b.disabled=true;if(b.textContent===q.meaning)b.classList.add("right");});
+if(choice===q.meaning){rklQuiz.correct++;}else{btn.classList.add("wrong");rklQuiz.wrong.push(q.word);}
+rklQuiz.i++;
+setTimeout(function(){if(rklQuiz.i<5)rklShowQ();else rklFinishQuiz();},1100);}
+function rklFinishQuiz(){var box=document.getElementById("rkl-quiz");
+var stars=rklQuiz.correct;var s=rklStudent();
+var subjectName=rklQuiz.subject==="english"?"English":"اردو";
+box.innerHTML="<div class='rkl-title'>🎉 شاباش!</div><div class='rkl-stars'>"+"⭐".repeat(stars)+"</div><p class='rkl-p'>درست جواب: "+rklQuiz.correct+" / 5<br>آپ نے "+stars+" ستارے جیتے!</p>";
+rklAddStars(stars);
+var next=rklDatePlus(rklQuiz.wrong.length?1:3);
+var revs=[];try{revs=JSON.parse(localStorage.getItem("rkl_revisions")||"[]");}catch(e){}
+revs.push({subject:subjectName,lessonNo:1,nextDate:next,wrongWords:rklQuiz.wrong.join(", ")});
+localStorage.setItem("rkl_revisions",JSON.stringify(revs));
+if(s){rklPost({type:"quiz",studentId:s.mobile,name:s.name,subject:subjectName,lessonNo:1,total:5,correct:rklQuiz.correct,wrongWords:rklQuiz.wrong.join(", "),stars:stars});
+rklPost({type:"revision",studentId:s.mobile,name:s.name,subject:subjectName,lessonNo:1,nextDate:next});}
+rklShowRevisions();}
+/* Writing / tracing */
+var rklLetters=["A","B","C","D","E","ب","پ","ت","ث","ج","1","2","3"],rklLetterI=0;
+function rklDrawGuide(){var c=document.getElementById("rkl-canvas");if(!c)return;
+var x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);
+x.font="bold 190px sans-serif";x.textAlign="center";x.textBaseline="middle";
+x.fillStyle="#ffe0b2";x.fillText(rklLetters[rklLetterI],c.width/2,c.height/2+8);
+x.strokeStyle="#ff9800";x.lineWidth=2;x.strokeText(rklLetters[rklLetterI],c.width/2,c.height/2+8);
+document.getElementById("rkl-trace-letter").textContent=rklLetters[rklLetterI];}
+function rklClearCanvas(){rklDrawGuide();}
+function rklNextLetter(){rklLetterI=(rklLetterI+1)%rklLetters.length;rklDrawGuide();
+document.getElementById("rkl-write-msg").textContent="";}
+function rklTraceDone(){var s=rklStudent();var letter=rklLetters[rklLetterI];
+document.getElementById("rkl-write-msg").textContent="شاباش! حرف "+letter+" مکمل ⭐";
+rklAddStars(1);
+if(s)rklPost({type:"lesson",studentId:s.mobile,name:s.name,className:s.className,subject:"لکھنا Writing",lessonNo:rklLetterI+1,lessonName:"حرف "+letter,completed:"ہاں"});}
+function rklInitCanvas(){var c=document.getElementById("rkl-canvas");if(!c)return;
+var x=c.getContext("2d"),drawing=false,last=null;
+function pos(e){var r=c.getBoundingClientRect();var t=e.touches?e.touches[0]:e;
+return {x:(t.clientX-r.left)*c.width/r.width,y:(t.clientY-r.top)*c.height/r.height};}
+function start(e){drawing=true;last=pos(e);e.preventDefault();}
+function move(e){if(!drawing)return;var p=pos(e);
+x.strokeStyle="#1565c0";x.lineWidth=9;x.lineCap="round";x.lineJoin="round";
+x.beginPath();x.moveTo(last.x,last.y);x.lineTo(p.x,p.y);x.stroke();last=p;e.preventDefault();}
+function end(){drawing=false;}
+c.addEventListener("touchstart",start,{passive:false});
+c.addEventListener("touchmove",move,{passive:false});
+c.addEventListener("touchend",end);
+c.addEventListener("mousedown",start);
+c.addEventListener("mousemove",move);
+c.addEventListener("mouseup",end);c.addEventListener("mouseleave",end);
+rklDrawGuide();}
+/* Revision */
+function rklShowRevisions(){var box=document.getElementById("rkl-revision");if(!box)return;
+var revs=[];try{revs=JSON.parse(localStorage.getItem("rkl_revisions")||"[]");}catch(e){}
+if(!revs.length)return;
+var today=rklDatePlus(0);
+box.innerHTML=revs.slice(-5).reverse().map(function(r){
+var due=r.nextDate<=today;
+return "<div class='rkl-rev'>"+(due?"⏰ آج دہرائی کریں!":"📅 دہرائی کی تاریخ: "+r.nextDate)+"<br>مضمون: "+r.subject+(r.wrongWords?"<br>یاد کریں: "+r.wrongWords:"")+"</div>";}).join("");}
+/* Init */
+rklWelcome();rklAttendance();rklShowRevisions();rklInitCanvas();
+/* Floating background particles */
+(function(){var box=document.getElementById("bg-particles");if(!box)return;
+var shapes=["⭐","✨","🫧","●","🌸","🎈","☁️","💛"];
+for(var i=0;i<36;i++){var s=document.createElement("span");
+s.textContent=shapes[i%shapes.length];
+s.style.left=(Math.random()*98)+"vw";
+s.style.fontSize=(10+Math.random()*18)+"px";
+s.style.animationDuration=(14+Math.random()*18)+"s";
+s.style.animationDelay=(-Math.random()*20)+"s";
+box.appendChild(s);}})();
 </script></body></html>
