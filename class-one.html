@@ -54,6 +54,16 @@ button{box-shadow:0 4px 10px #0003;transition:transform .15s ease}button:active{
 #rkl{background:linear-gradient(180deg,#ffffffee,#fff3e0ee 45%,#e3f2fdee);backdrop-filter:blur(2px)}
 .rkl-box{border:2px solid #ffe0b2}
 .nav{max-width:680px}
+
+/* Sequential unlocking — Roz Kids Learning */
+.page.locked{background:linear-gradient(180deg,#eceff1,#fff);border:3px dashed #90a4ae;color:#455a64;padding:34px 16px}
+.seq-lock{font-size:64px;line-height:1.2}
+.seq-lock-text{font-size:23px;font-weight:bold;line-height:1.9;color:#37474f}
+.seq-btn{background:linear-gradient(145deg,#66bb6a,#2e7d32);font-size:21px;padding:14px 26px;margin:16px auto 6px;display:block}
+.seq-done{display:inline-block;background:#c8e6c9;color:#2e7d32;border:2px solid #2e7d32;border-radius:24px;padding:8px 20px;font-size:19px;font-weight:bold;margin-top:14px}
+.seq-note{font-size:17px;color:#6a1b9a;line-height:1.8;margin-top:8px}
+.seq-quiz{margin-top:14px;background:#fff8e1;border:3px solid #ff9800;border-radius:22px;padding:16px 12px}
+#rkl-daily-revision{background:linear-gradient(180deg,#fff8e1,#ffe0f0);border:3px solid #e65100}
 </style></head><body>
 <div id="bg-particles" aria-hidden="true"></div>
 <h1>Class One</h1><p>تعليم جي دنيا — Taleem Ji Dunya</p>
@@ -68,6 +78,7 @@ button{box-shadow:0 4px 10px #0003;transition:transform .15s ease}button:active{
 <div class="rkl-head">🎒 Roz Kids Learning — روز کڈز لرننگ</div>
 <div class="rkl-tag">Urdu English Online Class for Kids — Class 1 Free<br>اردو انگلش آن لائن کلاس — کلاس ون مفت</div>
 <div id="rkl-welcome" class="rkl-box hidden"></div>
+<div id="rkl-daily-revision" class="rkl-box hidden"></div>
 <div id="rkl-admission" class="rkl-box">
 <div class="rkl-title">📝 داخلہ — Admission</div>
 <label>بچے کا نام — Child name<input id="rkl-name" type="text" placeholder="نام لکھیں"></label>
@@ -940,43 +951,43 @@ function playWord(a){playSrc(encodeURI("Class One1/English/English book/audio/"+
 function playGkWord(a){playSrc(encodeURI(a+".mp3")+"?v=7",null)}
 let gkRendered=false;
 function renderGk(){if(gkRendered)return;gkRendered=true;
-GK_PAGES.forEach(p=>{let d=document.createElement("div");d.className="page";
+GK_PAGES.forEach((p,idx)=>{let d=document.createElement("div");d.className="page";
 d.innerHTML=`<h2>${p.title}</h2><img loading="lazy" src="${encodeURI(p.img)}"><div class="words">${p.words.map(w=>`<div class="word"><div class="circle" onclick="playGkWord('${w[4]}')"><div class="em">${w[0]}</div><div class="en">${w[1]}</div></div><div class="sd">${w[2]}</div><div class="ur">${w[3]}</div></div>`).join("")}</div><button onclick="playLesson(this,'${encodeURI(p.img.replace('/page-','/audio/page-').replace('.jpg','.mp3'))+'?v=7'}')">🔊 Listen — ٻڌو — سنیں</button>`;
-document.getElementById("gk").appendChild(d)});}
+seqDecorate(d,"gk-english",idx,p);document.getElementById("gk").appendChild(d)});}
 function showGk(){hideAll();renderGk();document.getElementById("gk-wrap").classList.remove("hidden")}
 function playMathWord(a){playSrc(encodeURI(a+".mp3")+"?v=8",null)}
 let mathRendered=false;
 function renderMath(){if(mathRendered)return;mathRendered=true;
-MATH_PAGES.forEach(p=>{let d=document.createElement("div");d.className="page";
+MATH_PAGES.forEach((p,idx)=>{let d=document.createElement("div");d.className="page";
 d.innerHTML=`<h2>${p.title}</h2><img loading="lazy" src="${encodeURI(p.img)}"><div class="words">${p.words.map(w=>`<div class="word"><div class="circle" onclick="playMathWord('${w[4]}')"><div class="em">${w[0]}</div><div class="en">${w[1]}</div></div><div class="sd">${w[2]}</div><div class="ur">${w[3]}</div></div>`).join("")}</div><button onclick="playLesson(this,'${encodeURI(p.img.replace('/page-','/audio/page-').replace('.jpg','.mp3'))+'?v=8'}')">🔊 Listen — ٻڌو — سنیں</button>`;
-document.getElementById("math").appendChild(d)});}
+seqDecorate(d,"math-english",idx,p);document.getElementById("math").appendChild(d)});}
 function showMath(){hideAll();renderMath();document.getElementById("math-wrap").classList.remove("hidden")}
 function playUrduBookWord(a){playSrc(encodeURI(a+".mp3")+"?v=9",null)}
 let urduBookRendered=false;
 function renderUrduBook(){if(urduBookRendered)return;urduBookRendered=true;
-URDU_BOOK_PAGES.forEach(p=>{let d=document.createElement("div");d.className="page";
+URDU_BOOK_PAGES.forEach((p,idx)=>{let d=document.createElement("div");d.className="page";
 d.innerHTML=`<h2>${p.title}</h2><img loading="lazy" src="${encodeURI(p.img)}"><div class="words">${p.words.map(w=>`<div class="word"><div class="circle" onclick="playUrduBookWord('${w[4]}')"><div class="em">${w[0]}</div><div class="en" style="font-size:21px;line-height:1.25;padding:0 4px">${w[1]}</div></div><div class="sd">${w[2]}</div><div class="ur" style="font-size:16px" dir="ltr">${w[3]}</div></div>`).join("")}</div><button onclick="playLesson(this,'${encodeURI(p.img.replace('/page-','/audio/page-').replace('.jpg','.mp3'))+'?v=9'}')">🔊 سنیں — ٻڌو — Listen</button>`;
-document.getElementById("urdu-book").appendChild(d)});}
+seqDecorate(d,"urdu-book",idx,p);document.getElementById("urdu-book").appendChild(d)});}
 function showUrduBook(){hideAll();renderUrduBook();document.getElementById("urdu-book-wrap").classList.remove("hidden")}
 function playUrduGkWord(a){playSrc(encodeURI(a+".mp3")+"?v=10",null)}
 let urduGkRendered=false;
 function renderUrduGk(){if(urduGkRendered)return;urduGkRendered=true;
-URDU_GK_PAGES.forEach(p=>{let d=document.createElement("div");d.className="page";
+URDU_GK_PAGES.forEach((p,idx)=>{let d=document.createElement("div");d.className="page";
 d.innerHTML=`<h2>${p.title}</h2><img loading="lazy" src="${encodeURI(p.img)}"><div class="words">${p.words.map(w=>`<div class="word"><div class="circle" onclick="playUrduGkWord('${w[4]}')"><div class="em">${w[0]}</div><div class="en" style="font-size:21px;line-height:1.25;padding:0 4px">${w[1]}</div></div><div class="sd">${w[2]}</div><div class="ur" style="font-size:16px" dir="ltr">${w[3]}</div></div>`).join("")}</div><button onclick="playLesson(this,'${encodeURI(p.img.replace('/page-','/audio/page-').replace('.jpg','.mp3'))+'?v=10'}')">🔊 سنیں — ٻڌو — Listen</button>`;
-document.getElementById("urdu-gk").appendChild(d)});}
+seqDecorate(d,"urdu-gk",idx,p);document.getElementById("urdu-gk").appendChild(d)});}
 function showUrduGk(){hideAll();renderUrduGk();document.getElementById("urdu-gk-wrap").classList.remove("hidden")}
 function playUrduMathWord(a){playSrc(encodeURI(a+".mp3")+"?v=11",null)}
 let urduMathRendered=false;
 function renderUrduMath(){if(urduMathRendered)return;urduMathRendered=true;
-URDU_MATH_PAGES.forEach(p=>{let d=document.createElement("div");d.className="page";
+URDU_MATH_PAGES.forEach((p,idx)=>{let d=document.createElement("div");d.className="page";
 d.innerHTML=`<h2>${p.title}</h2><img loading="lazy" src="${encodeURI(p.img)}"><div class="words">${p.words.map(w=>`<div class="word"><div class="circle" onclick="playUrduMathWord('${w[4]}')"><div class="em">${w[0]}</div><div class="en" style="font-size:21px;line-height:1.25;padding:0 4px">${w[1]}</div></div><div class="sd">${w[2]}</div><div class="ur" style="font-size:16px" dir="ltr">${w[3]}</div></div>`).join("")}</div><button onclick="playLesson(this,'${encodeURI(p.img.replace('/page-','/audio/page-').replace('.jpg','.mp3'))+'?v=11'}')">🔊 سنیں — ٻڌو — Listen</button>`;
-document.getElementById("urdu-math").appendChild(d)});}
+seqDecorate(d,"urdu-math",idx,p);document.getElementById("urdu-math").appendChild(d)});}
 function showUrduMath(){hideAll();renderUrduMath();document.getElementById("urdu-math-wrap").classList.remove("hidden")}
 let bookRendered=false;
 function renderBook(){if(bookRendered)return;bookRendered=true;
-PAGES.forEach(p=>{let d=document.createElement("div");d.className="page";
+PAGES.forEach((p,idx)=>{let d=document.createElement("div");d.className="page";
 d.innerHTML=`<h2>${p.title}</h2><img src="${encodeURI(p.img)}"><div class="words">${p.words.map(w=>`<div class="word"><div class="circle${w[5]?' alpha':''}" onclick="playWord('${w[4]||w[1].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}')">${w[5]?`<div class="letter">${w[5]}</div>`:''}<div class="em">${w[0]}</div><div class="en">${w[1]}</div></div><div class="sd">${w[2]}</div><div class="ur">${w[3]}</div></div>`).join("")}</div><button onclick="playLesson(this,'${encodeURI(p.img.replace('/page-','/audio/page-').replace('.jpg','.mp3'))+'?v=6'}')">🔊 Listen — ٻڌو — سنیں</button>`;
-document.getElementById("book").appendChild(d)});}
+seqDecorate(d,"english-book",idx,p);document.getElementById("book").appendChild(d)});}
 const COMING={
 en:"Coming soon, InshaAllah! Pages will be added here soon.",
 sd:"جلد اچي رهيو آهي، ان شاءَ الله! هتي صفحا جلد شامل ڪيا ويندا.",
@@ -1012,7 +1023,7 @@ var s={name:name,mobile:mobile,className:className,plan:plan};
 localStorage.setItem("rkl_student",JSON.stringify(s));
 rklPost({type:"admission",name:name,mobile:mobile,className:className,plan:plan});
 msg.textContent="مبارک ہو! داخلہ ہو گیا 🎉";
-rklWelcome();rklAttendance();}
+rklWelcome();rklAttendance();seqDailyGate();}
 function rklAttendance(){var s=rklStudent();if(!s)return;
 if(localStorage.getItem("rkl_attendance")==rklToday())return;
 localStorage.setItem("rkl_attendance",rklToday());
@@ -1093,8 +1104,114 @@ var today=rklDatePlus(0);
 box.innerHTML=revs.slice(-5).reverse().map(function(r){
 var due=r.nextDate<=today;
 return "<div class='rkl-rev'>"+(due?"⏰ آج دہرائی کریں!":"📅 دہرائی کی تاریخ: "+r.nextDate)+"<br>مضمون: "+r.subject+(r.wrongWords?"<br>یاد کریں: "+r.wrongWords:"")+"</div>";}).join("");}
+
+/* Sequential lesson unlocking — next lesson opens only after passing 2 questions */
+var SEQ_SUBJECTS={
+ "english-book":{name:"English Book",urdu:false,container:"book",pages:function(){return PAGES;},render:function(){renderBook();},reset:function(){bookRendered=false;}},
+ "gk-english":{name:"General Knowledge English",urdu:false,container:"gk",pages:function(){return GK_PAGES;},render:function(){renderGk();},reset:function(){gkRendered=false;}},
+ "math-english":{name:"Mathematics English",urdu:false,container:"math",pages:function(){return MATH_PAGES;},render:function(){renderMath();},reset:function(){mathRendered=false;}},
+ "urdu-book":{name:"اردو پہلی کتاب",urdu:true,container:"urdu-book",pages:function(){return URDU_BOOK_PAGES;},render:function(){renderUrduBook();},reset:function(){urduBookRendered=false;}},
+ "urdu-gk":{name:"اردو جنرل نالج",urdu:true,container:"urdu-gk",pages:function(){return URDU_GK_PAGES;},render:function(){renderUrduGk();},reset:function(){urduGkRendered=false;}},
+ "urdu-math":{name:"اردو ریاضی",urdu:true,container:"urdu-math",pages:function(){return URDU_MATH_PAGES;},render:function(){renderUrduMath();},reset:function(){urduMathRendered=false;}}
+};
+function seqProgress(){try{return JSON.parse(localStorage.getItem("rkl_progress")||"{}");}catch(e){return {};}}
+function seqSaveProgress(pr){localStorage.setItem("rkl_progress",JSON.stringify(pr));}
+function seqSubjectProgress(subject){var pr=seqProgress();if(!pr[subject])pr[subject]={unlocked:0,completed:{}};return pr[subject];}
+function seqUnlocked(subject){var s=seqSubjectProgress(subject);return (typeof s.unlocked==="number")?s.unlocked:0;}
+function seqIsLocked(subject,idx){return idx>seqUnlocked(subject);}
+function seqIsCompleted(subject,idx){var s=seqSubjectProgress(subject);return !!(s.completed&&s.completed[idx]);}
+function seqComplete(subject,idx,total){var pr=seqProgress();if(!pr[subject])pr[subject]={unlocked:0,completed:{}};
+ if(!pr[subject].completed)pr[subject].completed={};
+ pr[subject].completed[idx]=rklDatePlus(0);
+ if(idx>=pr[subject].unlocked&&idx<total-1)pr[subject].unlocked=idx+1;
+ seqSaveProgress(pr);
+ localStorage.setItem("rkl_last_lesson",JSON.stringify({subject:subject,idx:idx,date:rklDatePlus(0)}));
+ return pr[subject].unlocked;}
+function seqDecorate(d,subject,idx,p){d.id="seq-"+subject+"-"+idx;
+ if(seqIsLocked(subject,idx)){d.classList.add("locked");
+  d.innerHTML="<div class='seq-lock'>🔒</div><div class='seq-lock-text'>یہ سبق بند ہے — پہلے پچھلا سبق مکمل کریں<br>سبق نمبر "+(idx+1)+"</div>";
+  return;}
+ if(seqIsCompleted(subject,idx)){
+  d.innerHTML+="<div><span class='seq-done'>✅ یہ سبق مکمل ہو گیا — شاباش!</span></div>";return;}
+ var note=rklStudent()?"":"<div class='seq-note'>داخلہ کریں تاکہ آپ کی رپورٹ استاد کو جائے 📝</div>";
+ d.innerHTML+="<button class='seq-btn' onclick=\"seqStartQuiz('"+subject+"',"+idx+",'lesson')\">✅ سبق مکمل — سوال دیں</button>"+note+
+  "<div id='seq-quiz-"+subject+"-"+idx+"'></div>";}
+function seqWordPool(subject){var seen={},pool=[];
+ SEQ_SUBJECTS[subject].pages().forEach(function(p){(p.words||[]).forEach(function(w){
+  if(w[1]&&w[3]&&!seen[w[1]+"|"+w[3]]){seen[w[1]+"|"+w[3]]=1;pool.push({emoji:w[0],word:w[1],meaning:w[3]});}});});
+ return pool;}
+function seqMakeQuestions(subject,idx){var page=SEQ_SUBJECTS[subject].pages()[idx]||{};
+ var pool=seqWordPool(subject);
+ var mine=[];(page.words||[]).forEach(function(w){if(w[1]&&w[3]&&!mine.some(function(x){return x.word===w[1];}))
+  mine.push({emoji:w[0],word:w[1],meaning:w[3]});});
+ var qs=rklShuffle(mine.slice()).slice(0,2);
+ if(qs.length<2){var extra=rklShuffle(pool.filter(function(x){return !qs.some(function(q){return q.word===x.word;});}).slice());
+  while(qs.length<2&&extra.length)qs.push(extra.shift());}
+ qs.forEach(function(q){var others=rklShuffle(pool.filter(function(x){return x.meaning!==q.meaning;}).slice()).slice(0,2);
+  q.options=rklShuffle([q.meaning].concat(others.map(function(o){return o.meaning;})));});
+ return qs;}
+var seqQuiz=null;
+function seqQuizBox(subject,idx,mode){return mode==="revision"?document.getElementById("rkl-daily-quiz")
+ :document.getElementById("seq-quiz-"+subject+"-"+idx);}
+function seqStartQuiz(subject,idx,mode){seqQuiz={subject:subject,idx:idx,mode:mode||"lesson",
+ qs:seqMakeQuestions(subject,idx),i:0,correct:0,wrong:[]};seqShowQ();}
+function seqShowQ(){var box=seqQuizBox(seqQuiz.subject,seqQuiz.idx,seqQuiz.mode);if(!box)return;
+ var q=seqQuiz.qs[seqQuiz.i];var urdu=SEQ_SUBJECTS[seqQuiz.subject].urdu;
+ var ask=urdu?"اس کا انگریزی مطلب کیا ہے؟":"What does this mean? — اس کا مطلب کیا ہے؟";
+ box.innerHTML="<div class='seq-quiz'><p class='rkl-p'>سوال "+(seqQuiz.i+1)+" / 2 — "+ask+"</p>"+
+  "<div class='rkl-q'>"+q.emoji+"</div><div class='rkl-qword'>"+q.word+"</div>"+
+  q.options.map(function(o){return "<button class='rkl-opt' onclick=\"seqAnswer(this,'"+o.replace(/'/g,"\\'")+"')\">"+o+"</button>";}).join("")+"</div>";
+ box.scrollIntoView({behavior:"smooth",block:"center"});}
+function seqAnswer(btn,choice){var q=seqQuiz.qs[seqQuiz.i];
+ var box=seqQuizBox(seqQuiz.subject,seqQuiz.idx,seqQuiz.mode);
+ var btns=box?box.querySelectorAll(".rkl-opt"):[];
+ btns.forEach(function(b){b.disabled=true;if(b.textContent===q.meaning)b.classList.add("right");});
+ if(choice===q.meaning){seqQuiz.correct++;}else{btn.classList.add("wrong");seqQuiz.wrong.push(q.word);}
+ seqQuiz.i++;
+ setTimeout(function(){if(seqQuiz.i<seqQuiz.qs.length)seqShowQ();else seqFinishQuiz();},1100);}
+function seqPostReports(subject,idx,mode,wrongWords){var s=rklStudent();if(!s)return;
+ var meta=SEQ_SUBJECTS[subject];var page=meta.pages()[idx]||{};
+ if(mode==="lesson")rklPost({type:"lesson",studentId:s.mobile,name:s.name,className:s.className||"Class One",
+  subject:meta.name,lessonNo:idx+1,lessonName:page.title||("سبق "+(idx+1)),completed:"ہاں"});
+ rklPost({type:"quiz",studentId:s.mobile,name:s.name,subject:meta.name,lessonNo:idx+1,
+  total:2,correct:2,wrongWords:wrongWords.join(", "),stars:mode==="lesson"?2:0});
+ rklPost({type:"revision",studentId:s.mobile,name:s.name,subject:meta.name,lessonNo:idx+1,nextDate:rklDatePlus(1)});}
+function seqFinishQuiz(){var subject=seqQuiz.subject,idx=seqQuiz.idx,mode=seqQuiz.mode;
+ var box=seqQuizBox(subject,idx,mode);if(!box)return;
+ if(seqQuiz.correct<2){box.innerHTML="<div class='seq-quiz'><div class='rkl-title'>💪 کوئی بات نہیں، دوبارہ کوشش کریں!</div>"+
+   "<p class='rkl-p'>سبق پھر سے پڑھیں، پھر سوال دیں۔ دونوں جواب درست ہوں گے تو اگلا سبق کھلے گا۔</p>"+
+   "<button class='seq-btn' onclick=\"seqStartQuiz('"+subject+"',"+idx+",'"+mode+"')\">دوبارہ سوال دیں 🔁</button></div>";return;}
+ seqPostReports(subject,idx,mode,seqQuiz.wrong);
+ if(mode==="revision"){localStorage.setItem("rkl_daily_revision_done",rklDatePlus(0));
+  box.innerHTML="<div class='rkl-title'>🎉 شاباش! کل کا سبق یاد ہے!</div><p class='rkl-p'>آج کا نیا سبق شروع کریں 📖</p>";
+  setTimeout(seqDailyGate,1600);return;}
+ var total=SEQ_SUBJECTS[subject].pages().length;
+ var next=seqComplete(subject,idx,total);
+ rklAddStars(2);
+ var revs=[];try{revs=JSON.parse(localStorage.getItem("rkl_revisions")||"[]");}catch(e){}
+ revs.push({subject:SEQ_SUBJECTS[subject].name,lessonNo:idx+1,nextDate:rklDatePlus(1),wrongWords:""});
+ localStorage.setItem("rkl_revisions",JSON.stringify(revs));rklShowRevisions();
+ var meta=SEQ_SUBJECTS[subject];
+ document.getElementById(meta.container).innerHTML="";meta.reset();meta.render();
+ var target=document.getElementById("seq-"+subject+"-"+next);
+ if(target){target.scrollIntoView({behavior:"smooth",block:"start"});
+  var msg=document.createElement("div");msg.className="seq-note";
+  msg.textContent=idx>=total-1?"🎉 مبارک ہو! یہ آخری سبق تھا، کتاب مکمل ہو گئی!":"🎉 شاباش! اگلا سبق کھل گیا ہے ⭐⭐";
+  target.insertBefore(msg,target.firstChild);}}
+function seqDailyGate(){var box=document.getElementById("rkl-daily-revision");if(!box)return;
+ var last=null;try{last=JSON.parse(localStorage.getItem("rkl_last_lesson")||"null");}catch(e){}
+ if(!last||!SEQ_SUBJECTS[last.subject]||last.date>=rklDatePlus(0)||
+    localStorage.getItem("rkl_daily_revision_done")===rklDatePlus(0)){box.classList.add("hidden");box.innerHTML="";return;}
+ var meta=SEQ_SUBJECTS[last.subject];var page=meta.pages()[last.idx]||{};
+ box.classList.remove("hidden");
+ box.innerHTML="<div class='rkl-title'>🌅 کل کا سبق یاد ہے؟</div>"+
+  "<p class='rkl-p'>"+meta.name+" — سبق نمبر "+(last.idx+1)+(page.title?"<br>"+page.title:"")+
+  "<br>2 سوالوں کے جواب دیں، پھر آج کا سبق شروع کریں۔</p>"+
+  "<button class='seq-btn' onclick=\"seqStartQuiz('"+last.subject+"',"+last.idx+",'revision')\">دہرائی کے سوال دیں ❓</button>"+
+  "<div id='rkl-daily-quiz'></div>";}
+
 /* Init */
-rklWelcome();rklAttendance();rklShowRevisions();rklInitCanvas();
+rklWelcome();rklAttendance();rklShowRevisions();rklInitCanvas();seqDailyGate();
 /* Floating background particles */
 (function(){var box=document.getElementById("bg-particles");if(!box)return;
 var shapes=["⭐","✨","🫧","●","🌸","🎈","☁️","💛"];
