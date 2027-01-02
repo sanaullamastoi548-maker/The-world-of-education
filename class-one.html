@@ -76,6 +76,24 @@ button{box-shadow:0 4px 10px #0003;transition:transform .15s ease}button:active{
 .rkl-today-label{flex:0 0 auto;font-weight:bold}
 .rkl-today-title{flex:1;word-break:break-word}
 .rkl-today-date{display:block;font-size:13px;color:#6a1b9a;font-weight:normal}
+
+/* Journey / mission / speaking / stories / akhlaq / vocab / listening / certificate */
+.rkl-progress{height:22px;background:#eceff1;border-radius:14px;overflow:hidden;margin:6px 0 12px;border:2px solid #cfd8dc}
+.rkl-progress>div{height:100%;background:linear-gradient(90deg,#66bb6a,#ff9800);border-radius:14px;min-width:0}
+.rkl-journey-row{text-align:right;font-size:18px;line-height:1.7}
+.rkl-mission{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.rkl-mission div{background:#fff8e1;border:2px solid #ff9800;border-radius:18px;padding:14px 8px;font-size:19px;line-height:1.7}
+.rkl-mission div.done{background:#c8e6c9;border-color:#2e7d32}
+.rkl-bigbtn{display:block;width:94%;margin:10px auto;font-size:22px;padding:16px 12px;border-radius:24px}
+.rkl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:420px){.rkl-grid{grid-template-columns:1fr}.rkl-mission{grid-template-columns:1fr 1fr}}
+.rkl-card{background:#fff8e1;border:2px solid #ffcc80;border-radius:20px;padding:14px 10px;font-size:18px;line-height:1.8}
+.rkl-card .em{font-size:52px;line-height:1.2}
+.rkl-vocab{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.rkl-vocab button{width:104px;min-height:128px;background:#e3f2fd;color:#1565c0;border:3px solid #1565c0;border-radius:50%;font-size:17px;line-height:1.5;padding:10px 6px}
+.rkl-vocab .em{display:block;font-size:40px}
+.rkl-story{text-align:right;font-size:19px;line-height:2;background:#fffdf7;border:2px dashed #ab47bc;border-radius:18px;padding:14px;margin-top:10px}
+#rkl-cert-canvas{max-width:100%;border-radius:16px;border:3px solid #ff9800;margin-top:12px;background:#fff}
 </style></head><body>
 <div id="bg-particles" aria-hidden="true"></div>
 <h1>Class One</h1><p>تعليم جي دنيا — Taleem Ji Dunya</p>
@@ -93,6 +111,32 @@ button{box-shadow:0 4px 10px #0003;transition:transform .15s ease}button:active{
 <div id="rkl-daily-revision" class="rkl-box hidden"></div>
 <div id="rkl-today" class="rkl-box"></div>
 <div id="rkl-parent" class="rkl-box"></div>
+<div id="rkl-journey" class="rkl-box"></div>
+<div id="rkl-mission" class="rkl-box"></div>
+<div class="rkl-box"><div class="rkl-title">🗣️ بولنے کی مشق — Speaking Practice</div>
+<p class="rkl-p">پہلے سنیں، پھر خود بول کر ریکارڈ کریں اور اپنی آواز سنیں 🎤</p>
+<div id="rkl-speak"></div></div>
+<div class="rkl-box"><div class="rkl-title">📖 آڈیو کہانیاں — Audio Stories</div>
+<p class="rkl-p">کہانی سنیں اور آخر میں 2 سوالوں کے جواب دیں ⭐</p>
+<div id="rkl-stories"></div></div>
+<div class="rkl-box"><div class="rkl-title">🌙 اخلاق و آداب</div>
+<p class="rkl-p">اچھی عادتیں سیکھیں، کارڈ دبا کر سنیں 🔊</p>
+<div id="rkl-akhlaq" class="rkl-grid"></div></div>
+<div class="rkl-box"><div class="rkl-title">🔤 آج کے 5 الفاظ — Daily Vocabulary</div>
+<p class="rkl-p">دائرہ دبائیں، لفظ سنیں اور معنی یاد کریں</p>
+<div id="rkl-vocab" class="rkl-vocab"></div></div>
+<div class="rkl-box"><div class="rkl-title">👂 سننے کی مشق — Listening Practice</div>
+<p class="rkl-p">لفظ سنیں اور صحیح تصویر چنیں</p>
+<button class="rkl-btn rkl-bigbtn" onclick="rklStartListening()">سننے کی مشق شروع کریں 👂</button>
+<div id="rkl-listening"></div></div>
+<div id="rkl-guidance" class="rkl-box"></div>
+<div class="rkl-box"><div class="rkl-title">🏆 سرٹیفکیٹ — Certificate</div>
+<p class="rkl-p">بچے کا نام لکھیں اور خوبصورت سرٹیفکیٹ ڈاؤن لوڈ کریں 🎉</p>
+<label>بچے کا نام<input id="rkl-cert-name" type="text" placeholder="نام لکھیں"></label>
+<button class="rkl-btn rkl-bigbtn" onclick="rklMakeCertificate()">سرٹیفکیٹ بنائیں 🏆</button>
+<canvas id="rkl-cert-canvas" width="1200" height="850" class="hidden"></canvas>
+<div id="rkl-cert-actions"></div></div>
+
 <div class="rkl-box"><div class="rkl-title">🎮 تعلیمی کھیل — Match Game</div>
 <p class="rkl-p">تصویر دیکھیں اور صحیح لفظ چنیں، ستارے جیتیں ⭐</p>
 <button class="rkl-btn" onclick="rklStartGame()">کھیل شروع کریں 🎮</button>
@@ -1027,7 +1071,7 @@ function rklStudent(){try{return JSON.parse(localStorage.getItem("rkl_student")|
 function rklToday(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
 function rklDatePlus(days){var d=new Date();d.setDate(d.getDate()+days);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function rklStars(){return parseInt(localStorage.getItem("rkl_stars")||"0",10)||0;}
-function rklAddStars(n){localStorage.setItem("rkl_stars",String(rklStars()+n));rklWelcome();if(typeof rklShowParent==="function")rklShowParent();}
+function rklAddStars(n){localStorage.setItem("rkl_stars",String(rklStars()+n));rklWelcome();if(typeof rklShowParent==="function")rklShowParent();if(typeof rklShowJourney==="function"&&document.getElementById("rkl-journey"))rklShowJourney();}
 function rklWelcome(){var s=rklStudent(),w=document.getElementById("rkl-welcome");if(!w)return;
 if(s){w.classList.remove("hidden");w.innerHTML="<div class='rkl-title'>🌟 خوش آمدید "+s.name+"!</div><p class='rkl-p'>کلاس: "+s.className+" — منصوبہ: "+s.plan+"</p><div class='rkl-stars'>"+"⭐".repeat(Math.min(rklStars(),10))+"</div><p class='rkl-p'>آپ کے ستارے: "+rklStars()+"</p>";
 document.getElementById("rkl-admission").classList.add("hidden");}}
@@ -1098,7 +1142,7 @@ function rklClearCanvas(){rklDrawGuide();}
 function rklNextLetter(){rklLetterI=(rklLetterI+1)%rklLetters.length;rklDrawGuide();
 document.getElementById("rkl-write-msg").textContent="";}
 function rklTraceDone(){var s=rklStudent();var letter=rklLetters[rklLetterI];
-document.getElementById("rkl-write-msg").textContent="شاباش! حرف "+letter+" مکمل ⭐";
+document.getElementById("rkl-write-msg").textContent="شاباش! حرف "+letter+" مکمل ⭐";localStorage.setItem("rkl_mission_writing",rklDatePlus(0));if(typeof rklShowJourney==="function")rklShowJourney();
 rklAddStars(1);
 if(s)rklPost({type:"lesson",studentId:s.mobile,name:s.name,className:s.className,subject:"لکھنا Writing",lessonNo:rklLetterI+1,lessonName:"حرف "+letter,completed:"ہاں"});}
 function rklInitCanvas(){var c=document.getElementById("rkl-canvas");if(!c)return;
@@ -1298,10 +1342,236 @@ function rklGameAnswer(btn,choice){var q=rklGame.qs[rklGame.i];
  if(choice===q.word){rklGame.score++;rklWeakCorrect(q);}else{btn.classList.add("wrong");rklWeakAdd(q);}
  rklGame.i++;setTimeout(function(){if(rklGame.i<5)rklShowGame();else{
   document.getElementById("rkl-game").innerHTML="<div class='rkl-title'>🎉 کھیل مکمل!</div><p class='rkl-p'>نمبر: "+rklGame.score+" / 5</p>";
-  rklAddStars(rklGame.score);rklShowParent();}},1100);}
+  rklAddStars(rklGame.score);localStorage.setItem("rkl_mission_game",rklDatePlus(0));rklShowParent();rklShowJourney();}},1100);}
+
+
+/* ===== Journey, mission, speaking, stories, akhlaq, vocab, listening, guidance, certificate ===== */
+function rklDayNum(){var d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);}
+function rklStreak(){var today=rklDatePlus(0);var st=null;
+ try{st=JSON.parse(localStorage.getItem("rkl_streak")||"null");}catch(e){}
+ if(!st||!st.last){st={last:today,count:1};}
+ else if(st.last!==today){var y=new Date();y.setDate(y.getDate()-1);
+  var ys=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");
+  st={last:today,count:(st.last===ys?(st.count||0)+1:1)};}
+ localStorage.setItem("rkl_streak",JSON.stringify(st));return st.count||1;}
+function rklPoolAudio(){var seen={},pool=[];
+ [PAGES,URDU_BOOK_PAGES].forEach(function(pages){pages.forEach(function(p){(p.words||[]).forEach(function(w){
+  if(w[1]&&w[3]&&!seen[w[1]]){seen[w[1]]=1;pool.push({emoji:w[0],word:w[1],meaning:w[3],audio:w[4]||""});}});});});
+ return pool;}
+function rklSpeak(text,lang){try{speechSynthesis.cancel();
+ var u=new SpeechSynthesisUtterance(text);u.lang=lang||"ur-PK";u.rate=.85;speechSynthesis.speak(u);}catch(e){}}
+function rklPlayWordAudio(item){if(item&&item.audio){try{var a=new Audio(encodeURI(item.audio+".mp3"));a.play().catch(function(){rklSpeak(item.word,/[\u0600-\u06FF]/.test(item.word)?"ur-PK":"en-US");});return;}catch(e){}}
+ if(item)rklSpeak(item.word,/[\u0600-\u06FF]/.test(item.word)?"ur-PK":"en-US");}
+function rklContinueLesson(){var order=["english-book","gk-english","math-english","urdu-book","urdu-gk","urdu-math"];
+ var pr=seqProgress();var key=order[0];
+ for(var i=0;i<order.length;i++){var pages=SEQ_SUBJECTS[order[i]].pages();
+  var done=Object.keys((pr[order[i]]||{}).completed||{}).length;
+  if(done<pages.length){key=order[i];break;}}
+ var show={"english-book":showBook,"gk-english":showGk,"math-english":showMath,
+  "urdu-book":showUrduBook,"urdu-gk":showUrduGk,"urdu-math":showUrduMath}[key];
+ show();var idx=Math.min(seqUnlocked(key),SEQ_SUBJECTS[key].pages().length-1);
+ setTimeout(function(){var t=document.getElementById("seq-"+key+"-"+idx);
+  if(t)t.scrollIntoView({behavior:"smooth",block:"start"});},80);}
+function rklShowJourney(){var box=document.getElementById("rkl-journey");if(!box)return;
+ var s=rklStudent();var pr=seqProgress();
+ var order=["english-book","gk-english","math-english","urdu-book","urdu-gk","urdu-math"];
+ var totalDone=0,totalAll=0;
+ var bars=order.map(function(k){var meta=SEQ_SUBJECTS[k];var pages=meta.pages();
+  var done=Object.keys((pr[k]||{}).completed||{}).length;totalDone+=done;totalAll+=pages.length;
+  var pct=pages.length?Math.round(done*100/pages.length):0;
+  return "<div class='rkl-journey-row'><b>"+rklEsc(meta.name)+"</b> — مکمل "+done+" / "+pages.length+" ("+pct+"٪)"+
+   "<div class='rkl-progress'><div style='width:"+pct+"%'></div></div></div>";}).join("");
+ box.innerHTML="<div class='rkl-title'>🌈 میرا تعلیمی سفر — My Learning Journey</div>"+
+  "<p class='rkl-p'>بچہ: <b>"+rklEsc(s?s.name:"پیارے بچے")+"</b><br>⭐ ستارے: "+rklStars()+
+  " &nbsp; 🔥 لگاتار دن: "+rklStreak()+"<br>📚 کل اسباق مکمل: "+totalDone+" / "+totalAll+"</p>"+bars+
+  "<button class='rkl-btn rkl-bigbtn' onclick='rklContinueLesson()'>▶️ اگلا سبق جاری رکھیں — Continue</button>";
+ rklShowMission();rklShowGuidance();}
+function rklShowMission(){var box=document.getElementById("rkl-mission");if(!box)return;
+ var today=rklDatePlus(0);var last=null;
+ try{last=JSON.parse(localStorage.getItem("rkl_last_lesson")||"null");}catch(e){}
+ var items=[
+  ["🔁 دہرائی",localStorage.getItem("rkl_daily_revision_done")===today],
+  ["📖 آج کا سبق",!!(last&&last.date===today)],
+  ["🎮 تعلیمی کھیل",localStorage.getItem("rkl_mission_game")===today],
+  ["✍️ لکھنے کی مشق",localStorage.getItem("rkl_mission_writing")===today]];
+ var done=items.filter(function(x){return x[1];}).length;
+ box.innerHTML="<div class='rkl-title'>🎯 آج کا مشن — Daily Mission</div>"+
+  "<p class='rkl-p'>"+done+" / 4 مکمل"+(done===4?" — شاباش! آج کا مشن پورا 🎉⭐":"")+"</p>"+
+  "<div class='rkl-mission'>"+items.map(function(x){
+   return "<div class='"+(x[1]?"done":"")+"'>"+x[0]+"<br>"+(x[1]?"✅ ہو گیا":"⬜ باقی ہے")+"</div>";}).join("")+"</div>";}
+/* Speaking */
+var rklSpeakItem=null,rklRecorder=null,rklChunks=[],rklRecording=false;
+function rklNewSpeakWord(){var pool=rklPoolAudio();if(!pool.length)return;
+ rklSpeakItem=pool[Math.floor(Math.random()*pool.length)];rklShowSpeak("");}
+function rklShowSpeak(msg){var box=document.getElementById("rkl-speak");if(!box||!rklSpeakItem)return;
+ box.innerHTML="<div class='rkl-q'>"+rklEsc(rklSpeakItem.emoji)+"</div>"+
+  "<div class='rkl-qword'>"+rklEsc(rklSpeakItem.word)+"</div>"+
+  "<p class='rkl-p'>معنی: "+rklEsc(rklSpeakItem.meaning)+"</p>"+
+  "<button class='rkl-btn rkl-en rkl-bigbtn' onclick='rklPlayWordAudio(rklSpeakItem)'>🔊 پہلے سنیں</button>"+
+  "<button class='rkl-btn rkl-bigbtn' id='rkl-record-btn' onclick='rklToggleRecord()'>🎤 ریکارڈ کریں</button>"+
+  "<div id='rkl-record-out'></div>"+
+  "<button class='rkl-btn rkl-grey rkl-bigbtn' onclick='rklNewSpeakWord()'>اگلا لفظ ➡️</button>"+
+  (msg?"<div class='rkl-msg'>"+rklEsc(msg)+"</div>":"");}
+function rklToggleRecord(){var btn=document.getElementById("rkl-record-btn");
+ if(rklRecording&&rklRecorder){rklRecorder.stop();return;}
+ if(!navigator.mediaDevices||!window.MediaRecorder){
+  document.getElementById("rkl-record-out").innerHTML="<p class='rkl-p'>اس موبائل/براؤزر میں ریکارڈنگ نہیں چلتی۔ لفظ بلند آواز سے دہرائیں اور ستارہ لیں ⭐</p>"+
+   "<button class='rkl-btn' onclick='rklSpeakDone()'>میں نے بولا ✅</button>";return;}
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+  rklChunks=[];rklRecorder=new MediaRecorder(stream);rklRecording=true;
+  if(btn)btn.textContent="⏹️ ریکارڈنگ روکیں";
+  rklRecorder.ondataavailable=function(e){if(e.data.size)rklChunks.push(e.data);};
+  rklRecorder.onstop=function(){rklRecording=false;
+   stream.getTracks().forEach(function(t){t.stop();});
+   var url=URL.createObjectURL(new Blob(rklChunks,{type:rklRecorder.mimeType||"audio/webm"}));
+   document.getElementById("rkl-record-out").innerHTML=
+    "<p class='rkl-p'>اپنی آواز سنیں 👇</p><audio controls src='"+url+"' style='width:94%'></audio>"+
+    "<button class='rkl-btn rkl-bigbtn' onclick='rklSpeakDone()'>شاباش! مکمل ⭐</button>";
+   if(btn)btn.textContent="🎤 دوبارہ ریکارڈ کریں";};
+  rklRecorder.start();
+ }).catch(function(){document.getElementById("rkl-record-out").innerHTML=
+  "<p class='rkl-p'>مائیک کی اجازت نہیں ملی۔ لفظ بلند آواز سے دہرائیں ⭐</p>"+
+  "<button class='rkl-btn' onclick='rklSpeakDone()'>میں نے بولا ✅</button>";});}
+function rklSpeakDone(){rklAddStars(1);rklShowSpeak("شاباش! بولنے کی مشق مکمل، ایک ستارہ ملا ⭐");rklShowJourney();}
+/* Stories (original) */
+var RKL_STORIES=[
+ {emoji:"🐰🥕",title:"خرگوش اور گاجر — The Rabbit and the Carrot",
+  ur:"ایک چھوٹا خرگوش باغ میں رہتا تھا۔ ایک دن اسے ایک بڑی گاجر ملی۔ خرگوش نے گاجر اپنے دوست کچھوے کے ساتھ بانٹ کر کھائی۔ دونوں بہت خوش ہوئے۔ سبق: بانٹ کر کھانے سے خوشی بڑھتی ہے۔",
+  en:"A little rabbit lived in a garden. One day he found a big carrot. He shared the carrot with his friend the turtle. Both were very happy. Sharing makes happiness grow.",
+  qs:[["خرگوش کو کیا ملا؟",["گاجر","سیب","کیلا"],"گاجر"],["خرگوش نے گاجر کس کے ساتھ بانٹی؟",["کچھوے کے ساتھ","بلی کے ساتھ","پرندے کے ساتھ"],"کچھوے کے ساتھ"]]},
+ {emoji:"🐦🌳",title:"چھوٹا پرندہ — The Little Bird",
+  ur:"ایک چھوٹا پرندہ اڑنے سے ڈرتا تھا۔ اس کی ماں نے کہا: کوشش کرو، تم کر سکتے ہو۔ پرندے نے پر پھیلائے اور آہستہ آہستہ اڑ گیا۔ سبق: کوشش کرنے سے کامیابی ملتی ہے۔",
+  en:"A little bird was afraid to fly. His mother said, try, you can do it. The bird opened his wings and slowly flew. Trying brings success.",
+  qs:[["چھوٹا پرندہ کس چیز سے ڈرتا تھا؟",["اڑنے سے","کھانے سے","سونے سے"],"اڑنے سے"],["پرندے کو کس نے حوصلہ دیا؟",["ماں نے","بلی نے","مچھلی نے"],"ماں نے"]]},
+ {emoji:"🧒📚",title:"علی اور کتاب — Ali and the Book",
+  ur:"علی روزانہ تھوڑا تھوڑا پڑھتا تھا۔ پہلے اسے حروف مشکل لگتے تھے، مگر وہ روز مشق کرتا رہا۔ ایک دن علی نے پوری کہانی خود پڑھ لی۔ سبق: روز کی مشق سے پڑھنا آسان ہو جاتا ہے۔",
+  en:"Ali read a little every day. At first letters were hard, but he practiced daily. One day Ali read a whole story by himself. Daily practice makes reading easy.",
+  qs:[["علی روزانہ کیا کرتا تھا؟",["مشق","کھیل ہی کھیل","سوتا رہتا"],"مشق"],["آخر میں علی نے کیا کیا؟",["پوری کہانی خود پڑھی","کتاب پھاڑی","پڑھنا چھوڑا"],"پوری کہانی خود پڑھی"]]}];
+var rklStoryState=null;
+function rklShowStories(){var box=document.getElementById("rkl-stories");if(!box)return;
+ box.innerHTML=RKL_STORIES.map(function(st,i){
+  return "<div class='rkl-card' style='margin:10px 0'><div class='em'>"+st.emoji+"</div><b>"+rklEsc(st.title)+"</b>"+
+   "<button class='rkl-btn rkl-bigbtn' onclick='rklOpenStory("+i+")'>کہانی پڑھیں اور سنیں 📖</button></div>";}).join("")+
+  "<div id='rkl-story-open'></div>";}
+function rklOpenStory(i){var st=RKL_STORIES[i];rklStoryState={i:i,qi:0,correct:0};
+ var box=document.getElementById("rkl-story-open");
+ box.innerHTML="<div class='rkl-story'><b>"+rklEsc(st.title)+"</b><br>"+rklEsc(st.ur)+
+  "<br><span dir='ltr'>"+rklEsc(st.en)+"</span></div>"+
+  "<button class='rkl-btn rkl-ur rkl-bigbtn' onclick='rklSpeak(RKL_STORIES["+i+"].ur,\"ur-PK\")'>🔊 اردو کہانی سنیں</button>"+
+  "<button class='rkl-btn rkl-en rkl-bigbtn' onclick='rklSpeak(RKL_STORIES["+i+"].en,\"en-US\")'>🔊 English Story</button>"+
+  "<div id='rkl-story-quiz'></div>";
+ rklStoryQuestion();box.scrollIntoView({behavior:"smooth",block:"center"});}
+function rklStoryQuestion(){var st=RKL_STORIES[rklStoryState.i];var box=document.getElementById("rkl-story-quiz");
+ if(rklStoryState.qi>=st.qs.length){
+  box.innerHTML="<div class='rkl-title'>🎉 کہانی مکمل!</div><p class='rkl-p'>درست جواب: "+
+   rklStoryState.correct+" / 2 — ستارے ملے ⭐</p>";
+  rklAddStars(rklStoryState.correct);rklShowJourney();return;}
+ var q=st.qs[rklStoryState.qi];
+ box.innerHTML="<p class='rkl-p'>سوال "+(rklStoryState.qi+1)+" / 2: "+rklEsc(q[0])+"</p>"+
+  q[1].map(function(o){return "<button class='rkl-opt' onclick=\"rklStoryAnswer(this,'"+o.replace(/'/g,"\\'")+"')\">"+rklEsc(o)+"</button>";}).join("");}
+function rklStoryAnswer(btn,choice){var q=RKL_STORIES[rklStoryState.i].qs[rklStoryState.qi];
+ document.querySelectorAll("#rkl-story-quiz .rkl-opt").forEach(function(b){b.disabled=true;
+  if(b.textContent===q[2])b.classList.add("right");});
+ if(choice===q[2])rklStoryState.correct++;else btn.classList.add("wrong");
+ rklStoryState.qi++;setTimeout(rklStoryQuestion,1000);}
+/* Akhlaq */
+var RKL_AKHLAQ=[
+ ["🤲","سلام کرنا","السلام علیکم کہہ کر سلام کریں۔"],
+ ["🙏","شکریہ ادا کرنا","کوئی مدد کرے تو شکریہ کہیں۔"],
+ ["✅","سچ بولنا","ہمیشہ سچ بولیں، جھوٹ نہ بولیں۔"],
+ ["👴","بڑوں کا احترام","ماں باپ اور استاد کی عزت کریں۔"],
+ ["🧼","صفائی کا خیال","ہاتھ دھوئیں اور جگہ صاف رکھیں۔"],
+ ["🤝","دوسروں کی مدد","دوست کی مدد کرنا اچھی عادت ہے۔"],
+ ["🌟","اچھی عادات","وقت پر سوئیں، وقت پر پڑھیں۔"]];
+function rklShowAkhlaq(){var box=document.getElementById("rkl-akhlaq");if(!box)return;
+ box.innerHTML=RKL_AKHLAQ.map(function(a,i){
+  return "<button class='rkl-card' onclick='rklSpeak(RKL_AKHLAQ["+i+"][1]+\". \"+RKL_AKHLAQ["+i+"][2],\"ur-PK\")'>"+
+   "<span class='em'>"+a[0]+"</span><br><b>"+rklEsc(a[1])+"</b><br>"+rklEsc(a[2])+"<br>🔊 سنیں</button>";}).join("");}
+/* Daily vocabulary: 5 rotating by day */
+function rklShowVocab(){var box=document.getElementById("rkl-vocab");if(!box)return;
+ var pool=rklPoolAudio();if(!pool.length)return;
+ var start=(rklDayNum()*5)%pool.length;var words=[];
+ for(var i=0;i<5;i++)words.push(pool[(start+i)%pool.length]);
+ window.rklVocabWords=words;
+ box.innerHTML=words.map(function(w,i){
+  return "<button onclick='rklPlayWordAudio(window.rklVocabWords["+i+"])'>"+
+   "<span class='em'>"+rklEsc(w.emoji)+"</span><b>"+rklEsc(w.word)+"</b><br>"+rklEsc(w.meaning)+"<br>🔊</button>";}).join("");}
+/* Listening */
+var rklListen=null;
+function rklStartListening(){var pool=rklPoolAudio();
+ var qs=rklShuffle(pool.slice()).slice(0,5);
+ rklListen={pool:pool,qs:qs,i:0,score:0};rklShowListening();}
+function rklShowListening(){var box=document.getElementById("rkl-listening");var q=rklListen.qs[rklListen.i];
+ var others=rklShuffle(rklListen.pool.filter(function(x){return x.word!==q.word;}).slice()).slice(0,2);
+ var opts=rklShuffle([q].concat(others));
+ window.rklListenOpts=opts;
+ box.innerHTML="<p class='rkl-p'>سوال "+(rklListen.i+1)+" / 5 — نمبر: "+rklListen.score+"</p>"+
+  "<button class='rkl-btn rkl-en rkl-bigbtn' onclick='rklPlayWordAudio(rklListen.qs[rklListen.i])'>🔊 لفظ سنیں</button>"+
+  opts.map(function(o,i){return "<button class='rkl-opt' onclick='rklListenAnswer(this,"+i+")'>"+
+   rklEsc(o.emoji)+" "+rklEsc(o.word)+"</button>";}).join("");
+ setTimeout(function(){rklPlayWordAudio(q);},350);}
+function rklListenAnswer(btn,i){var q=rklListen.qs[rklListen.i];var chosen=window.rklListenOpts[i];
+ document.querySelectorAll("#rkl-listening .rkl-opt").forEach(function(b,j){b.disabled=true;
+  if(window.rklListenOpts[j].word===q.word)b.classList.add("right");});
+ if(chosen.word===q.word){rklListen.score++;rklWeakCorrect(q);}
+ else{btn.classList.add("wrong");rklWeakAdd(q);}
+ rklListen.i++;setTimeout(function(){if(rklListen.i<5)rklShowListening();else{
+  document.getElementById("rkl-listening").innerHTML="<div class='rkl-title'>🎉 سننے کی مشق مکمل!</div>"+
+   "<p class='rkl-p'>نمبر: "+rklListen.score+" / 5</p>";
+  rklAddStars(rklListen.score);rklShowJourney();}},1100);}
+/* Parent guidance */
+var RKL_TIPS=[
+ "آج بچے سے آج کے 5 الفاظ بلند آواز سے پڑھوائیں اور ہر لفظ پر شاباش کہیں۔",
+ "بچے کے ساتھ 10 منٹ بیٹھ کر آج کا سبق سنیں، غلطی پر نرمی سے درست کریں۔",
+ "کمزور الفاظ کو تصویر دکھا کر دوبارہ پوچھیں، جلدی نہ کریں۔",
+ "بچے کو ایک چھوٹی کہانی سنائیں اور پوچھیں: کہانی میں کیا ہوا؟",
+ "لکھنے کی مشق کے بعد بچے کی لکھائی کی تعریف کریں اور دیوار پر لگائیں۔",
+ "بچے سے گھر کی 5 چیزوں کے نام اردو اور انگریزی میں پوچھیں۔",
+ "سونے سے پہلے آج سیکھے ہوئے الفاظ دہرائیں، صرف 5 منٹ۔"];
+function rklShowGuidance(){var box=document.getElementById("rkl-guidance");if(!box)return;
+ var tip=RKL_TIPS[rklDayNum()%RKL_TIPS.length];var weak=rklWeak();
+ var weakHtml=weak.length?"<p class='rkl-p'>🎯 آج ساتھ مل کر مشق کریں: "+
+  weak.slice(0,5).map(function(w){return rklEsc(w.emoji||"")+" "+rklEsc(w.word)+" = "+rklEsc(w.meaning);}).join("، ")+"</p>"
+  :"<p class='rkl-p'>🎯 ابھی کوئی کمزور لفظ نہیں، بچے کی حوصلہ افزائی کریں 🎉</p>";
+ box.innerHTML="<div class='rkl-title'>👨‍👩‍👧 والدین کے لیے آج کی رہنمائی</div>"+
+  "<p class='rkl-p'>💡 "+rklEsc(tip)+"</p>"+weakHtml;}
+/* Certificate */
+function rklMakeCertificate(){var input=document.getElementById("rkl-cert-name");
+ var s=rklStudent();var name=(input&&input.value.trim())||(s?s.name:"")||"پیارے بچے";
+ var pr=seqProgress();var order=["english-book","gk-english","math-english","urdu-book","urdu-gk","urdu-math"];
+ var done=0,all=0,booksDone=0;
+ order.forEach(function(k){var pages=SEQ_SUBJECTS[k].pages();all+=pages.length;
+  var d=Object.keys((pr[k]||{}).completed||{}).length;done+=d;if(d>=pages.length)booksDone++;});
+ var c=document.getElementById("rkl-cert-canvas");c.classList.remove("hidden");
+ var x=c.getContext("2d");
+ var g=x.createLinearGradient(0,0,1200,850);g.addColorStop(0,"#fff8e1");g.addColorStop(1,"#e3f2fd");
+ x.fillStyle=g;x.fillRect(0,0,1200,850);
+ x.strokeStyle="#ff9800";x.lineWidth=18;x.strokeRect(35,35,1130,780);
+ x.strokeStyle="#6a1b9a";x.lineWidth=4;x.strokeRect(65,65,1070,720);
+ x.textAlign="center";x.fillStyle="#e65100";
+ x.font="bold 72px sans-serif";x.fillText("🏆 Roz Kids Learning 🏆",600,165);
+ x.fillStyle="#6a1b9a";x.font="bold 54px sans-serif";x.fillText("کامیابی کا سرٹیفکیٹ",600,250);
+ x.fillStyle="#37474f";x.font="36px sans-serif";x.fillText("یہ سرٹیفکیٹ دیا جاتا ہے",600,330);
+ x.fillStyle="#1565c0";x.font="bold 84px sans-serif";x.fillText(name,600,445);
+ x.fillStyle="#37474f";x.font="38px sans-serif";
+ x.fillText("کلاس ون — مکمل اسباق: "+done+" / "+all,600,545);
+ x.fillText("مکمل کتابیں: "+booksDone+" / 6   ⭐ ستارے: "+rklStars(),600,615);
+ x.fillStyle="#2e7d32";x.font="bold 40px sans-serif";
+ x.fillText("شاباش! اسی طرح پڑھتے رہو 🌟",600,705);
+ x.fillStyle="#6a1b9a";x.font="32px sans-serif";
+ x.fillText("Taleem Ji Dunya — تعليم جي دنيا   •   "+rklDatePlus(0),600,770);
+ var url=c.toDataURL("image/png");
+ document.getElementById("rkl-cert-actions").innerHTML=
+  "<a href='"+url+"' download='roz-kids-certificate.png' "+
+  "style='display:block;width:94%;margin:12px auto;background:#2e7d32;color:#fff;"+
+  "font-size:22px;padding:16px 12px;border-radius:24px;text-decoration:none;box-sizing:border-box'>⬇️ سرٹیفکیٹ ڈاؤن لوڈ کریں</a>";
+ c.scrollIntoView({behavior:"smooth",block:"center"});}
+function rklInitJourney(){var s=rklStudent();
+ var ci=document.getElementById("rkl-cert-name");if(ci&&s&&!ci.value)ci.value=s.name;
+ rklShowJourney();rklNewSpeakWord();rklShowStories();rklShowAkhlaq();rklShowVocab();}
 
 /* Init */
-rklWelcome();rklAttendance();rklShowRevisions();rklInitCanvas();seqDailyGate();rklShowToday();rklShowParent();
+rklWelcome();rklAttendance();rklShowRevisions();rklInitCanvas();seqDailyGate();rklShowToday();rklShowParent();rklInitJourney();
 /* Floating background particles */
 (function(){var box=document.getElementById("bg-particles");if(!box)return;
 var shapes=["⭐","✨","🫧","●","🌸","🎈","☁️","💛"];
