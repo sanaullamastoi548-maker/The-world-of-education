@@ -64,6 +64,18 @@ button{box-shadow:0 4px 10px #0003;transition:transform .15s ease}button:active{
 .seq-note{font-size:17px;color:#6a1b9a;line-height:1.8;margin-top:8px}
 .seq-quiz{margin-top:14px;background:#fff8e1;border:3px solid #ff9800;border-radius:22px;padding:16px 12px}
 #rkl-daily-revision{background:linear-gradient(180deg,#fff8e1,#ffe0f0);border:3px solid #e65100}
+#rkl-today{background:linear-gradient(180deg,#ffffff,#e8f5e9);border:3px solid #2e7d32}
+.rkl-today-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+@media(min-width:560px){.rkl-today-grid{grid-template-columns:1fr 1fr}}
+.rkl-today-card{background:#fff;border:2px solid #c8e6c9;border-radius:18px;padding:12px;text-align:right;box-shadow:0 3px 10px #0001}
+.rkl-today-subject{font-size:20px;font-weight:bold;color:#1565c0;margin-bottom:8px}
+.rkl-today-row{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;border-radius:12px;margin-top:6px;line-height:1.7;font-size:16px}
+.rkl-today-row.past{background:#eceff1;color:#455a64}
+.rkl-today-row.now{background:#fff3e0;border:2px solid #ff9800;color:#4e342e;font-weight:bold}
+.rkl-today-row.next{background:#e3f2fd;color:#37474f}
+.rkl-today-label{flex:0 0 auto;font-weight:bold}
+.rkl-today-title{flex:1;word-break:break-word}
+.rkl-today-date{display:block;font-size:13px;color:#6a1b9a;font-weight:normal}
 </style></head><body>
 <div id="bg-particles" aria-hidden="true"></div>
 <h1>Class One</h1><p>تعليم جي دنيا — Taleem Ji Dunya</p>
@@ -79,6 +91,7 @@ button{box-shadow:0 4px 10px #0003;transition:transform .15s ease}button:active{
 <div class="rkl-tag">Urdu English Online Class for Kids — Class 1 Free<br>اردو انگلش آن لائن کلاس — کلاس ون مفت</div>
 <div id="rkl-welcome" class="rkl-box hidden"></div>
 <div id="rkl-daily-revision" class="rkl-box hidden"></div>
+<div id="rkl-today" class="rkl-box"></div>
 <div id="rkl-admission" class="rkl-box">
 <div class="rkl-title">📝 داخلہ — Admission</div>
 <label>بچے کا نام — Child name<input id="rkl-name" type="text" placeholder="نام لکھیں"></label>
@@ -1184,13 +1197,13 @@ function seqFinishQuiz(){var subject=seqQuiz.subject,idx=seqQuiz.idx,mode=seqQui
  seqPostReports(subject,idx,mode,seqQuiz.wrong);
  if(mode==="revision"){localStorage.setItem("rkl_daily_revision_done",rklDatePlus(0));
   box.innerHTML="<div class='rkl-title'>🎉 شاباش! کل کا سبق یاد ہے!</div><p class='rkl-p'>آج کا نیا سبق شروع کریں 📖</p>";
-  setTimeout(seqDailyGate,1600);return;}
+  rklShowToday();setTimeout(seqDailyGate,1600);return;}
  var total=SEQ_SUBJECTS[subject].pages().length;
  var next=seqComplete(subject,idx,total);
  rklAddStars(2);
  var revs=[];try{revs=JSON.parse(localStorage.getItem("rkl_revisions")||"[]");}catch(e){}
  revs.push({subject:SEQ_SUBJECTS[subject].name,lessonNo:idx+1,nextDate:rklDatePlus(1),wrongWords:""});
- localStorage.setItem("rkl_revisions",JSON.stringify(revs));rklShowRevisions();
+ localStorage.setItem("rkl_revisions",JSON.stringify(revs));rklShowRevisions();rklShowToday();
  var meta=SEQ_SUBJECTS[subject];
  document.getElementById(meta.container).innerHTML="";meta.reset();meta.render();
  var target=document.getElementById("seq-"+subject+"-"+next);
@@ -1210,8 +1223,30 @@ function seqDailyGate(){var box=document.getElementById("rkl-daily-revision");if
   "<button class='seq-btn' onclick=\"seqStartQuiz('"+last.subject+"',"+last.idx+",'revision')\">دہرائی کے سوال دیں ❓</button>"+
   "<div id='rkl-daily-quiz'></div>";}
 
+
+/* Today / yesterday / tomorrow lesson panel */
+function rklEsc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function rklShowToday(){var box=document.getElementById("rkl-today");if(!box)return;
+ var order=["english-book","gk-english","math-english","urdu-book","urdu-gk","urdu-math"];
+ var pr=seqProgress();
+ var cards=order.map(function(key){var meta=SEQ_SUBJECTS[key];var pages=meta.pages();
+  var sp=pr[key]||{unlocked:0,completed:{}};var completed=sp.completed||{};
+  var doneIdx=Object.keys(completed).map(Number).filter(function(i){return i>=0&&i<pages.length;});
+  var lastIdx=doneIdx.length?Math.max.apply(null,doneIdx):-1;
+  var cur=(typeof sp.unlocked==="number")?sp.unlocked:0;
+  if(cur<0)cur=0;if(cur>pages.length-1)cur=pages.length-1;
+  var allDone=pages.length>0&&doneIdx.length>=pages.length;
+  var past=lastIdx>=0?rklEsc(pages[lastIdx].title||("سبق نمبر "+(lastIdx+1)))+"<span class='rkl-today-date'>مکمل: "+rklEsc(completed[lastIdx])+"</span>":"ابھی کوئی سبق مکمل نہیں";
+  var now=allDone?"کتاب مکمل 🎉":rklEsc(pages[cur].title||("سبق نمبر "+(cur+1)));
+  var next=allDone?"کتاب مکمل 🎉":(cur+1<pages.length?rklEsc(pages[cur+1].title||("سبق نمبر "+(cur+2))):"کتاب مکمل 🎉");
+  return "<div class='rkl-today-card'><div class='rkl-today-subject'>"+rklEsc(meta.name)+"</div>"+
+   "<div class='rkl-today-row past'><span class='rkl-today-label'>⏮️ گزرا ہوا / کل کا سبق:</span><span class='rkl-today-title'>"+past+"</span></div>"+
+   "<div class='rkl-today-row now'><span class='rkl-today-label'>📖 آج کا سبق:</span><span class='rkl-today-title'>"+now+"</span></div>"+
+   "<div class='rkl-today-row next'><span class='rkl-today-label'>⏭️ کل آنے والا سبق:</span><span class='rkl-today-title'>"+next+"</span></div></div>";}).join("");
+ box.innerHTML="<div class='rkl-title'>📅 آج کا سبق</div><p class='rkl-p'>کل کیا پڑھا، آج کیا پڑھنا ہے، اور کل کیا آئے گا</p><div class='rkl-today-grid'>"+cards+"</div>";}
+
 /* Init */
-rklWelcome();rklAttendance();rklShowRevisions();rklInitCanvas();seqDailyGate();
+rklWelcome();rklAttendance();rklShowRevisions();rklInitCanvas();seqDailyGate();rklShowToday();
 /* Floating background particles */
 (function(){var box=document.getElementById("bg-particles");if(!box)return;
 var shapes=["⭐","✨","🫧","●","🌸","🎈","☁️","💛"];
