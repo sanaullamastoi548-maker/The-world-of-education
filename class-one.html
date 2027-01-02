@@ -92,6 +92,11 @@ button{box-shadow:0 4px 10px #0003;transition:transform .15s ease}button:active{
 <div id="rkl-welcome" class="rkl-box hidden"></div>
 <div id="rkl-daily-revision" class="rkl-box hidden"></div>
 <div id="rkl-today" class="rkl-box"></div>
+<div id="rkl-parent" class="rkl-box"></div>
+<div class="rkl-box"><div class="rkl-title">🎮 تعلیمی کھیل — Match Game</div>
+<p class="rkl-p">تصویر دیکھیں اور صحیح لفظ چنیں، ستارے جیتیں ⭐</p>
+<button class="rkl-btn" onclick="rklStartGame()">کھیل شروع کریں 🎮</button>
+<div id="rkl-game"></div></div>
 <div id="rkl-admission" class="rkl-box">
 <div class="rkl-title">📝 داخلہ — Admission</div>
 <label>بچے کا نام — Child name<input id="rkl-name" type="text" placeholder="نام لکھیں"></label>
@@ -1022,7 +1027,7 @@ function rklStudent(){try{return JSON.parse(localStorage.getItem("rkl_student")|
 function rklToday(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
 function rklDatePlus(days){var d=new Date();d.setDate(d.getDate()+days);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function rklStars(){return parseInt(localStorage.getItem("rkl_stars")||"0",10)||0;}
-function rklAddStars(n){localStorage.setItem("rkl_stars",String(rklStars()+n));rklWelcome();}
+function rklAddStars(n){localStorage.setItem("rkl_stars",String(rklStars()+n));rklWelcome();if(typeof rklShowParent==="function")rklShowParent();}
 function rklWelcome(){var s=rklStudent(),w=document.getElementById("rkl-welcome");if(!w)return;
 if(s){w.classList.remove("hidden");w.innerHTML="<div class='rkl-title'>🌟 خوش آمدید "+s.name+"!</div><p class='rkl-p'>کلاس: "+s.className+" — منصوبہ: "+s.plan+"</p><div class='rkl-stars'>"+"⭐".repeat(Math.min(rklStars(),10))+"</div><p class='rkl-p'>آپ کے ستارے: "+rklStars()+"</p>";
 document.getElementById("rkl-admission").classList.add("hidden");}}
@@ -1036,7 +1041,7 @@ var s={name:name,mobile:mobile,className:className,plan:plan};
 localStorage.setItem("rkl_student",JSON.stringify(s));
 rklPost({type:"admission",name:name,mobile:mobile,className:className,plan:plan});
 msg.textContent="مبارک ہو! داخلہ ہو گیا 🎉";
-rklWelcome();rklAttendance();seqDailyGate();}
+rklWelcome();rklAttendance();seqDailyGate();rklShowParent();}
 function rklAttendance(){var s=rklStudent();if(!s)return;
 if(localStorage.getItem("rkl_attendance")==rklToday())return;
 localStorage.setItem("rkl_attendance",rklToday());
@@ -1050,9 +1055,12 @@ else{URDU_BOOK_PAGES.forEach(function(p){(p.words||[]).forEach(function(w){
 if(w[1]&&w[3]&&!seen[w[1]]){seen[w[1]]=1;pool.push({emoji:w[0],word:w[1],meaning:w[3]});}});});}
 return pool;}
 function rklShuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
-function rklStartQuiz(subject){var pool=rklShuffle(rklPool(subject).slice());
+function rklStartQuiz(subject){var all=rklPool(subject);
+var weak=rklWeak();var weakQs=rklShuffle(all.filter(function(x){return weak.some(function(w){return w.word===x.word;});}).slice()).slice(0,3);
+var pool=rklShuffle(all.slice());
 if(pool.length<5)return;
-rklQuiz={subject:subject,pool:pool,qs:pool.slice(0,5),i:0,correct:0,wrong:[]};
+var qs=weakQs.concat(pool.filter(function(x){return !weakQs.some(function(q){return q.word===x.word;});})).slice(0,5);
+rklQuiz={subject:subject,pool:pool,qs:qs,i:0,correct:0,wrong:[]};
 rklShowQ();}
 function rklShowQ(){var box=document.getElementById("rkl-quiz");var q=rklQuiz.qs[rklQuiz.i];
 var others=rklShuffle(rklQuiz.pool.filter(function(x){return x.meaning!==q.meaning;}).slice()).slice(0,2);
@@ -1063,7 +1071,7 @@ opts.map(function(o){return "<button class='rkl-opt' onclick=\"rklAnswer(this,'"
 function rklAnswer(btn,choice){var q=rklQuiz.qs[rklQuiz.i];
 var btns=document.querySelectorAll("#rkl-quiz .rkl-opt");
 btns.forEach(function(b){b.disabled=true;if(b.textContent===q.meaning)b.classList.add("right");});
-if(choice===q.meaning){rklQuiz.correct++;}else{btn.classList.add("wrong");rklQuiz.wrong.push(q.word);}
+if(choice===q.meaning){rklQuiz.correct++;rklWeakCorrect(q);}else{btn.classList.add("wrong");rklQuiz.wrong.push(q.word);rklWeakAdd(q);}
 rklQuiz.i++;
 setTimeout(function(){if(rklQuiz.i<5)rklShowQ();else rklFinishQuiz();},1100);}
 function rklFinishQuiz(){var box=document.getElementById("rkl-quiz");
@@ -1153,11 +1161,14 @@ function seqWordPool(subject){var seen={},pool=[];
  SEQ_SUBJECTS[subject].pages().forEach(function(p){(p.words||[]).forEach(function(w){
   if(w[1]&&w[3]&&!seen[w[1]+"|"+w[3]]){seen[w[1]+"|"+w[3]]=1;pool.push({emoji:w[0],word:w[1],meaning:w[3]});}});});
  return pool;}
-function seqMakeQuestions(subject,idx){var page=SEQ_SUBJECTS[subject].pages()[idx]||{};
+function seqMakeQuestions(subject,idx,mode){var page=SEQ_SUBJECTS[subject].pages()[idx]||{};
  var pool=seqWordPool(subject);
  var mine=[];(page.words||[]).forEach(function(w){if(w[1]&&w[3]&&!mine.some(function(x){return x.word===w[1];}))
   mine.push({emoji:w[0],word:w[1],meaning:w[3]});});
  var qs=rklShuffle(mine.slice()).slice(0,2);
+ if(mode==="revision"){var weak=rklWeak();
+  var weakQs=rklShuffle(pool.filter(function(x){return weak.some(function(w){return w.word===x.word;});}).slice()).slice(0,2);
+  if(weakQs.length)qs=weakQs.concat(qs.filter(function(q){return !weakQs.some(function(w){return w.word===q.word;});})).slice(0,2);}
  if(qs.length<2){var extra=rklShuffle(pool.filter(function(x){return !qs.some(function(q){return q.word===x.word;});}).slice());
   while(qs.length<2&&extra.length)qs.push(extra.shift());}
  qs.forEach(function(q){var others=rklShuffle(pool.filter(function(x){return x.meaning!==q.meaning;}).slice()).slice(0,2);
@@ -1167,7 +1178,7 @@ var seqQuiz=null;
 function seqQuizBox(subject,idx,mode){return mode==="revision"?document.getElementById("rkl-daily-quiz")
  :document.getElementById("seq-quiz-"+subject+"-"+idx);}
 function seqStartQuiz(subject,idx,mode){seqQuiz={subject:subject,idx:idx,mode:mode||"lesson",
- qs:seqMakeQuestions(subject,idx),i:0,correct:0,wrong:[]};seqShowQ();}
+ qs:seqMakeQuestions(subject,idx,mode),i:0,correct:0,wrong:[]};seqShowQ();}
 function seqShowQ(){var box=seqQuizBox(seqQuiz.subject,seqQuiz.idx,seqQuiz.mode);if(!box)return;
  var q=seqQuiz.qs[seqQuiz.i];var urdu=SEQ_SUBJECTS[seqQuiz.subject].urdu;
  var ask=urdu?"اس کا انگریزی مطلب کیا ہے؟":"What does this mean? — اس کا مطلب کیا ہے؟";
@@ -1179,7 +1190,7 @@ function seqAnswer(btn,choice){var q=seqQuiz.qs[seqQuiz.i];
  var box=seqQuizBox(seqQuiz.subject,seqQuiz.idx,seqQuiz.mode);
  var btns=box?box.querySelectorAll(".rkl-opt"):[];
  btns.forEach(function(b){b.disabled=true;if(b.textContent===q.meaning)b.classList.add("right");});
- if(choice===q.meaning){seqQuiz.correct++;}else{btn.classList.add("wrong");seqQuiz.wrong.push(q.word);}
+ if(choice===q.meaning){seqQuiz.correct++;rklWeakCorrect(q);}else{btn.classList.add("wrong");seqQuiz.wrong.push(q.word);rklWeakAdd(q);}
  seqQuiz.i++;
  setTimeout(function(){if(seqQuiz.i<seqQuiz.qs.length)seqShowQ();else seqFinishQuiz();},1100);}
 function seqPostReports(subject,idx,mode,wrongWords){var s=rklStudent();if(!s)return;
@@ -1245,8 +1256,52 @@ function rklShowToday(){var box=document.getElementById("rkl-today");if(!box)ret
    "<div class='rkl-today-row next'><span class='rkl-today-label'>⏭️ کل آنے والا سبق:</span><span class='rkl-today-title'>"+next+"</span></div></div>";}).join("");
  box.innerHTML="<div class='rkl-title'>📅 آج کا سبق</div><p class='rkl-p'>کل کیا پڑھا، آج کیا پڑھنا ہے، اور کل کیا آئے گا</p><div class='rkl-today-grid'>"+cards+"</div>";}
 
+
+/* Weak words + parent panel + match game */
+function rklWeak(){try{return JSON.parse(localStorage.getItem("rkl_weak")||"[]");}catch(e){return [];}}
+function rklWeakSave(w){localStorage.setItem("rkl_weak",JSON.stringify(w.slice(0,40)));rklShowParent();}
+function rklWeakAdd(q){if(!q||!q.word)return;var w=rklWeak();var f=w.filter(function(x){return x.word===q.word;})[0];
+ if(f){f.count=(f.count||1)+1;f.meaning=q.meaning;f.emoji=q.emoji;}else w.unshift({word:q.word,meaning:q.meaning,emoji:q.emoji||"",count:1});
+ w.sort(function(a,b){return (b.count||1)-(a.count||1);});rklWeakSave(w);}
+function rklWeakCorrect(q){if(!q)return;var w=rklWeak();var f=w.filter(function(x){return x.word===q.word;})[0];
+ if(!f)return;f.count=(f.count||1)-1;if(f.count<=0)w=w.filter(function(x){return x.word!==q.word;});rklWeakSave(w);}
+function rklShowParent(){var box=document.getElementById("rkl-parent");if(!box)return;
+ var s=rklStudent();var weak=rklWeak();var pr=seqProgress();
+ var order=["english-book","gk-english","math-english","urdu-book","urdu-gk","urdu-math"];
+ var rows=order.map(function(k){var meta=SEQ_SUBJECTS[k];var pages=meta.pages();
+  var sp=pr[k]||{unlocked:0,completed:{}};var done=Object.keys(sp.completed||{}).length;
+  var cur=Math.min(sp.unlocked||0,pages.length-1);
+  return "<div class='rkl-rev'><b>"+rklEsc(meta.name)+"</b>: مکمل "+done+" / "+pages.length+
+   "<br>📖 آج کا سبق: "+rklEsc(pages[cur]?pages[cur].title:"")+"</div>";}).join("");
+ var weakHtml=weak.length?weak.slice(0,12).map(function(w){
+   return "<span class='rkl-rev' style='display:inline-block;margin:3px'>"+rklEsc(w.emoji||"")+" "+rklEsc(w.word)+" = "+rklEsc(w.meaning)+" ("+(w.count||1)+"×)</span>";}).join("")
+  :"<p class='rkl-p'>ابھی کوئی کمزور لفظ نہیں — شاباش! 🎉</p>";
+ box.innerHTML="<div class='rkl-title'>👨‍👩‍👧 والدین رپورٹ پینل</div>"+
+  "<p class='rkl-p'>بچہ: <b>"+rklEsc(s?s.name:"داخلہ باقی ہے")+"</b> — ستارے: ⭐ "+rklStars()+
+  "<br>آخری حاضری: "+rklEsc(localStorage.getItem("rkl_attendance")||"ابھی نہیں")+"</p>"+rows+
+  "<div class='rkl-title' style='font-size:20px'>🎯 مشق درکار الفاظ</div>"+weakHtml;}
+var rklGame=null;
+function rklStartGame(){var pool=rklPool("english").concat(rklPool("urdu"));
+ var weak=rklWeak();var weakPool=pool.filter(function(x){return weak.some(function(w){return w.word===x.word;});});
+ var qs=rklShuffle(weakPool.slice()).slice(0,3);
+ var rest=rklShuffle(pool.filter(function(x){return !qs.some(function(q){return q.word===x.word;});}).slice());
+ while(qs.length<5&&rest.length)qs.push(rest.shift());
+ rklGame={pool:pool,qs:qs,i:0,score:0};rklShowGame();}
+function rklShowGame(){var box=document.getElementById("rkl-game");var q=rklGame.qs[rklGame.i];
+ var others=rklShuffle(rklGame.pool.filter(function(x){return x.word!==q.word;}).slice()).slice(0,2);
+ var opts=rklShuffle([q.word,others[0].word,others[1].word]);
+ box.innerHTML="<p class='rkl-p'>کھیل "+(rklGame.i+1)+" / 5 — نمبر: "+rklGame.score+"</p>"+
+  "<div class='rkl-q' style='font-size:64px'>"+q.emoji+"</div><p class='rkl-p'>یہ کیا ہے؟</p>"+
+  opts.map(function(o){return "<button class='rkl-opt' onclick=\"rklGameAnswer(this,'"+o.replace(/'/g,"\\'")+"')\">"+rklEsc(o)+"</button>";}).join("");}
+function rklGameAnswer(btn,choice){var q=rklGame.qs[rklGame.i];
+ document.querySelectorAll("#rkl-game .rkl-opt").forEach(function(b){b.disabled=true;if(b.textContent===q.word)b.classList.add("right");});
+ if(choice===q.word){rklGame.score++;rklWeakCorrect(q);}else{btn.classList.add("wrong");rklWeakAdd(q);}
+ rklGame.i++;setTimeout(function(){if(rklGame.i<5)rklShowGame();else{
+  document.getElementById("rkl-game").innerHTML="<div class='rkl-title'>🎉 کھیل مکمل!</div><p class='rkl-p'>نمبر: "+rklGame.score+" / 5</p>";
+  rklAddStars(rklGame.score);rklShowParent();}},1100);}
+
 /* Init */
-rklWelcome();rklAttendance();rklShowRevisions();rklInitCanvas();seqDailyGate();rklShowToday();
+rklWelcome();rklAttendance();rklShowRevisions();rklInitCanvas();seqDailyGate();rklShowToday();rklShowParent();
 /* Floating background particles */
 (function(){var box=document.getElementById("bg-particles");if(!box)return;
 var shapes=["⭐","✨","🫧","●","🌸","🎈","☁️","💛"];
