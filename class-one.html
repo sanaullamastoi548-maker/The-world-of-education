@@ -114,6 +114,21 @@ button{box-shadow:0 4px 10px #0003;transition:transform .15s ease}button:active{
 @media (prefers-reduced-motion:reduce){.rkl-confetti,.rkl-award-flowers,.rkl-award-card{animation:none}}
 .rkl-marks{text-align:right}
 .rkl-mark-row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#fff8e1;border:2px solid #ffcc80;border-radius:16px;padding:10px 12px;margin:8px 0;font-size:18px;line-height:1.8}
+.rkl-draw-models{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.rkl-draw-models button{background:#fff8e1;border:3px solid #ff9800;font-size:34px;min-width:64px;min-height:64px;padding:8px;border-radius:18px}
+.rkl-draw-models button.sel{background:#ffe0b2;border-color:#e65100;transform:scale(1.08)}
+.rkl-draw-models button.free{font-size:19px;font-weight:bold;color:#6a1b9a;border-color:#8e24aa}
+.rkl-draw-wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:stretch}
+.rkl-draw-model{flex:1 1 160px;max-width:240px;background:linear-gradient(180deg,#fff,#fff8e1);border:4px dashed #ff9800;border-radius:22px;padding:14px;text-align:center}
+#rkl-draw-model-emoji{font-size:110px;line-height:1.25}
+#rkl-draw-model-name{font-size:24px;font-weight:bold;color:#e65100;line-height:1.7}
+.rkl-draw-canvasbox{flex:2 1 300px;max-width:640px;background:#fff;border:4px solid #8e24aa;border-radius:22px;padding:8px}
+#rkl-draw-canvas{width:100%;height:auto;display:block;border-radius:14px;touch-action:none;background:#fff}
+.rkl-draw-colors{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.rkl-draw-colors button{width:52px;height:52px;border-radius:50%;border:4px solid #fff;box-shadow:0 2px 8px #0005;padding:0}
+.rkl-draw-colors button.sel{border-color:#212121;transform:scale(1.15)}
+.rkl-draw-mix{background:#f3e5f5;border:3px solid #ba68c8;border-radius:20px;padding:12px;margin:12px 0}
+.rkl-mix-dot{display:inline-block;width:44px;height:44px;border-radius:50%;vertical-align:middle;border:3px solid #fff;box-shadow:0 2px 8px #0005;margin:0 4px}
 </style></head><body>
 <div id="bg-particles" aria-hidden="true"></div>
 <h1>Class One</h1><p>تعليم جي دنيا — Taleem Ji Dunya</p>
@@ -156,6 +171,29 @@ button{box-shadow:0 4px 10px #0003;transition:transform .15s ease}button:active{
 <button class="rkl-btn rkl-bigbtn" onclick="rklHideAward()">شکریہ استاد جی ❤️</button>
 </div></div>
 
+<div class="rkl-box"><div class="rkl-title">🎨 ڈرائنگ اور گرافک ڈیزائن — Drawing &amp; Graphic Design</div>
+<p class="rkl-p">ایک طرف نمونہ دیکھیں، دوسری طرف خود بنائیں! رنگ چنیں، انگلی سے ڈرائنگ کریں، اسٹیکر لگائیں اور اپنی تصویر محفوظ کریں 🌈</p>
+<div class="rkl-draw-models" id="rkl-draw-models"></div>
+<div class="rkl-draw-wrap">
+<div class="rkl-draw-model"><div id="rkl-draw-model-emoji">⭐</div><div id="rkl-draw-model-name">ستارہ — Star</div><p class="rkl-p">ایسا بنائیں 👈</p></div>
+<div class="rkl-draw-canvasbox"><canvas id="rkl-draw-canvas" width="640" height="520"></canvas></div>
+</div>
+<div class="rkl-p" style="font-weight:bold">🎨 رنگ چنیں — Colors</div>
+<div class="rkl-draw-colors" id="rkl-draw-colors"></div>
+<div class="rkl-board-btns" id="rkl-draw-brushes"></div>
+<div class="rkl-p" style="font-weight:bold">✨ اسٹیکر لگائیں — پھر تصویر پر دبائیں</div>
+<div class="rkl-board-btns" id="rkl-draw-stickers"></div>
+<div>
+<button class="rkl-btn rkl-grey" onclick="rklDrawTool('eraser')">مٹائیں 🧽</button>
+<button class="rkl-btn rkl-en" onclick="rklDrawFillBg()">پس منظر رنگیں 🖌️</button>
+<button class="rkl-btn rkl-grey" onclick="rklDrawClear()">صاف کریں 🗑️</button>
+<button class="rkl-btn" onclick="rklDrawSave()">تصویر محفوظ کریں 💾</button>
+<button class="rkl-btn rkl-bigbtn" onclick="rklDrawDone()">مکمل — استاد کو دکھائیں ✅</button>
+</div>
+<div class="rkl-draw-mix"><div class="rkl-p" style="font-weight:bold">🧪 رنگ ملائیں — دو رنگ چنیں، نیا رنگ دیکھیں!</div>
+<div class="rkl-board-btns" id="rkl-mix-colors"></div>
+<div id="rkl-mix-result" class="rkl-p" style="font-size:22px"></div></div>
+<div id="rkl-draw-msg" class="rkl-msg"></div></div>
 <div class="rkl-box"><div class="rkl-title">🗣️ بولنے کی مشق — Speaking Practice</div>
 <p class="rkl-p">پہلے سنیں، پھر خود بول کر ریکارڈ کریں اور اپنی آواز سنیں 🎤</p>
 <div id="rkl-speak"></div></div>
@@ -1876,11 +1914,120 @@ function rklExamMarksHtml(){var hs=rklExamHistory();var s=rklStudent();
   "<p class='rkl-p'>بہترین نمبر: <b>"+best+"٪</b> "+rklExamBadge(best)+" — اوسط: <b>"+avg+"٪</b> — کل امتحان: "+hs.length+"</p>"+
   "<div class='rkl-marks'>"+rows+"</div>";}
 
+
+/* ===== Drawing & Graphic Design ===== */
+var RKL_DRAW_MODELS=[
+ {emoji:"⭐",name:"ستارہ — Star"},{emoji:"🌸",name:"پھول — Flower"},
+ {emoji:"🦋",name:"تتلی — Butterfly"},{emoji:"🍎",name:"سیب — Apple"},
+ {emoji:"🏠",name:"گھر — House"},{emoji:"🚗",name:"گاڑی — Car"},
+ {emoji:"☀️",name:"سورج — Sun"},{emoji:"🐟",name:"مچھلی — Fish"}];
+var RKL_DRAW_COLORS=[
+ ["#e53935","سرخ"],["#fb8c00","نارنجی"],["#fdd835","پیلا"],["#43a047","سبز"],
+ ["#00acc1","آسمانی"],["#1e88e5","نیلا"],["#8e24aa","جامنی"],["#ec407a","گلابی"],
+ ["#6d4c41","بھورا"],["#212121","کالا"],["#ffffff","سفید"],["#9e9e9e","سرمئی"],
+ ["#c0ca33","ہلکا سبز"],["#26a69a","فیروزی"],["#5e35b1","گہرا جامنی"],["#ff7043","ہلکا نارنجی"]];
+var rklDraw={model:0,free:false,color:"#e53935",size:12,tool:"brush",sticker:"",ink:0,bg:"#ffffff",mix:[]};
+function rklDrawGuide(){var c=document.getElementById("rkl-draw-canvas");if(!c)return;
+ var x=c.getContext("2d");x.fillStyle=rklDraw.bg;x.fillRect(0,0,c.width,c.height);rklDraw.ink=0;
+ if(!rklDraw.free){x.font="330px sans-serif";x.textAlign="center";x.textBaseline="middle";
+  x.globalAlpha=.16;x.fillText(RKL_DRAW_MODELS[rklDraw.model].emoji,c.width/2,c.height/2+10);x.globalAlpha=1;}}
+function rklDrawSelectModel(i,btn){rklDraw.free=(i<0);if(i>=0)rklDraw.model=i;
+ document.querySelectorAll("#rkl-draw-models button").forEach(function(b){b.classList.remove("sel");});
+ if(btn)btn.classList.add("sel");
+ document.getElementById("rkl-draw-model-emoji").textContent=rklDraw.free?"🎨":RKL_DRAW_MODELS[i].emoji;
+ document.getElementById("rkl-draw-model-name").textContent=rklDraw.free?"آزاد ڈرائنگ — Free Drawing":RKL_DRAW_MODELS[i].name;
+ rklDrawGuide();
+ document.getElementById("rkl-draw-msg").textContent=rklDraw.free?"جو دل چاہے بنائیں! 🌈":"نمونہ دیکھ کر ویسا ہی بنائیں، ہلکی تصویر کے اوپر رنگ بھریں 🎨";}
+function rklDrawSelectColor(col,btn){rklDraw.color=col;rklDraw.tool="brush";rklDraw.sticker="";
+ document.querySelectorAll("#rkl-draw-colors button").forEach(function(b){b.classList.remove("sel");});
+ if(btn)btn.classList.add("sel");}
+function rklDrawTool(t){rklDraw.tool=t;if(t!=="sticker")rklDraw.sticker="";
+ document.getElementById("rkl-draw-msg").textContent=t==="eraser"?"اب انگلی سے مٹائیں 🧽":"";}
+function rklDrawBrush(size,btn){rklDraw.size=size;rklDraw.tool="brush";
+ document.querySelectorAll("#rkl-draw-brushes button").forEach(function(b){b.classList.remove("sel");});
+ if(btn)btn.classList.add("sel");}
+function rklDrawSticker(e,btn){rklDraw.sticker=e;rklDraw.tool="sticker";
+ document.querySelectorAll("#rkl-draw-stickers button").forEach(function(b){b.classList.remove("sel");});
+ if(btn)btn.classList.add("sel");
+ document.getElementById("rkl-draw-msg").textContent="اب تصویر پر جہاں چاہیں دبائیں، "+e+" لگ جائے گا ✨";}
+function rklDrawClear(){rklDrawGuide();
+ document.getElementById("rkl-draw-msg").textContent="صفحہ صاف ہو گیا، نئی ڈرائنگ بنائیں 🎨";}
+function rklDrawFillBg(){rklDraw.bg=rklDraw.color;
+ var c=document.getElementById("rkl-draw-canvas"),x=c.getContext("2d");
+ var tmp=document.createElement("canvas");tmp.width=c.width;tmp.height=c.height;
+ tmp.getContext("2d").drawImage(c,0,0);
+ x.fillStyle=rklDraw.bg;x.fillRect(0,0,c.width,c.height);x.drawImage(tmp,0,0);
+ document.getElementById("rkl-draw-msg").textContent="پس منظر رنگ دیا گیا 🖌️🌈";}
+function rklDrawSave(){var c=document.getElementById("rkl-draw-canvas");
+ var a=document.createElement("a");
+ a.download="roz-kids-drawing-"+rklDatePlus(0)+".png";a.href=c.toDataURL("image/png");a.click();
+ document.getElementById("rkl-draw-msg").textContent="تصویر محفوظ ہو گئی 💾🎉";}
+function rklDrawDone(){var s=rklStudent();
+ if(rklDraw.ink<150){document.getElementById("rkl-draw-msg").textContent="ابھی ڈرائنگ کم ہے، اور رنگ بھریں پھر مکمل دبائیں 🎨";
+  rklTeacherSay("اور رنگ بھرو، خوبصورت بناؤ۔","");return;}
+ var what=rklDraw.free?"آزاد ڈرائنگ":RKL_DRAW_MODELS[rklDraw.model].name;
+ rklAddStars(2);
+ rklAward("🌸 شاباش فنکار! 🏆","ڈرائنگ مکمل: "+what+" — پھولوں کا ایوارڈ اور 2 ستارے ⭐⭐");
+ rklTeacherSay("شاباش! بہت خوبصورت ڈرائنگ بنائی۔ آپ کو پھولوں کا ایوارڈ ملا۔","Well done, artist!");
+ document.getElementById("rkl-draw-msg").textContent="🎉 ڈرائنگ مکمل! 2 ستارے اور پھول ایوارڈ 🌸⭐⭐ تصویر محفوظ بھی کر سکتے ہیں 💾";
+ var hist=[];try{hist=JSON.parse(localStorage.getItem("rkl_drawings")||"[]");}catch(e){}
+ hist.push({date:rklDatePlus(0),what:what,stars:2});
+ localStorage.setItem("rkl_drawings",JSON.stringify(hist.slice(-30)));
+ if(s)rklPost({type:"lesson",studentId:s.mobile,name:s.name,className:s.className||"Class One",
+  subject:"ڈرائنگ Drawing",lessonNo:0,lessonName:"ڈرائنگ: "+what,completed:"ہاں"});}
+function rklMixPick(col,name){rklDraw.mix.push({col:col,name:name});
+ if(rklDraw.mix.length>2)rklDraw.mix=rklDraw.mix.slice(-2);
+ var box=document.getElementById("rkl-mix-result");
+ if(rklDraw.mix.length<2){box.innerHTML="<span class='rkl-mix-dot' style='background:"+col+"'></span> "+name+" — اب دوسرا رنگ چنیں 👆";return;}
+ function rgb(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
+ var a=rgb(rklDraw.mix[0].col),b=rgb(rklDraw.mix[1].col);
+ var m=a.map(function(v,i){return Math.round((v+b[i])/2);});
+ var hex="#"+m.map(function(v){return v.toString(16).padStart(2,"0");}).join("");
+ box.innerHTML="<span class='rkl-mix-dot' style='background:"+rklDraw.mix[0].col+"'></span>"+rklDraw.mix[0].name+
+  " + <span class='rkl-mix-dot' style='background:"+rklDraw.mix[1].col+"'></span>"+rklDraw.mix[1].name+
+  " = <span class='rkl-mix-dot' style='background:"+hex+"'></span><b>نیا رنگ!</b> 🎨 "+
+  "<button class='rkl-btn' onclick=\"rklDrawSelectColor('"+hex+"',null);document.getElementById('rkl-draw-msg').textContent='نیا رنگ برش میں آ گیا، ڈرائنگ کریں 🎨'\">اس رنگ سے بنائیں 🖌️</button>";
+ rklTeacherSay(rklDraw.mix[0].name+" اور "+rklDraw.mix[1].name+" مل کر نیا رنگ بن گیا۔","");
+ rklDraw.mix=[];}
+function rklInitDrawing(){var models=document.getElementById("rkl-draw-models");if(!models)return;
+ models.innerHTML=RKL_DRAW_MODELS.map(function(m,i){
+  return "<button class='"+(i===0?"sel":"")+"' title='"+m.name+"' onclick='rklDrawSelectModel("+i+",this)'>"+m.emoji+"</button>";}).join("")+
+  "<button class='free' onclick='rklDrawSelectModel(-1,this)'>🎨 آزاد ڈرائنگ</button>";
+ document.getElementById("rkl-draw-colors").innerHTML=RKL_DRAW_COLORS.map(function(c,i){
+  return "<button class='"+(i===0?"sel":"")+"' title='"+c[1]+"' style='background:"+c[0]+"' onclick=\"rklDrawSelectColor('"+c[0]+"',this)\"></button>";}).join("");
+ document.getElementById("rkl-draw-brushes").innerHTML=[[6,"پتلا ✏️"],[12,"درمیانہ 🖌️"],[24,"موٹا 🖍️"],[40,"بہت موٹا 🌈"]].map(function(b,i){
+  return "<button class='"+(i===1?"sel":"")+"' style='font-size:19px' onclick='rklDrawBrush("+b[0]+",this)'>"+b[1]+"</button>";}).join("");
+ document.getElementById("rkl-draw-stickers").innerHTML=["⭐","🌸","🦋","❤️","🌈","☀️","🎈","🐟","🍎","✨"].map(function(e){
+  return "<button onclick=\"rklDrawSticker('"+e+"',this)\">"+e+"</button>";}).join("");
+ document.getElementById("rkl-mix-colors").innerHTML=RKL_DRAW_COLORS.slice(0,8).map(function(c){
+  return "<button title='"+c[1]+"' style='background:"+c[0]+";color:#fff;text-shadow:0 1px 3px #000;font-size:17px' onclick=\"rklMixPick('"+c[0]+"','"+c[1]+"')\">"+c[1]+"</button>";}).join("");
+ var c=document.getElementById("rkl-draw-canvas"),x=c.getContext("2d"),drawing=false,last=null;
+ function pos(e){var r=c.getBoundingClientRect();var t=e.touches?e.touches[0]:e;
+  return {x:(t.clientX-r.left)*c.width/r.width,y:(t.clientY-r.top)*c.height/r.height};}
+ function start(e){var p=pos(e);e.preventDefault();
+  if(rklDraw.tool==="sticker"&&rklDraw.sticker){
+   x.font="72px sans-serif";x.textAlign="center";x.textBaseline="middle";
+   x.fillText(rklDraw.sticker,p.x,p.y);rklDraw.ink+=200;return;}
+  drawing=true;last=p;move(e);}
+ function move(e){if(!drawing)return;var p=pos(e);
+  x.strokeStyle=rklDraw.tool==="eraser"?rklDraw.bg:rklDraw.color;
+  x.lineWidth=rklDraw.tool==="eraser"?rklDraw.size*2:rklDraw.size;
+  x.lineCap="round";x.lineJoin="round";
+  x.beginPath();x.moveTo(last.x,last.y);x.lineTo(p.x,p.y);x.stroke();
+  rklDraw.ink+=Math.hypot(p.x-last.x,p.y-last.y)+2;last=p;e.preventDefault();}
+ function end(){drawing=false;}
+ c.addEventListener("touchstart",start,{passive:false});
+ c.addEventListener("touchmove",move,{passive:false});
+ c.addEventListener("touchend",end);
+ c.addEventListener("mousedown",start);c.addEventListener("mousemove",move);
+ c.addEventListener("mouseup",end);c.addEventListener("mouseleave",end);
+ rklDrawGuide();}
+
 /* PWA: installable + offline */
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
 rklFlushQueue();
 /* Init */
-rklInitBoard();rklCheckVerify();rklShowExamHistory();rklWelcome();rklAttendance();rklShowRevisions();rklInitCanvas();seqDailyGate();rklShowToday();rklShowParent();rklInitJourney();
+rklInitBoard();rklInitDrawing();rklCheckVerify();rklShowExamHistory();rklWelcome();rklAttendance();rklShowRevisions();rklInitCanvas();seqDailyGate();rklShowToday();rklShowParent();rklInitJourney();
 /* Floating background particles */
 (function(){var box=document.getElementById("bg-particles");if(!box)return;
 var shapes=["⭐","✨","🫧","●","🌸","🎈","☁️","💛"];
