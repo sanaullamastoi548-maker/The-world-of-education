@@ -151,6 +151,14 @@ button{box-shadow:0 4px 10px #0003;transition:transform .15s ease}button:active{
 .rkl-daily-words{font-size:44px;line-height:1.6}
 .rkl-daily-wordlist{font-size:22px;line-height:1.9;color:#fff9c4}
 .rkl-daily-ask{font-size:27px;font-weight:bold;color:#4a148c;margin:14px 0}
+.rkl-daily-group{margin:14px 0;padding:12px;border-radius:20px;border:3px solid}
+.rkl-daily-group h3{margin:4px 0 8px;font-size:24px}
+.rkl-daily-qarea{background:linear-gradient(180deg,#fffde7,#fff3e0);border:4px dashed #fb8c00;border-radius:22px;padding:16px;margin:14px 0;box-shadow:0 4px 14px #0002}
+.rkl-daily-qtitle{font-size:25px;font-weight:bold;color:#e65100}
+.rkl-sindhi-letters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.rkl-sindhi-letters button{font-size:42px;min-width:72px;min-height:72px;border-radius:20px;border:3px solid #2e7d32;background:#e8f5e9;font-weight:bold}
+.rkl-sindhi-letters button.done{background:#c8e6c9;border-color:#e65100}
+.rkl-sindhi-big{font-size:110px;line-height:1.4;font-weight:bold}
 .rkl-daily-done{background:#e8f5e9;border:3px solid #43a047;border-radius:20px;padding:16px;font-size:23px;font-weight:bold;color:#1b5e20;line-height:1.9}
 </style></head><body>
 <div id="bg-particles" aria-hidden="true"></div>
@@ -2177,6 +2185,47 @@ function rklQaFinishTest(){var box=document.getElementById("rkl-qa-test");var sc
    Date gate applies ONLY to new completions made through this daily system.
    Lessons already unlocked before keep working exactly as before. */
 var RKL_DAILY_ORDER=["english-book","gk-english","math-english","urdu-book","urdu-gk","urdu-math"];
+var RKL_DAILY_GROUPS=[
+ {id:"english",icon:"📘",title:"English",color:"#1565c0",bg:"#e3f2fd",subjects:["english-book","gk-english","math-english"]},
+ {id:"urdu",icon:"📙",title:"اردو",color:"#6a1b9a",bg:"#f3e5f5",subjects:["urdu-book","urdu-gk","urdu-math"]},
+ {id:"sindhi",icon:"📗",title:"سنڌي",color:"#2e7d32",bg:"#e8f5e9",subjects:["sindhi-book","sindhi-gk","sindhi-math"]}];
+var RKL_DAILY_META={
+ "english-book":{icon:"📖",group:"English",board:"linear-gradient(160deg,#0d47a1,#1565c0 55%,#082f66)",q:"English Questions ❓"},
+ "gk-english":{icon:"🌍",group:"English",board:"linear-gradient(160deg,#00695c,#00897b 55%,#004d40)",q:"General Knowledge Questions ❓"},
+ "math-english":{icon:"🔢",group:"English",board:"linear-gradient(160deg,#4a148c,#7b1fa2 55%,#311b92)",q:"Mathematics Questions ❓"},
+ "urdu-book":{icon:"📕",group:"اردو",board:"linear-gradient(160deg,#880e4f,#c2185b 55%,#560027)",q:"اردو سوالات ❓"},
+ "urdu-gk":{icon:"🌙",group:"اردو",board:"linear-gradient(160deg,#1b5e20,#43a047 55%,#144d1a)",q:"جنرل نالج سوالات ❓"},
+ "urdu-math":{icon:"🧮",group:"اردو",board:"linear-gradient(160deg,#e65100,#fb8c00 55%,#bf360c)",q:"ریاضی سوالات ❓"},
+ "sindhi-book":{name:"سنڌي پھريون ڪتاب",icon:"📗",group:"سنڌي",board:"linear-gradient(160deg,#1b5e20,#2e7d32 55%,#0d3311)",q:"سنڌي سوال ❓"},
+ "sindhi-gk":{name:"جنرل نالج سنڌي",icon:"🌿",group:"سنڌي",board:"linear-gradient(160deg,#006064,#00838f 55%,#00363a)",q:"سنڌي سوال ❓"},
+ "sindhi-math":{name:"رياضي سنڌي",icon:"🔢",group:"سنڌي",board:"linear-gradient(160deg,#33691e,#558b2f 55%,#1b330e)",q:"سنڌي سوال ❓"}};
+var RKL_SINDHI_LETTERS=["ا","ب","ٻ","ڀ","ت","ٿ","ٽ","ٺ"];
+function rklDailyName(k){return SEQ_SUBJECTS[k]?SEQ_SUBJECTS[k].name:RKL_DAILY_META[k].name;}
+function rklDailyTabs(){return RKL_DAILY_GROUPS.map(function(g){
+ var btns=g.subjects.map(function(k){var mark="";
+  if(SEQ_SUBJECTS[k]){var e=rklDailyEntry(k);mark=e.done?" ✅":(seqDailyGateInfo(k,e.idx)?" 🔒":"");}
+  else mark=" 🔜";
+  return "<button class='"+(k===rklDailySubject?"sel":"")+"' style='border-color:"+g.color+"' onclick=\"rklDailySelect('"+k+"')\">"+RKL_DAILY_META[k].icon+" "+rklEsc(rklDailyName(k))+mark+"</button>";}).join("");
+ return "<div class='rkl-daily-group' style='background:"+g.bg+";border-color:"+g.color+"'><h3 style='color:"+g.color+"'>"+g.icon+" "+g.title+"</h3><div class='rkl-daily-tabs'>"+btns+"</div></div>";}).join("");}
+function rklSindhiTap(letter,btn){var done=[];try{done=JSON.parse(localStorage.getItem("rkl_sindhi_letters")||"[]");}catch(e){}
+ if(done.indexOf(letter)<0)done.push(letter);localStorage.setItem("rkl_sindhi_letters",JSON.stringify(done));
+ var big=document.getElementById("rkl-sindhi-big");if(big)big.textContent=letter;
+ if(btn)btn.classList.add("done");
+ var c=document.getElementById("rkl-sindhi-count");if(c)c.textContent="مشق ٿيل اکر: "+done.length+" / "+RKL_SINDHI_LETTERS.length;
+ if(done.length>=RKL_SINDHI_LETTERS.length&&typeof rklAward==="function")rklAward("🌸 شاباش! 🏆","سنڌي اکرن جي مشق مڪمل!");}
+function rklShowSindhiDaily(box,head){var meta=RKL_DAILY_META[rklDailySubject];
+ var done=[];try{done=JSON.parse(localStorage.getItem("rkl_sindhi_letters")||"[]");}catch(e){}
+ box.innerHTML=head+"<div class='rkl-daily-board' style='background:"+meta.board+"'>"+
+  "<div style='font-size:22px'>👩‍🏫 استاد جو بورڊ — "+meta.icon+" "+rklEsc(meta.name)+"</div>"+
+  "<div style='font-size:30px;font-weight:bold;line-height:1.9'>جلد آرہا ہے 🔜<br>سنڌي ڪتاب جا صفحا ۽ صاف سنڌي آواز اچڻ تي سبق شروع ٿيندا</div>"+
+  "<div class='rkl-sindhi-big' id='rkl-sindhi-big'>ا</div>"+
+  "<div style='font-size:22px'>هيٺ ڏنل اکر دٻايو ۽ بورڊ تي ڏسو 👇</div></div>"+
+  "<div class='rkl-sindhi-letters'>"+RKL_SINDHI_LETTERS.map(function(l){
+   return "<button class='"+(done.indexOf(l)>=0?"done":"")+"' onclick=\"rklSindhiTap('"+l+"',this)\">"+l+"</button>";}).join("")+"</div>"+
+  "<p class='rkl-p' id='rkl-sindhi-count'>مشق ٿيل اکر: "+done.length+" / "+RKL_SINDHI_LETTERS.length+"</p>"+
+  "<div class='rkl-daily-qarea'><div class='rkl-daily-qtitle'>"+meta.q+"</div>"+
+  "<p class='rkl-p'>اڄ جو سوال: بورڊ تي ڪهڙو اکر ڏٺو؟ اکر دٻائي مشق ڪريو ⭐</p></div>";}
+
 var RKL_DAILY_V={"english-book":6,"gk-english":7,"math-english":8,"urdu-book":9,"urdu-gk":10,"urdu-math":11};
 var rklDailySubject="english-book",rklDailyQuiz=null,rklDailyAnim=null;
 function rklDailyState(){var st=null;try{st=JSON.parse(localStorage.getItem("rkl_daily")||"null");}catch(e){}
@@ -2196,18 +2245,16 @@ function rklDailyAudioSrc(subject,page){if(!page||!page.img)return "";
 function rklDailySelect(subject){rklDailySubject=subject;rklDailyQuiz=null;rklShowDaily();}
 function rklShowDaily(){var box=document.getElementById("rkl-daily");if(!box)return;
  var s=rklStudent();var today=rklDatePlus(0);
- var tabs=RKL_DAILY_ORDER.map(function(k){var e=rklDailyEntry(k);
-  var mark=e.done?" ✅":(seqDailyGateInfo(k,e.idx)?" 🔒":"");
-  return "<button class='"+(k===rklDailySubject?"sel":"")+"' onclick=\"rklDailySelect('"+k+"')\">"+
-   rklEsc(SEQ_SUBJECTS[k].name)+mark+"</button>";}).join("");
- var subject=rklDailySubject,meta=SEQ_SUBJECTS[subject],pages=meta.pages();
- var e=rklDailyEntry(subject),idx=e.idx,page=pages[idx]||{};
- var gate=seqDailyGateInfo(subject,idx);
+ var tabs=rklDailyTabs();
+ var subject=rklDailySubject,meta=SEQ_SUBJECTS[subject]||RKL_DAILY_META[subject],pages=SEQ_SUBJECTS[subject]?meta.pages():[];
+ var e=SEQ_SUBJECTS[subject]?rklDailyEntry(subject):{},idx=e.idx||0,page=pages[idx]||{};
+ var gate=SEQ_SUBJECTS[subject]?seqDailyGateInfo(subject,idx):null;
  var head="<div class='rkl-title'>🗓️ آج کا بورڈ سبق — Daily Board Lesson</div>"+
   "<p class='rkl-p'>ہر روز ہر مضمون کا <b>ایک سبق</b>۔ حاضری والا بچہ آج کا سبق سنے، سمجھ آئے تو سوال دے، اگلا سبق کل ملے گا 🌅</p>"+
   (s?"<p class='rkl-p'>✅ حاضری لگ گئی، <b>"+rklEsc(s.name)+"</b>! آج کا سبق آپ کے لیے حاضر ہے 🎒</p>"
     :"<p class='rkl-p'>📝 داخلہ کریں تو حاضری لگے گی اور رپورٹ استاد کو جائے گی۔ سبق ابھی بھی سن سکتے ہیں۔</p>")+
-  "<div class='rkl-daily-tabs'>"+tabs+"</div>";
+  tabs;
+ if(!SEQ_SUBJECTS[subject]){rklShowSindhiDaily(box,head);return;}
  var completedToday=Object.keys(seqSubjectProgress(subject).completed||{}).some(function(k){
   return seqSubjectProgress(subject).completed[k]===today;});
  if(e.done||gate||completedToday){
@@ -2217,7 +2264,7 @@ function rklShowDaily(){var box=document.getElementById("rkl-daily");if(!box)ret
  if(seqIsCompleted(subject,idx)&&idx>=pages.length-1){
   box.innerHTML=head+"<div class='rkl-daily-done'>🎉 مبارک ہو! "+rklEsc(meta.name)+" کتاب مکمل ہو گئی 🏆</div>";return;}
  var words=(page.words||[]).slice(0,6);
- var board="<div class='rkl-daily-board'><div style='font-size:20px'>👩‍🏫 استاد کا بورڈ — "+rklEsc(meta.name)+"</div>"+
+ var dm=RKL_DAILY_META[subject];var board="<div class='rkl-daily-board' style='background:"+dm.board+"'><div style='font-size:22px'>👩‍🏫 استاد کا بورڈ — "+dm.icon+" "+rklEsc(meta.name)+" ("+dm.group+")</div>"+
   "<div class='rkl-daily-lesson' id='rkl-daily-title'></div>"+
   "<div class='rkl-daily-words'>"+words.map(function(w){return rklEsc(w[0]);}).join(" ")+"</div>"+
   "<div class='rkl-daily-wordlist'>"+words.map(function(w){
@@ -2230,7 +2277,7 @@ function rklShowDaily(){var box=document.getElementById("rkl-daily");if(!box)ret
   :"<p class='rkl-p'>پہلے سبق سنیں 👂 پھر استاد پوچھیں گی: کیا سبق سمجھ آیا؟</p>";
  box.innerHTML=head+board+
   "<button class='rkl-btn rkl-bigbtn' onclick='rklDailyListen(this)'>🔊 آج کا سبق سنیں — Listen</button>"+
-  "<div id='rkl-daily-ask'>"+ask+"</div><div id='rkl-daily-quiz'></div>";
+  "<div class='rkl-daily-qarea'><div class='rkl-daily-qtitle'>❓ سوالوں کا خاص خانہ — "+dm.q+"</div><div id='rkl-daily-ask'>"+ask+"</div><div id='rkl-daily-quiz'></div></div>";
  rklDailyWriteBoard(page.title||("سبق نمبر "+(idx+1)));}
 function rklDailyWriteBoard(text){var el=document.getElementById("rkl-daily-title");if(!el)return;
  if(rklDailyAnim)clearInterval(rklDailyAnim);var i=0;el.textContent="";
