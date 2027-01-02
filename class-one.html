@@ -94,6 +94,26 @@ button{box-shadow:0 4px 10px #0003;transition:transform .15s ease}button:active{
 .rkl-vocab .em{display:block;font-size:40px}
 .rkl-story{text-align:right;font-size:19px;line-height:2;background:#fffdf7;border:2px dashed #ab47bc;border-radius:18px;padding:14px;margin-top:10px}
 #rkl-cert-canvas{max-width:100%;border-radius:16px;border:3px solid #ff9800;margin-top:12px;background:#fff}
+
+/* Teacher board + child board test + award */
+.rkl-board{background:linear-gradient(160deg,#1b5e20,#2e7d32 55%,#144d1a);border:10px solid #8d6e63;border-radius:18px;padding:10px;box-shadow:inset 0 0 40px #0006,0 6px 18px #0003}
+.rkl-board canvas{width:100%;height:auto;display:block;border-radius:8px;touch-action:none}
+.rkl-board-btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.rkl-board-btns button{background:#fff8e1;color:#2e7d32;border:3px solid #2e7d32;font-size:24px;min-width:58px;padding:10px 14px;border-radius:18px}
+.rkl-board-btns button.sel{background:#c8e6c9;border-color:#e65100;color:#e65100}
+#rkl-award{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#0007;padding:18px}
+#rkl-award.hidden{display:none!important}
+.rkl-award-card{position:relative;background:linear-gradient(180deg,#fff,#fff3e0);border:5px solid #ff9800;border-radius:30px;padding:28px 20px;max-width:420px;width:100%;text-align:center;box-shadow:0 14px 40px #0006;animation:rklAwardPop .45s ease}
+@keyframes rklAwardPop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.rkl-award-flowers{font-size:54px;line-height:1.3;animation:rklAwardWiggle 1s ease infinite alternate}
+@keyframes rklAwardWiggle{from{transform:rotate(-3deg) scale(1)}to{transform:rotate(3deg) scale(1.08)}}
+.rkl-award-title{font-size:32px;font-weight:bold;color:#e65100;line-height:1.6}
+.rkl-award-msg{font-size:21px;line-height:1.9;color:#37474f}
+.rkl-confetti{position:absolute;top:-10px;font-size:26px;pointer-events:none;animation:rklConfettiFall 2.8s ease-in forwards}
+@keyframes rklConfettiFall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(430px) rotate(540deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.rkl-confetti,.rkl-award-flowers,.rkl-award-card{animation:none}}
+.rkl-marks{text-align:right}
+.rkl-mark-row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#fff8e1;border:2px solid #ffcc80;border-radius:16px;padding:10px 12px;margin:8px 0;font-size:18px;line-height:1.8}
 </style></head><body>
 <div id="bg-particles" aria-hidden="true"></div>
 <h1>Class One</h1><p>تعليم جي دنيا — Taleem Ji Dunya</p>
@@ -114,6 +134,28 @@ button{box-shadow:0 4px 10px #0003;transition:transform .15s ease}button:active{
 <div id="rkl-parent" class="rkl-box"></div>
 <div id="rkl-journey" class="rkl-box"></div>
 <div id="rkl-mission" class="rkl-box"></div>
+<div class="rkl-box"><div class="rkl-title">👩‍🏫 استاد کا بورڈ — Teacher Board</div>
+<p class="rkl-p">استاد بورڈ پر لکھ کر سمجھاتی ہیں۔ حرف یا لفظ چنیں، پھر بٹن دبائیں — لکھائی آہستہ آہستہ بورڈ پر آئے گی اور آواز بھی آئے گی 🔊</p>
+<div class="rkl-board-btns" id="rkl-board-btns"></div>
+<div class="rkl-board"><canvas id="rkl-teacher-board" width="520" height="340"></canvas></div>
+<button class="rkl-btn rkl-bigbtn" onclick="rklTeacherWrite()">استاد لکھ کر سمجھائیں ✍️🔊</button>
+<div id="rkl-teacher-msg" class="rkl-msg"></div></div>
+<div class="rkl-box"><div class="rkl-title">🧑‍🎓 بچے کا بورڈ ٹیسٹ — Board Test</div>
+<p class="rkl-p">بچے کا نام چنیں، استاد جو کہیں وہ بورڈ پر انگلی سے لکھ کر دکھائیں۔ مکمل کرنے پر پھولوں کا ایوارڈ ملے گا 🌸🏆</p>
+<label>بچے کا نام — Child name<input id="rkl-board-name" type="text" placeholder="نام لکھیں"></label>
+<div id="rkl-board-prompt" class="rkl-p" style="font-size:24px;font-weight:bold;color:#6a1b9a"></div>
+<div class="rkl-board"><canvas id="rkl-child-board" width="520" height="380"></canvas></div>
+<button class="rkl-btn rkl-grey" onclick="rklBoardClear()">صاف کریں 🧽</button>
+<button class="rkl-btn rkl-en" onclick="rklBoardNewPrompt()">نیا سوال 🔁</button>
+<button class="rkl-btn" onclick="rklBoardDone()">مکمل — استاد کو دکھائیں ✅</button>
+<div id="rkl-board-msg" class="rkl-msg"></div></div>
+<div id="rkl-award" class="hidden" onclick="rklHideAward()"><div class="rkl-award-card" id="rkl-award-card">
+<div class="rkl-award-flowers">🌸🏆🌼</div>
+<div class="rkl-award-title" id="rkl-award-title">شاباش!</div>
+<div class="rkl-award-msg" id="rkl-award-msg"></div>
+<button class="rkl-btn rkl-bigbtn" onclick="rklHideAward()">شکریہ استاد جی ❤️</button>
+</div></div>
+
 <div class="rkl-box"><div class="rkl-title">🗣️ بولنے کی مشق — Speaking Practice</div>
 <p class="rkl-p">پہلے سنیں، پھر خود بول کر ریکارڈ کریں اور اپنی آواز سنیں 🎤</p>
 <div id="rkl-speak"></div></div>
@@ -1136,6 +1178,7 @@ var stars=rklQuiz.correct;var s=rklStudent();
 var subjectName=rklQuiz.subject==="english"?"English":"اردو";
 box.innerHTML="<div class='rkl-title'>🎉 شاباش!</div><div class='rkl-stars'>"+"⭐".repeat(stars)+"</div><p class='rkl-p'>درست جواب: "+rklQuiz.correct+" / 5<br>آپ نے "+stars+" ستارے جیتے!</p>";
 rklAddStars(stars);
+if(rklQuiz.correct>=4)rklAward("🌸 شاباش! 🏆","سوال مکمل! درست جواب: "+rklQuiz.correct+" / 5 — پھولوں کا ایوارڈ 🌼⭐");
 var next=rklDatePlus(rklQuiz.wrong.length?1:3);
 var revs=[];try{revs=JSON.parse(localStorage.getItem("rkl_revisions")||"[]");}catch(e){}
 revs.push({subject:subjectName,lessonNo:1,nextDate:next,wrongWords:rklQuiz.wrong.join(", ")});
@@ -1269,6 +1312,7 @@ function seqFinishQuiz(){var subject=seqQuiz.subject,idx=seqQuiz.idx,mode=seqQui
  var total=SEQ_SUBJECTS[subject].pages().length;
  var next=seqComplete(subject,idx,total);
  rklAddStars(2);
+ rklAward("🌸 سبق پاس! 🏆","شاباش! اگلا سبق کھل گیا — پھولوں کا ایوارڈ اور 2 ستارے ⭐⭐");
  var revs=[];try{revs=JSON.parse(localStorage.getItem("rkl_revisions")||"[]");}catch(e){}
  revs.push({subject:SEQ_SUBJECTS[subject].name,lessonNo:idx+1,nextDate:rklDatePlus(1),wrongWords:""});
  localStorage.setItem("rkl_revisions",JSON.stringify(revs));rklShowRevisions();rklShowToday();
@@ -1341,6 +1385,7 @@ function rklShowParent(){var box=document.getElementById("rkl-parent");if(!box)r
   "<p class='rkl-p'>بچہ: <b>"+rklEsc(s?s.name:"داخلہ باقی ہے")+"</b> — ستارے: ⭐ "+rklStars()+
   "<br>آخری حاضری: "+rklEsc(localStorage.getItem("rkl_attendance")||"ابھی نہیں")+"</p>"+rows+
   "<div class='rkl-title' style='font-size:20px'>🎯 مشق درکار الفاظ</div>"+weakHtml+
+  rklExamMarksHtml()+
   "<div style='margin-top:14px;border-top:2px dashed #ccc;padding-top:10px'><p class='rkl-p'>🔐 والدین PIN (4 ہندسے) — بچوں سے پینل چھپانے کے لیے</p>"+
   "<input id='rkl-pin-set' type='password' inputmode='numeric' maxlength='4' placeholder='نیا PIN' style='font-size:22px;text-align:center;width:45%;padding:8px;border-radius:14px'> "+
   "<button class='rkl-btn' onclick='rklSetPin()'>PIN لگائیں</button> "+
@@ -1364,7 +1409,7 @@ function rklGameAnswer(btn,choice){var q=rklGame.qs[rklGame.i];
  if(choice===q.word){rklGame.score++;rklWeakCorrect(q);}else{btn.classList.add("wrong");rklWeakAdd(q);}
  rklGame.i++;setTimeout(function(){if(rklGame.i<5)rklShowGame();else{
   document.getElementById("rkl-game").innerHTML="<div class='rkl-title'>🎉 کھیل مکمل!</div><p class='rkl-p'>نمبر: "+rklGame.score+" / 5</p>";
-  rklAddStars(rklGame.score);localStorage.setItem("rkl_mission_game",rklDatePlus(0));rklShowParent();rklShowJourney();}},1100);}
+  rklAddStars(rklGame.score);localStorage.setItem("rkl_mission_game",rklDatePlus(0));if(rklGame.score>=4)rklAward("🌸 کھیل جیت لیا! 🏆","نمبر: "+rklGame.score+" / 5 — پھولوں کا ایوارڈ 🌼");rklShowParent();rklShowJourney();}},1100);}
 
 
 /* ===== Journey, mission, speaking, stories, akhlaq, vocab, listening, guidance, certificate ===== */
@@ -1640,9 +1685,12 @@ function rklFinishExam(){var box=document.getElementById("rkl-exam");var pct=Mat
  var grade=pct>=90?"A+":pct>=80?"A":pct>=70?"B":pct>=60?"C":pct>=50?"D":"مزید مشق 💪";
  box.innerHTML="<div class='rkl-title'>🎉 امتحان مکمل!</div><div class='rkl-stars'>"+"⭐".repeat(rklExam.correct)+"</div>"+
  "<p class='rkl-p'>نمبر: "+rklExam.correct+" / 10 — "+pct+"٪<br>گریڈ: <b>"+grade+"</b></p>";
- var hs=rklExamHistory();hs.push({date:rklDatePlus(0),kind:rklExam.kind,total:10,correct:rklExam.correct,pct:pct,grade:grade});
+ var s=rklStudent();
+ var hs=rklExamHistory();hs.push({date:rklDatePlus(0),name:s?s.name:"",kind:rklExam.kind,total:10,correct:rklExam.correct,pct:pct,grade:grade});
  localStorage.setItem("rkl_exams",JSON.stringify(hs.slice(-30)));rklShowExamHistory();
- rklAddStars(rklExam.correct);var s=rklStudent();
+ rklAddStars(rklExam.correct);
+ if(pct>=60)rklAward("🌸 امتحان پاس! 🏆","نمبر: "+rklExam.correct+" / 10 ("+pct+"٪) — گریڈ "+grade+" — "+rklExamBadge(pct));
+ if(typeof rklShowParent==="function")rklShowParent();
  if(s)rklPost({type:"quiz",exam:true,examKind:rklExam.kind,studentId:s.mobile,name:s.name,subject:"امتحان - "+rklExam.kind,lessonNo:0,total:10,correct:rklExam.correct,wrongWords:rklExam.wrong.join(", "),stars:rklExam.correct});}
 /* Certificate number + verification (local only; real verification needs server record) */
 function rklNextCertNo(){var n=(parseInt(localStorage.getItem("rkl_cert_counter")||"0",10)||0)+1;
@@ -1685,11 +1733,154 @@ function rklUnlockParent(){var v=(document.getElementById("rkl-pin-input")||{}).
 function rklRemovePin(){localStorage.removeItem("rkl_parent_pin_hash");sessionStorage.removeItem("rkl_parent_unlocked");rklShowParent();}
 function rklLockParent(){sessionStorage.removeItem("rkl_parent_unlocked");rklShowParent();}
 
+
+/* ===== Teacher board, child board test, flower award, exam marks ===== */
+function rklAward(title,msg){var box=document.getElementById("rkl-award");if(!box)return;
+ document.getElementById("rkl-award-title").textContent=title||"شاباش! 🎉";
+ document.getElementById("rkl-award-msg").textContent=msg||"";
+ var card=document.getElementById("rkl-award-card");
+ card.querySelectorAll(".rkl-confetti").forEach(function(e){e.remove();});
+ var pieces=["🌸","⭐","🎉","🌼","✨","💛","🎈"];
+ for(var i=0;i<28;i++){var sp=document.createElement("span");sp.className="rkl-confetti";
+  sp.textContent=pieces[i%pieces.length];sp.style.left=(Math.random()*94)+"%";
+  sp.style.animationDelay=(Math.random()*0.7)+"s";sp.style.fontSize=(18+Math.random()*20)+"px";
+  card.appendChild(sp);}
+ box.classList.remove("hidden");
+ clearTimeout(rklAward._t);rklAward._t=setTimeout(rklHideAward,6000);}
+function rklHideAward(){var box=document.getElementById("rkl-award");if(box)box.classList.add("hidden");}
+function rklTeacherSay(urdu,english){try{
+ var voices=speechSynthesis.getVoices?speechSynthesis.getVoices():[];
+ var v=voices.filter(function(x){return /^ur/i.test(x.lang);})[0]||
+       voices.filter(function(x){return /^hi/i.test(x.lang);})[0];
+ speechSynthesis.cancel();
+ if(urdu){var u=new SpeechSynthesisUtterance(urdu);u.lang=v?v.lang:"ur-PK";if(v)u.voice=v;u.rate=.82;speechSynthesis.speak(u);}
+ if(english){var e=new SpeechSynthesisUtterance(english);e.lang="en-US";e.rate=.85;speechSynthesis.speak(e);}
+ }catch(err){}}
+var RKL_BOARD_ITEMS=[
+ {label:"A",write:"A",sub:"🍎 A for apple",say:"پیارے بچو، یہ حرف اے ہے۔ اے فار ایپل، سیب۔",en:"A for apple."},
+ {label:"B",write:"B",sub:"⚽ B for ball",say:"پیارے بچو، یہ حرف بی ہے۔ بی فار بال، گیند۔",en:"B for ball."},
+ {label:"C",write:"C",sub:"🐱 C for cat",say:"پیارے بچو، یہ حرف سی ہے۔ سی فار کیٹ، بلی۔",en:"C for cat."},
+ {label:"ب",write:"ب",sub:"🦆 ب سے بطخ",say:"پیارے بچو، یہ حرف ب ہے۔ ب سے بطخ۔",en:""},
+ {label:"پ",write:"پ",sub:"🍃 پ سے پتا",say:"پیارے بچو، یہ حرف پ ہے۔ پ سے پتا۔",en:""},
+ {label:"ت",write:"ت",sub:"🦋 ت سے تتلی",say:"پیارے بچو، یہ حرف ت ہے۔ ت سے تتلی۔",en:""},
+ {label:"1",write:"1",sub:"🍎 ایک — One",say:"پیارے بچو، یہ نمبر ایک ہے۔ ایک سیب۔",en:"One."},
+ {label:"2",write:"2",sub:"🍎🍎 دو — Two",say:"پیارے بچو، یہ نمبر دو ہے۔ دو سیب۔",en:"Two."},
+ {label:"3",write:"3",sub:"⭐⭐⭐ تین — Three",say:"پیارے بچو، یہ نمبر تین ہے۔ تین ستارے۔",en:"Three."},
+ {label:"apple",write:"apple",sub:"🍎 سیب",say:"پیارے بچو، یہ لفظ ایپل ہے، مطلب سیب۔",en:"Apple."},
+ {label:"کتاب",write:"کتاب",sub:"📚 کتاب",say:"پیارے بچو، یہ لفظ کتاب ہے۔ ہم روز کتاب پڑھتے ہیں۔",en:""}];
+var rklBoardItem=RKL_BOARD_ITEMS[0],rklBoardAnim=null;
+function rklBoardBg(x,w,h){var g=x.createLinearGradient(0,0,w,h);
+ g.addColorStop(0,"#1b5e20");g.addColorStop(.55,"#2e7d32");g.addColorStop(1,"#144d1a");
+ x.fillStyle=g;x.fillRect(0,0,w,h);
+ x.strokeStyle="rgba(255,255,255,.25)";x.lineWidth=2;
+ for(var i=1;i<4;i++){x.beginPath();x.moveTo(16,h*i/4);x.lineTo(w-16,h*i/4);x.stroke();}}
+function rklDrawTeacherBoard(progress){var c=document.getElementById("rkl-teacher-board");if(!c)return;
+ var x=c.getContext("2d"),w=c.width,h=c.height,it=rklBoardItem;
+ rklBoardBg(x,w,h);
+ x.fillStyle="#fffde7";x.textAlign="center";x.textBaseline="middle";
+ x.font="bold 30px sans-serif";x.fillText("👩‍🏫 استاد کا بورڈ",w/2,38);
+ var rtl=/[\u0600-\u06FF]/.test(it.write);
+ var fontSize=it.write.length>2?92:150;
+ x.font="bold "+fontSize+"px sans-serif";
+ var tw=x.measureText(it.write).width;
+ x.save();x.beginPath();
+ var reveal=Math.max(0,Math.min(1,progress))* (tw+30);
+ if(rtl)x.rect(w/2+tw/2+15-reveal,70,reveal,190);else x.rect(w/2-tw/2-15,70,reveal,190);
+ x.clip();x.shadowColor="rgba(255,255,255,.8)";x.shadowBlur=3;
+ x.fillText(it.write,w/2,165);x.restore();
+ if(progress>0&&progress<1){var cx=rtl?w/2+tw/2+15-reveal:w/2-tw/2-15+reveal;
+  x.font="34px sans-serif";x.fillText("✏️",cx,250);}
+ if(progress>=1){x.strokeStyle="#ffecb3";x.lineWidth=5;x.lineCap="round";
+  x.beginPath();x.moveTo(w/2-tw/2,242);x.lineTo(w/2+tw/2,242);x.stroke();
+  x.font="bold 40px sans-serif";x.fillStyle="#fff9c4";x.fillText(it.sub,w/2,292);}}
+function rklSelectBoardItem(i,btn){rklBoardItem=RKL_BOARD_ITEMS[i];
+ document.querySelectorAll("#rkl-board-btns button").forEach(function(b){b.classList.remove("sel");});
+ if(btn)btn.classList.add("sel");rklDrawTeacherBoard(1);
+ document.getElementById("rkl-teacher-msg").textContent="اب بٹن دبائیں، استاد لکھ کر سمجھائیں گی 👩‍🏫";}
+function rklTeacherWrite(){var start=null;
+ document.getElementById("rkl-teacher-msg").textContent="غور سے دیکھیں اور سنیں بچو 👀👂";
+ rklTeacherSay(rklBoardItem.say,rklBoardItem.en);
+ if(rklBoardAnim)cancelAnimationFrame(rklBoardAnim);
+ function step(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/1900);
+  rklDrawTeacherBoard(p);if(p<1)rklBoardAnim=requestAnimationFrame(step);
+  else document.getElementById("rkl-teacher-msg").textContent="اب آپ کی باری! نیچے بورڈ ٹیسٹ میں یہی لکھ کر دکھائیں ✍️🌸";}
+ rklBoardAnim=requestAnimationFrame(step);}
+/* Child board test */
+var rklBoardPrompt=null,rklBoardInk=0;
+function rklBoardGuide(){var c=document.getElementById("rkl-child-board");if(!c)return;
+ var x=c.getContext("2d");rklBoardBg(x,c.width,c.height);rklBoardInk=0;
+ if(rklBoardPrompt){x.font="bold 150px sans-serif";x.textAlign="center";x.textBaseline="middle";
+  x.fillStyle="rgba(255,255,255,.16)";x.fillText(rklBoardPrompt.write,c.width/2,c.height/2);}}
+function rklBoardClear(){rklBoardGuide();
+ document.getElementById("rkl-board-msg").textContent="بورڈ صاف ہو گیا، اب لکھیں ✍️";}
+function rklBoardNewPrompt(){rklBoardPrompt=RKL_BOARD_ITEMS[Math.floor(Math.random()*RKL_BOARD_ITEMS.length)];
+ var s=rklStudent();var nameEl=document.getElementById("rkl-board-name");
+ if(nameEl&&s&&!nameEl.value)nameEl.value=s.name;
+ var name=(nameEl&&nameEl.value.trim())||(s?s.name:"پیارے بچے");
+ document.getElementById("rkl-board-prompt").textContent="👩‍🏫 "+name+"، بورڈ پر لکھ کر دکھاؤ: "+rklBoardPrompt.write+"  ("+rklBoardPrompt.sub+")";
+ rklBoardGuide();
+ document.getElementById("rkl-board-msg").textContent="";
+ rklTeacherSay(name+"، بورڈ پر لکھ کر دکھاؤ۔","");}
+function rklBoardDone(){var s=rklStudent();
+ var nameEl=document.getElementById("rkl-board-name");
+ var name=(nameEl&&nameEl.value.trim())||(s?s.name:"");
+ if(!name){document.getElementById("rkl-board-msg").textContent="پہلے بچے کا نام لکھیں 🙂";if(nameEl)nameEl.focus();return;}
+ if(!rklBoardPrompt)rklBoardNewPrompt();
+ if(rklBoardInk<120){document.getElementById("rkl-board-msg").textContent="ابھی لکھائی کم ہے، بورڈ پر بڑا بڑا لکھیں پھر مکمل دبائیں ✍️";
+  rklTeacherSay(name+"، بورڈ پر بڑا بڑا لکھو۔","");return;}
+ rklAddStars(2);
+ rklAward("🌸 شاباش "+name+"! 🏆","بورڈ ٹیسٹ مکمل! آپ کو پھولوں کا ایوارڈ اور 2 ستارے ملے ⭐⭐");
+ rklTeacherSay("شاباش "+name+"! بہت خوب لکھا۔ آپ کو پھولوں کا ایوارڈ ملا۔","Well done!");
+ document.getElementById("rkl-board-msg").textContent="🎉 شاباش "+name+"! بورڈ ٹیسٹ مکمل، 2 ستارے اور پھول ایوارڈ 🌸⭐⭐";
+ var hist=[];try{hist=JSON.parse(localStorage.getItem("rkl_board_tests")||"[]");}catch(e){}
+ hist.push({date:rklDatePlus(0),name:name,prompt:rklBoardPrompt.write,stars:2});
+ localStorage.setItem("rkl_board_tests",JSON.stringify(hist.slice(-30)));
+ if(s)rklPost({type:"lesson",studentId:s.mobile,name:name,className:s.className||"Class One",
+  subject:"بورڈ ٹیسٹ Board Test",lessonNo:0,lessonName:"بورڈ پر لکھا: "+rklBoardPrompt.write,completed:"ہاں"});}
+function rklInitChildBoard(){var c=document.getElementById("rkl-child-board");if(!c)return;
+ var x=c.getContext("2d"),drawing=false,last=null;
+ function pos(e){var r=c.getBoundingClientRect();var t=e.touches?e.touches[0]:e;
+  return {x:(t.clientX-r.left)*c.width/r.width,y:(t.clientY-r.top)*c.height/r.height};}
+ function start(e){drawing=true;last=pos(e);e.preventDefault();}
+ function move(e){if(!drawing)return;var p=pos(e);
+  x.strokeStyle="#fffde7";x.lineWidth=10;x.lineCap="round";x.lineJoin="round";
+  x.shadowColor="rgba(255,255,255,.7)";x.shadowBlur=2;
+  x.beginPath();x.moveTo(last.x,last.y);x.lineTo(p.x,p.y);x.stroke();
+  rklBoardInk+=Math.hypot(p.x-last.x,p.y-last.y);last=p;e.preventDefault();}
+ function end(){drawing=false;}
+ c.addEventListener("touchstart",start,{passive:false});
+ c.addEventListener("touchmove",move,{passive:false});
+ c.addEventListener("touchend",end);
+ c.addEventListener("mousedown",start);c.addEventListener("mousemove",move);
+ c.addEventListener("mouseup",end);c.addEventListener("mouseleave",end);}
+function rklInitBoard(){var btns=document.getElementById("rkl-board-btns");if(!btns)return;
+ btns.innerHTML=RKL_BOARD_ITEMS.map(function(it,i){
+  return "<button class='"+(i===0?"sel":"")+"' onclick='rklSelectBoardItem("+i+",this)'>"+rklEsc(it.label)+"</button>";}).join("");
+ rklDrawTeacherBoard(1);rklInitChildBoard();
+ var s=rklStudent();var nameEl=document.getElementById("rkl-board-name");
+ if(nameEl&&s)nameEl.value=s.name;
+ rklBoardPrompt=RKL_BOARD_ITEMS[0];
+ var name=s?s.name:"پیارے بچے";
+ document.getElementById("rkl-board-prompt").textContent="👩‍🏫 "+name+"، بورڈ پر لکھ کر دکھاؤ: "+rklBoardPrompt.write+"  ("+rklBoardPrompt.sub+")";
+ rklBoardGuide();}
+/* Exam marks for parent panel */
+function rklExamBadge(pct){return pct>=90?"🏆 ہوشیار بچہ":pct>=80?"🌟 بہت اچھا":pct>=70?"👍 اچھا":pct>=50?"💪 مزید مشق":"🌱 کوشش جاری رکھیں";}
+function rklExamMarksHtml(){var hs=rklExamHistory();var s=rklStudent();
+ if(!hs.length)return "<div class='rkl-title' style='font-size:20px'>📝 امتحانی نمبر</div><p class='rkl-p'>ابھی کوئی امتحان نہیں دیا۔</p>";
+ var best=Math.max.apply(null,hs.map(function(e){return e.pct||0;}));
+ var avg=Math.round(hs.reduce(function(a,e){return a+(e.pct||0);},0)/hs.length);
+ var rows=hs.slice(-10).reverse().map(function(e){
+  return "<div class='rkl-mark-row'><span><b>"+rklEsc(e.name||(s?s.name:"بچہ"))+"</b> — "+rklEsc(e.kind)+"<br><small>"+rklEsc(e.date)+"</small></span>"+
+   "<span>نمبر: <b>"+e.correct+" / "+e.total+"</b> ("+e.pct+"٪)<br>گریڈ "+rklEsc(e.grade)+" — "+rklExamBadge(e.pct)+"</span></div>";}).join("");
+ return "<div class='rkl-title' style='font-size:20px'>📝 امتحانی نمبر — Exam Marks</div>"+
+  "<p class='rkl-p'>بہترین نمبر: <b>"+best+"٪</b> "+rklExamBadge(best)+" — اوسط: <b>"+avg+"٪</b> — کل امتحان: "+hs.length+"</p>"+
+  "<div class='rkl-marks'>"+rows+"</div>";}
+
 /* PWA: installable + offline */
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
 rklFlushQueue();
 /* Init */
-rklCheckVerify();rklShowExamHistory();rklWelcome();rklAttendance();rklShowRevisions();rklInitCanvas();seqDailyGate();rklShowToday();rklShowParent();rklInitJourney();
+rklInitBoard();rklCheckVerify();rklShowExamHistory();rklWelcome();rklAttendance();rklShowRevisions();rklInitCanvas();seqDailyGate();rklShowToday();rklShowParent();rklInitJourney();
 /* Floating background particles */
 (function(){var box=document.getElementById("bg-particles");if(!box)return;
 var shapes=["⭐","✨","🫧","●","🌸","🎈","☁️","💛"];
