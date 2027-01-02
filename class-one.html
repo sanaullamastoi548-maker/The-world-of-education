@@ -143,6 +143,15 @@ button{box-shadow:0 4px 10px #0003;transition:transform .15s ease}button:active{
 .rkl-qa-card .rkl-btn{font-size:18px;padding:10px 14px;margin:4px}
 .rkl-qa-tick{background:#43a047!important}
 .rkl-qa-tick.off{background:#90a4ae!important}
+.rkl-daily-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.rkl-daily-tabs button{background:#fff8e1;color:#1b5e20;border:3px solid #43a047;font-size:18px;font-weight:bold;padding:10px 14px;border-radius:18px;min-height:56px}
+.rkl-daily-tabs button.sel{background:#c8e6c9;border-color:#e65100;color:#e65100}
+.rkl-daily-board{background:linear-gradient(160deg,#1b5e20,#2e7d32 55%,#144d1a);border:10px solid #8d6e63;border-radius:24px;padding:20px 14px;color:#fffde7;text-align:center;margin:12px 0;box-shadow:inset 0 0 40px #0006}
+.rkl-daily-lesson{font-size:30px;font-weight:bold;line-height:1.8}
+.rkl-daily-words{font-size:44px;line-height:1.6}
+.rkl-daily-wordlist{font-size:22px;line-height:1.9;color:#fff9c4}
+.rkl-daily-ask{font-size:27px;font-weight:bold;color:#4a148c;margin:14px 0}
+.rkl-daily-done{background:#e8f5e9;border:3px solid #43a047;border-radius:20px;padding:16px;font-size:23px;font-weight:bold;color:#1b5e20;line-height:1.9}
 </style></head><body>
 <div id="bg-particles" aria-hidden="true"></div>
 <h1>Class One</h1><p>تعليم جي دنيا — Taleem Ji Dunya</p>
@@ -160,6 +169,7 @@ button{box-shadow:0 4px 10px #0003;transition:transform .15s ease}button:active{
 <div id="rkl-welcome" class="rkl-box hidden"></div>
 <div id="rkl-daily-revision" class="rkl-box hidden"></div>
 <div id="rkl-today" class="rkl-box"></div>
+<div id="rkl-daily" class="rkl-box"></div>
 <div id="rkl-parent" class="rkl-box"></div>
 <div id="rkl-journey" class="rkl-box"></div>
 <div id="rkl-mission" class="rkl-box"></div>
@@ -1199,7 +1209,7 @@ var s={name:name,mobile:mobile,className:className,plan:plan};
 localStorage.setItem("rkl_student",JSON.stringify(s));
 rklPost({type:"admission",name:name,mobile:mobile,className:className,plan:plan});
 msg.textContent="مبارک ہو! داخلہ ہو گیا 🎉";
-rklWelcome();rklAttendance();seqDailyGate();rklShowParent();}
+rklWelcome();rklAttendance();seqDailyGate();rklShowParent();if(typeof rklShowDaily==="function")rklShowDaily();}
 function rklAttendance(){var s=rklStudent();if(!s)return;
 if(localStorage.getItem("rkl_attendance")==rklToday())return;
 localStorage.setItem("rkl_attendance",rklToday());
@@ -1298,7 +1308,9 @@ function seqProgress(){try{return JSON.parse(localStorage.getItem("rkl_progress"
 function seqSaveProgress(pr){localStorage.setItem("rkl_progress",JSON.stringify(pr));}
 function seqSubjectProgress(subject){var pr=seqProgress();if(!pr[subject])pr[subject]={unlocked:0,completed:{}};return pr[subject];}
 function seqUnlocked(subject){var s=seqSubjectProgress(subject);return (typeof s.unlocked==="number")?s.unlocked:0;}
-function seqIsLocked(subject,idx){return idx>seqUnlocked(subject);}
+function seqDailyGateInfo(subject,idx){var sp=seqSubjectProgress(subject);var g=sp.dailyGate;
+ return (g&&g.idx===idx&&rklDatePlus(0)<g.unlockDate)?g:null;}
+function seqIsLocked(subject,idx){if(seqDailyGateInfo(subject,idx))return true;return idx>seqUnlocked(subject);}
 function seqIsCompleted(subject,idx){var s=seqSubjectProgress(subject);return !!(s.completed&&s.completed[idx]);}
 function seqComplete(subject,idx,total){var pr=seqProgress();if(!pr[subject])pr[subject]={unlocked:0,completed:{}};
  if(!pr[subject].completed)pr[subject].completed={};
@@ -1309,7 +1321,8 @@ function seqComplete(subject,idx,total){var pr=seqProgress();if(!pr[subject])pr[
  return pr[subject].unlocked;}
 function seqDecorate(d,subject,idx,p){d.id="seq-"+subject+"-"+idx;
  if(seqIsLocked(subject,idx)){d.classList.add("locked");
-  d.innerHTML="<div class='seq-lock'>🔒</div><div class='seq-lock-text'>یہ سبق بند ہے — پہلے پچھلا سبق مکمل کریں<br>سبق نمبر "+(idx+1)+"</div>";
+  var dg=seqDailyGateInfo(subject,idx);
+  d.innerHTML="<div class='seq-lock'>🔒</div><div class='seq-lock-text'>"+(dg?"آج کا سبق مکمل ہو گیا — اگلا سبق کل کھلے گا 🌅<br>🔒 کل کھلے گا ("+dg.unlockDate+")":"یہ سبق بند ہے — پہلے پچھلا سبق مکمل کریں")+"<br>سبق نمبر "+(idx+1)+"</div>";
   return;}
  if(seqIsCompleted(subject,idx)){
   d.innerHTML+="<div><span class='seq-done'>✅ یہ سبق مکمل ہو گیا — شاباش!</span></div>";return;}
@@ -2159,11 +2172,141 @@ function rklQaFinishTest(){var box=document.getElementById("rkl-qa-test");var sc
  if(score>=4)rklAward("🌸 شاباش! 🏆","اہم سوالات ٹیسٹ پاس! نمبر: "+score+" / 5 — پھولوں کا ایوارڈ 🌼⭐");
  if(s)rklPost({type:"quiz",studentId:s.mobile,name:s.name,subject:"اہم سوالات - "+bookName,lessonNo:0,total:5,correct:score,wrongWords:rklQaTest.wrong.join(", "),stars:score});}
 
+
+/* ===== Daily board lesson: one lesson per subject per day =====
+   Date gate applies ONLY to new completions made through this daily system.
+   Lessons already unlocked before keep working exactly as before. */
+var RKL_DAILY_ORDER=["english-book","gk-english","math-english","urdu-book","urdu-gk","urdu-math"];
+var RKL_DAILY_V={"english-book":6,"gk-english":7,"math-english":8,"urdu-book":9,"urdu-gk":10,"urdu-math":11};
+var rklDailySubject="english-book",rklDailyQuiz=null,rklDailyAnim=null;
+function rklDailyState(){var st=null;try{st=JSON.parse(localStorage.getItem("rkl_daily")||"null");}catch(e){}
+ if(!st||st.date!==rklDatePlus(0))st={date:rklDatePlus(0),subjects:{}};
+ if(!st.subjects)st.subjects={};return st;}
+function rklDailySave(st){localStorage.setItem("rkl_daily",JSON.stringify(st));}
+function rklDailyEntry(subject){var st=rklDailyState();var e=st.subjects[subject]||{};
+ var pages=SEQ_SUBJECTS[subject].pages();var idx=seqUnlocked(subject);
+ if(idx>pages.length-1)idx=pages.length-1;
+ if(e.idx!==idx&&!e.done)e={idx:idx,repeats:0,listened:false,done:false};
+ e.idx=(typeof e.idx==="number")?e.idx:idx;e.repeats=e.repeats||0;
+ st.subjects[subject]=e;rklDailySave(st);return e;}
+function rklDailySet(subject,patch){var st=rklDailyState();var e=st.subjects[subject]||{};
+ Object.keys(patch).forEach(function(k){e[k]=patch[k];});st.subjects[subject]=e;rklDailySave(st);return e;}
+function rklDailyAudioSrc(subject,page){if(!page||!page.img)return "";
+ return encodeURI(page.img.replace("/page-","/audio/page-").replace(".jpg",".mp3"))+"?v="+(RKL_DAILY_V[subject]||6);}
+function rklDailySelect(subject){rklDailySubject=subject;rklDailyQuiz=null;rklShowDaily();}
+function rklShowDaily(){var box=document.getElementById("rkl-daily");if(!box)return;
+ var s=rklStudent();var today=rklDatePlus(0);
+ var tabs=RKL_DAILY_ORDER.map(function(k){var e=rklDailyEntry(k);
+  var mark=e.done?" ✅":(seqDailyGateInfo(k,e.idx)?" 🔒":"");
+  return "<button class='"+(k===rklDailySubject?"sel":"")+"' onclick=\"rklDailySelect('"+k+"')\">"+
+   rklEsc(SEQ_SUBJECTS[k].name)+mark+"</button>";}).join("");
+ var subject=rklDailySubject,meta=SEQ_SUBJECTS[subject],pages=meta.pages();
+ var e=rklDailyEntry(subject),idx=e.idx,page=pages[idx]||{};
+ var gate=seqDailyGateInfo(subject,idx);
+ var head="<div class='rkl-title'>🗓️ آج کا بورڈ سبق — Daily Board Lesson</div>"+
+  "<p class='rkl-p'>ہر روز ہر مضمون کا <b>ایک سبق</b>۔ حاضری والا بچہ آج کا سبق سنے، سمجھ آئے تو سوال دے، اگلا سبق کل ملے گا 🌅</p>"+
+  (s?"<p class='rkl-p'>✅ حاضری لگ گئی، <b>"+rklEsc(s.name)+"</b>! آج کا سبق آپ کے لیے حاضر ہے 🎒</p>"
+    :"<p class='rkl-p'>📝 داخلہ کریں تو حاضری لگے گی اور رپورٹ استاد کو جائے گی۔ سبق ابھی بھی سن سکتے ہیں۔</p>")+
+  "<div class='rkl-daily-tabs'>"+tabs+"</div>";
+ var completedToday=Object.keys(seqSubjectProgress(subject).completed||{}).some(function(k){
+  return seqSubjectProgress(subject).completed[k]===today;});
+ if(e.done||gate||completedToday){
+  box.innerHTML=head+"<div class='rkl-daily-done'>🎉 آج کا "+rklEsc(meta.name)+" سبق مکمل ہو گیا!<br>"+
+   "🔒 اگلا سبق کل کھلے گا 🌅<br><span style='font-size:19px'>کل نیا سبق ملے گا، آج کھیل، ڈرائنگ اور دہرائی کریں 🌸</span></div>";
+  return;}
+ if(seqIsCompleted(subject,idx)&&idx>=pages.length-1){
+  box.innerHTML=head+"<div class='rkl-daily-done'>🎉 مبارک ہو! "+rklEsc(meta.name)+" کتاب مکمل ہو گئی 🏆</div>";return;}
+ var words=(page.words||[]).slice(0,6);
+ var board="<div class='rkl-daily-board'><div style='font-size:20px'>👩‍🏫 استاد کا بورڈ — "+rklEsc(meta.name)+"</div>"+
+  "<div class='rkl-daily-lesson' id='rkl-daily-title'></div>"+
+  "<div class='rkl-daily-words'>"+words.map(function(w){return rklEsc(w[0]);}).join(" ")+"</div>"+
+  "<div class='rkl-daily-wordlist'>"+words.map(function(w){
+    return rklEsc(w[0])+" "+rklEsc(w[1])+" — "+rklEsc(w[3]);}).join("<br>")+"</div></div>";
+ var ask=e.listened?
+  "<div class='rkl-daily-ask'>کیا سبق سمجھ آیا؟ 🤔</div>"+
+  "<button class='rkl-btn rkl-bigbtn' onclick='rklDailyYes()'>جی ہاں ✅</button> "+
+  "<button class='rkl-btn rkl-grey rkl-bigbtn' onclick='rklDailyNo(this)'>نہیں، دوبارہ سنائیں 🔁</button>"+
+  (e.repeats?"<p class='rkl-p'>دوبارہ سنا: "+e.repeats+" بار 🔁 — جتنی بار چاہیں سنیں، کوئی جلدی نہیں ❤️</p>":"")
+  :"<p class='rkl-p'>پہلے سبق سنیں 👂 پھر استاد پوچھیں گی: کیا سبق سمجھ آیا؟</p>";
+ box.innerHTML=head+board+
+  "<button class='rkl-btn rkl-bigbtn' onclick='rklDailyListen(this)'>🔊 آج کا سبق سنیں — Listen</button>"+
+  "<div id='rkl-daily-ask'>"+ask+"</div><div id='rkl-daily-quiz'></div>";
+ rklDailyWriteBoard(page.title||("سبق نمبر "+(idx+1)));}
+function rklDailyWriteBoard(text){var el=document.getElementById("rkl-daily-title");if(!el)return;
+ if(rklDailyAnim)clearInterval(rklDailyAnim);var i=0;el.textContent="";
+ rklDailyAnim=setInterval(function(){i++;el.textContent=text.slice(0,i);
+  if(i>=text.length)clearInterval(rklDailyAnim);},55);}
+function rklDailyPlay(btn){var subject=rklDailySubject,e=rklDailyEntry(subject);
+ var page=SEQ_SUBJECTS[subject].pages()[e.idx]||{};
+ var src=rklDailyAudioSrc(subject,page);
+ if(src&&typeof playLesson==="function")playLesson(btn,src);
+ else rklTeacherSay("پیارے بچو، آج کا سبق ہے۔ "+(page.title||""),"");
+ rklDailyWriteBoard(page.title||("سبق نمبر "+(e.idx+1)));}
+function rklDailyListen(btn){rklDailyPlay(btn);
+ rklDailySet(rklDailySubject,{listened:true});rklDailyShowAsk();}
+function rklDailyNo(btn){var e=rklDailyEntry(rklDailySubject);
+ rklDailySet(rklDailySubject,{repeats:(e.repeats||0)+1,listened:true});
+ rklTeacherSay("کوئی بات نہیں پیارے بچو، سبق دوبارہ سنتے ہیں۔ غور سے سنیں۔","");
+ rklDailyPlay(btn);rklDailyShowAsk();}
+function rklDailyShowAsk(){var ask=document.getElementById("rkl-daily-ask");if(!ask)return;
+ var e=rklDailyEntry(rklDailySubject);
+ ask.innerHTML="<div class='rkl-daily-ask'>کیا سبق سمجھ آیا؟ 🤔</div>"+
+  "<button class='rkl-btn rkl-bigbtn' onclick='rklDailyYes()'>جی ہاں ✅</button> "+
+  "<button class='rkl-btn rkl-grey rkl-bigbtn' onclick='rklDailyNo(this)'>نہیں، دوبارہ سنائیں 🔁</button>"+
+  (e.repeats?"<p class='rkl-p'>دوبارہ سنا: "+e.repeats+" بار 🔁 — جتنی بار چاہیں سنیں، کوئی جلدی نہیں ❤️</p>":"");}
+function rklDailyYes(){var subject=rklDailySubject,e=rklDailyEntry(subject);
+ rklDailyQuiz={subject:subject,idx:e.idx,qs:seqMakeQuestions(subject,e.idx,"lesson"),i:0,correct:0,wrong:[]};
+ rklDailyShowQ();}
+function rklDailyShowQ(){var box=document.getElementById("rkl-daily-quiz");if(!box||!rklDailyQuiz)return;
+ var q=rklDailyQuiz.qs[rklDailyQuiz.i];var meta=SEQ_SUBJECTS[rklDailyQuiz.subject];
+ var page=meta.pages()[rklDailyQuiz.idx]||{};
+ var ask=rklDailyQuiz.i===0?
+  "آج کے سبق کا موضوع یاد ہے؟ — "+rklEsc(page.title||"")+"<br>اس لفظ کا مطلب کیا ہے؟":
+  "خاص بات یاد ہے؟ اس لفظ کا مطلب کیا ہے؟";
+ box.innerHTML="<div class='seq-quiz'><p class='rkl-p'>سوال "+(rklDailyQuiz.i+1)+" / 2 — "+ask+"</p>"+
+  "<div class='rkl-q'>"+rklEsc(q.emoji)+"</div><div class='rkl-qword'>"+rklEsc(q.word)+"</div>"+
+  q.options.map(function(o,oi){return "<button class='rkl-opt' onclick='rklDailyAnswer(this,"+oi+")'>"+rklEsc(o)+"</button>";}).join("")+"</div>";
+ box.scrollIntoView({behavior:"smooth",block:"center"});}
+function rklDailyAnswer(btn,oi){var q=rklDailyQuiz.qs[rklDailyQuiz.i];var choice=q.options[oi];
+ document.querySelectorAll("#rkl-daily-quiz .rkl-opt").forEach(function(b){
+  b.disabled=true;if(b.textContent===q.meaning)b.classList.add("right");});
+ if(choice===q.meaning){rklDailyQuiz.correct++;rklWeakCorrect(q);}
+ else{btn.classList.add("wrong");rklDailyQuiz.wrong.push(q.word);rklWeakAdd(q);}
+ rklDailyQuiz.i++;
+ setTimeout(function(){if(rklDailyQuiz.i<rklDailyQuiz.qs.length)rklDailyShowQ();else rklDailyFinish();},1100);}
+function rklDailyFinish(){var subject=rklDailySubject,idx=rklDailyQuiz.idx;
+ var box=document.getElementById("rkl-daily-quiz");
+ if(rklDailyQuiz.correct<2){
+  if(box)box.innerHTML="<div class='seq-quiz'><div class='rkl-title'>💪 کوئی بات نہیں!</div>"+
+   "<p class='rkl-p'>سبق ایک بار پھر سنیں، پھر سوال دیں۔</p>"+
+   "<button class='rkl-btn rkl-bigbtn' onclick='rklDailyNo(this)'>سبق دوبارہ سنائیں 🔁</button> "+
+   "<button class='rkl-btn rkl-bigbtn' onclick='rklDailyYes()'>دوبارہ سوال دیں ❓</button></div>";
+  return;}
+ var total=SEQ_SUBJECTS[subject].pages().length;
+ seqPostReports(subject,idx,"lesson",rklDailyQuiz.wrong);
+ var next=seqComplete(subject,idx,total);
+ /* Tomorrow gate: only for this new daily completion */
+ if(idx<total-1){var pr=seqProgress();if(!pr[subject])pr[subject]={unlocked:next,completed:{}};
+  pr[subject].dailyGate={idx:next,unlockDate:rklDatePlus(1),completedDate:rklDatePlus(0)};
+  seqSaveProgress(pr);}
+ rklDailySet(subject,{done:true,idx:idx,unlockDate:rklDatePlus(1)});
+ rklAddStars(2);
+ var revs=[];try{revs=JSON.parse(localStorage.getItem("rkl_revisions")||"[]");}catch(e){}
+ revs.push({subject:SEQ_SUBJECTS[subject].name,lessonNo:idx+1,nextDate:rklDatePlus(1),wrongWords:""});
+ localStorage.setItem("rkl_revisions",JSON.stringify(revs));
+ rklAward("🌸 آج کا سبق پاس! 🏆","شاباش! پھولوں کا ایوارڈ اور 2 ستارے ⭐⭐ اگلا سبق کل ملے گا 🌅");
+ rklTeacherSay("شاباش پیارے بچو! آج کا سبق مکمل ہو گیا۔ اگلا سبق کل ملے گا۔","");
+ var meta=SEQ_SUBJECTS[subject];
+ var cont=document.getElementById(meta.container);
+ if(cont&&cont.innerHTML){cont.innerHTML="";meta.reset();meta.render();}
+ rklShowRevisions();rklShowToday();rklShowDaily();rklShowParent();
+ if(typeof rklShowJourney==="function")rklShowJourney();}
+
 /* PWA: installable + offline */
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
 rklFlushQueue();
 /* Init */
-rklInitBoard();rklInitDrawing();rklInitQa();rklCheckVerify();rklShowExamHistory();rklWelcome();rklAttendance();rklShowRevisions();rklInitCanvas();seqDailyGate();rklShowToday();rklShowParent();rklInitJourney();
+rklInitBoard();rklInitDrawing();rklInitQa();rklCheckVerify();rklShowExamHistory();rklWelcome();rklAttendance();rklShowRevisions();rklInitCanvas();seqDailyGate();rklShowToday();rklShowDaily();rklShowParent();rklInitJourney();
 /* Floating background particles */
 (function(){var box=document.getElementById("bg-particles");if(!box)return;
 var shapes=["⭐","✨","🫧","●","🌸","🎈","☁️","💛"];
