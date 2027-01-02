@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<title>Class One — Taleem Ji Dunya — تعليم جي دنيا</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ff9800"><link rel="icon" href="icon-192.png"><title>Class One — Taleem Ji Dunya — تعليم جي دنيا</title>
 <style>body{font-family:sans-serif;background:#fff8e1;margin:0;padding:16px;text-align:center}h1{color:#1565c0}.page{max-width:560px;margin:24px auto;background:#fff;border-radius:20px;padding:14px;box-shadow:0 2px 10px #0002}.page img{width:100%;border-radius:14px}.words{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px;background:#fff8e1;border:3px solid #ff9800;border-radius:24px;padding:16px}.word{width:118px}.circle{width:96px;height:96px;border-radius:50%;background:#e3f2fd;border:3px solid #1565c0;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:auto;cursor:pointer}.circle .em{font-size:38px}.circle.alpha{width:112px;height:112px;background:#fff3e0;border-color:#e65100}.circle.alpha .letter{font-size:30px;font-weight:bold;color:#e65100;line-height:1}.circle.alpha .em{font-size:27px;line-height:1.1}.circle.alpha .en{font-size:15px;text-align:center;padding:0 5px;line-height:1.15}.circle .en{font-weight:bold;color:#1565c0}.sd,.ur{font-size:20px}button{background:#ff9800;color:#fff;border:0;border-radius:30px;padding:12px 26px;font-size:18px;margin-top:12px;cursor:pointer}
 .nav{max-width:640px;margin:10px auto}.cards{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:16px auto}
 .card{flex:1 1 160px;max-width:200px;min-height:130px;border:0;border-radius:24px;color:#fff;cursor:pointer;padding:20px 12px;box-shadow:0 3px 12px #0003;font-family:inherit}
@@ -1072,7 +1072,14 @@ document.getElementById("coming-back").onclick=function(){showSection(section)};
 document.getElementById("coming").classList.remove("hidden")}
 /* Roz Kids Learning — school system */
 const RKL_URL="https://script.google.com/macros/s/AKfycbyQcilgYQJWpMSgkrPJTamnPA0WLANpWQf3RYFupugVuP9L76uuIeSfl_rUI1nlHxDT/exec";
-function rklPost(data){try{fetch(RKL_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(data)}).catch(function(){});}catch(e){}}
+function rklQueue(){try{return JSON.parse(localStorage.getItem("rkl_queue")||"[]");}catch(e){return [];}}
+function rklQueueSave(q){try{localStorage.setItem("rkl_queue",JSON.stringify(q.slice(-200)));}catch(e){}}
+function rklSend(data){return fetch(RKL_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(data)});}
+function rklPost(data){if(!navigator.onLine){var q=rklQueue();q.push(data);rklQueueSave(q);return;}
+ rklSend(data).catch(function(){var q=rklQueue();q.push(data);rklQueueSave(q);});}
+function rklFlushQueue(){if(!navigator.onLine)return;var q=rklQueue();if(!q.length)return;
+ var item=q[0];rklSend(item).then(function(){var q2=rklQueue();q2.shift();rklQueueSave(q2);rklFlushQueue();}).catch(function(){});}
+window.addEventListener("online",rklFlushQueue);
 function rklStudent(){try{return JSON.parse(localStorage.getItem("rkl_student")||"null");}catch(e){return null;}}
 function rklToday(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
 function rklDatePlus(days){var d=new Date();d.setDate(d.getDate()+days);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
@@ -1579,6 +1586,7 @@ function rklMakeCertificate(){var input=document.getElementById("rkl-cert-name")
  x.fillStyle="#37474f";x.font="26px monospace";x.textAlign="left";
  x.fillText(certNo,90,800);x.fillText("Student ID: "+sid,90,770);x.textAlign="center";
  rklSaveCert({no:certNo,name:name,date:rklDatePlus(0),lessons:done,stars:rklStars(),studentId:sid});
+ rklPost({type:"certificate",certNo:certNo,name:name,studentId:sid,mobile:s?s.mobile:"",className:s?s.className:"Class One",lessons:done,stars:rklStars(),date:rklDatePlus(0)});
  var verifyUrl=location.origin+location.pathname+"?verify="+encodeURIComponent(certNo);
  var finalize=function(){try{var url=c.toDataURL("image/png");
   document.getElementById("rkl-cert-actions").innerHTML=
@@ -1642,13 +1650,21 @@ function rklNextCertNo(){var n=(parseInt(localStorage.getItem("rkl_cert_counter"
  return "RKL-CERT-"+new Date().getFullYear()+"-"+String(n).padStart(4,"0");}
 function rklCerts(){try{return JSON.parse(localStorage.getItem("rkl_certs")||"[]");}catch(e){return [];}}
 function rklSaveCert(c){var cs=rklCerts();cs.push(c);localStorage.setItem("rkl_certs",JSON.stringify(cs.slice(-50)));}
+function rklShowVerify(no,c,source){var box=document.getElementById("rkl-verify");if(!box)return;
+ box.classList.remove("hidden");
+ if(c&&(c.revoked||c.status==="revoked"))box.innerHTML="<div class='rkl-title'>⚠️ سرٹیفکیٹ منسوخ — Revoked</div><p class='rkl-p'>"+rklEsc(no)+"</p>";
+ else if(c&&(c.status==="valid"||c.name))box.innerHTML="<div class='rkl-title'>✅ سرٹیفکیٹ درست ہے — Valid</div><p class='rkl-p'>"+rklEsc(c.no||no)+"<br>بچہ: "+rklEsc(c.name||"")+(c.className?" — "+rklEsc(c.className):"")+"<br>تاریخ: "+rklEsc(c.date||"")+"<br>مکمل اسباق: "+(c.lessons||0)+" — ستارے: ⭐ "+(c.stars||0)+(source?"<br><small>"+rklEsc(source)+"</small>":"")+"</p>";
+ else box.innerHTML="<div class='rkl-title'>❌ سرٹیفکیٹ نہیں ملا — Not Found</div><p class='rkl-p'>"+rklEsc(no)+"</p>";
+ box.scrollIntoView({behavior:"smooth"});}
 function rklCheckVerify(){var no=null;try{no=new URLSearchParams(location.search).get("verify");}catch(e){}
  if(!no)return;var box=document.getElementById("rkl-verify");if(!box)return;box.classList.remove("hidden");
- var c=rklCerts().filter(function(x){return x.no===no;})[0];
- if(c&&c.revoked)box.innerHTML="<div class='rkl-title'>⚠️ سرٹیفکیٹ منسوخ — Revoked</div><p class='rkl-p'>"+rklEsc(no)+"</p>";
- else if(c)box.innerHTML="<div class='rkl-title'>✅ سرٹیفکیٹ درست ہے — Valid</div><p class='rkl-p'>"+rklEsc(c.no)+"<br>بچہ: "+rklEsc(c.name)+" — تاریخ: "+rklEsc(c.date)+"<br>مکمل اسباق: "+c.lessons+" — ستارے: ⭐ "+c.stars+"</p>";
- else box.innerHTML="<div class='rkl-title'>❌ سرٹیفکیٹ نہیں ملا — Not Found</div><p class='rkl-p'>"+rklEsc(no)+"<br>نوٹ: یہ جانچ اسی موبائل کے ریکارڈ سے ہے؛ اصل تصدیق کے لیے سرور ریکارڈ ضروری ہے۔</p>";
- box.scrollIntoView({behavior:"smooth"});}
+ box.innerHTML="<p class='rkl-p'>⏳ سرٹیفکیٹ کی تصدیق ہو رہی ہے…</p>";
+ var local=rklCerts().filter(function(x){return x.no===no;})[0];
+ fetch(RKL_URL+"?verify="+encodeURIComponent(no)).then(function(r){return r.json();}).then(function(j){
+  if(j&&j.status&&j.status!=="notfound")rklShowVerify(no,j,"تصدیق: اسکول ریکارڈ");
+  else if(local)rklShowVerify(no,local,"تصدیق: اسی موبائل کا ریکارڈ");
+  else rklShowVerify(no,null,"");
+ }).catch(function(){if(local)rklShowVerify(no,local,"آف لائن — اسی موبائل کا ریکارڈ");else rklShowVerify(no,null,"");});}
 /* Parent PIN (device-level lock only, not real account security) */
 function rklHashPin(pin){var data=new TextEncoder().encode("rkl-parent:"+pin);
  if(window.crypto&&crypto.subtle&&crypto.subtle.digest)
@@ -1669,6 +1685,9 @@ function rklUnlockParent(){var v=(document.getElementById("rkl-pin-input")||{}).
 function rklRemovePin(){localStorage.removeItem("rkl_parent_pin_hash");sessionStorage.removeItem("rkl_parent_unlocked");rklShowParent();}
 function rklLockParent(){sessionStorage.removeItem("rkl_parent_unlocked");rklShowParent();}
 
+/* PWA: installable + offline */
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
+rklFlushQueue();
 /* Init */
 rklCheckVerify();rklShowExamHistory();rklWelcome();rklAttendance();rklShowRevisions();rklInitCanvas();seqDailyGate();rklShowToday();rklShowParent();rklInitJourney();
 /* Floating background particles */
